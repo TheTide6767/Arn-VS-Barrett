@@ -23,13 +23,16 @@ P pauses and M changes the sound. The combo list is on the main menu.
 
 Pick **Online** on the main menu. **Quick match** finds anyone who is waiting. **Make a room** gives you a code to share with a friend, who types it in and presses **Join**. Online needs the game to be on a website, and both players need the same version, so refresh the page if it says they differ.
 
-There is no chat. The two devices connect straight to each other, so each one can see the other's internet address. Some school and work networks block this.
+Usernames are optional. In a quick match, players can only send ready-made messages. In a room with a friend you can type. Both are filtered for bad words, links and contact info, and you can mute your rival.
+
+The two devices connect straight to each other, so each one can see the other's internet address. Some school and work networks block this.
 
 ## Change the game
 
 - `src/game.html`: the game code. Edit this one, not `index.html`.
 - `src/faces.json` and `src/voices.json`: the face pictures and voice clips.
 - `src/peerjs.min.js`: [PeerJS](https://peerjs.com) (MIT license), which introduces the two devices for online play.
+- `src/blocked-words.json`: the chat and username filter, based on [badwords-list](https://www.npmjs.com/package/badwords-list) (MIT license).
 - `build.py`: puts them together into `index.html`. Run `python3 build.py` after every change.
 - `tools/winrates.js`: makes the computer play itself and prints everyone's win rate.
 

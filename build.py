@@ -2,6 +2,7 @@
 
 Run from anywhere:  python3 build.py
 """
+import base64
 import hashlib
 from pathlib import Path
 
@@ -15,6 +16,8 @@ for slot, text in (
     ("/*FACES*/{}", read("faces.json")),
     ("/*VOX*/{}", read("voices.json")),
     ("/*PEERJS*/", read("peerjs.min.js")),
+    # the word filter is stored encoded, so the page source is not full of swear words
+    ('/*WORDS*/"W10="', '"' + base64.b64encode(read("blocked-words.json").encode()).decode() + '"'),
 ):
     if page.count(slot) != 1:
         raise SystemExit(f"src/game.html should contain {slot} exactly once")

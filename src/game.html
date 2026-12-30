@@ -19,7 +19,14 @@
   #net input{flex:1;min-width:0;min-height:44px;margin:4px 0;border:2px solid #6b4a63;border-radius:8px;background:#0f0711;color:#fff;font:bold 18px Arial,sans-serif;text-align:center;text-transform:uppercase;-webkit-user-select:text;user-select:text}
   #net button:focus-visible,#net input:focus-visible{outline:3px solid #6cc4ff}
   #netcode{font:italic 46px Impact,sans-serif;color:#6cc4ff;letter-spacing:2px;-webkit-user-select:text;user-select:text}
-  #leave{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:6px;z-index:4;padding:7px 14px;border:1px solid #fff6;border-radius:8px;background:#0009;color:#ddd;font:13px Arial,sans-serif}
+  #talk{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:6px;z-index:4;gap:8px}#talk button{padding:7px 14px;border:1px solid #fff6;border-radius:8px;background:#0009;color:#ddd;font:13px Arial,sans-serif}
+  #feed{position:fixed;left:50%;transform:translateX(-50%);bottom:46px;width:min(60vw,430px);z-index:3;pointer-events:none;text-align:center;font:bold 15px/1.35 Arial,sans-serif}
+  #feed div{display:table;max-width:100%;margin:3px auto;padding:3px 11px;border-radius:11px;background:#0b0610d9;color:#fff;overflow-wrap:anywhere}#feed b{margin-right:6px}#feed .me b{color:#6cc4ff}#feed .them b{color:#ff8a8a}
+  #chat{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:44px;width:min(94vw,440px);z-index:6;padding:10px;background:#1c0e1dee;border:2px solid #ffb020;border-radius:12px;color:#fff;font:14px Arial,sans-serif;touch-action:manipulation}
+  #chat .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#chat button{min-height:40px;border:0;border-radius:8px;background:#4a2f45;color:#fff;font:bold 14px Arial,sans-serif;cursor:pointer}#chat #send{background:#ffb020;color:#1a0a12;flex:0 0 72px}
+  #chat .row{display:flex;gap:6px;margin-top:8px}#chat input{flex:1;min-width:0;min-height:40px;border:2px solid #6b4a63;border-radius:8px;background:#0f0711;color:#fff;font:16px Arial,sans-serif;padding:0 10px;-webkit-user-select:text;user-select:text}
+  @media (max-height:480px){#chat{bottom:40px;padding:7px}#chat .g{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#chat button{min-height:36px;font-size:13px}#chat input{min-height:36px}#chat .row{margin-top:5px}}
+  @media (pointer:coarse){.key{display:none}}
   #pad{display:none}
   #pad button{position:fixed;width:58px;height:58px;border-radius:50%;border:2px solid #fff8;background:#0007;color:#fff;font:italic 14px Impact,sans-serif;touch-action:none;padding:0}
   #pad button.on{background:#ffb02099}
@@ -28,11 +35,15 @@
 <body>
 <canvas id="c" width="1920" height="1080" tabindex="0" style="outline:none" aria-label="Arn vs Barrett fighting game"></canvas>
 <div id="pad"></div>
-<button id="leave">LEAVE</button>
+<div id="feed" aria-live="polite"></div>
+<div id="chat"><div class="g" id="quickchat"></div>
+  <div class="row" id="typing"><input id="sayin" maxlength="60" placeholder="Say something" autocomplete="off" aria-label="Chat message"><button id="send">Send</button></div>
+  <div class="row"><button id="mute" style="flex:1">Mute rival</button><button id="chatx" style="flex:1">Close</button></div></div>
+<div id="talk"><button id="say">CHAT<span class="key"> (T)</span></button><button id="leave">LEAVE</button></div>
 <div id="net"><div class="box"><h2>Online</h2><p id="netmsg" aria-live="polite"></p>
-  <div id="netmenu"><button id="nq">Quick match</button><button id="nh">Make a room</button>
+  <div id="netmenu"><input id="nname" style="width:100%;text-transform:none" maxlength="12" placeholder="Your username" autocomplete="off" spellcheck="false" aria-label="Your username"><button id="nq">Quick match</button><button id="nh">Make a room</button>
     <div class="row"><input id="netin" placeholder="Room code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Room code"><button id="nj">Join</button></div>
-    <button id="nb" class="b">Back</button><small>Quick match can pair you with anyone. There is no chat. Your device connects straight to theirs.</small></div>
+    <button id="nb" class="b">Back</button><small>Quick match can pair you with anyone, so do not use your full name. Your device connects straight to theirs.</small></div>
   <div id="netwait"><div id="netcode"></div><button id="nc" class="b">Cancel</button></div></div></div>
 <script>/*PEERJS*/</script>
 <div id="turn">Turn your phone sideways to play</div>
@@ -119,6 +130,7 @@ function selMove(p,d){if(!sel.ok[p]){const N=ROSTER.length,M=Math.abs(d)>1?Math.
 function selLock(p,remote){if(sel.ok[p])return;sel.ok[p]=true;if(net.on&&!remote){netSend({t:'pick',i:sel.cur[p]});setTimeout(netGo,0);}pick[p]=ROSTER[sel.cur[p]];SFX.pick();announce(pick[p],sel.ok[1-p]?'queue':'cut');flash=.5;if(sel.ok[0]&&sel.ok[1]&&!net.on)sel.wait=70;}
 function selBack(){if(net.on)return netLeave();if(sel.wait)return;SFX.back();if(sel.ok[0]||sel.ok[1])sel.ok=[false,false];else mode='menu';}
 function selKey(code){
+  if(net.on&&netTalkKey(code))return;
   const cur=sel.ok[0]?1:0;
   if(code==='Escape'||code==='Backspace')return selBack();
   if(code==='Enter'||code==='Space')return selLock(net.on?net.me:cur);
@@ -148,7 +160,7 @@ function press(code){
     if(mode==='paused')mode=prevMode; else if(mode==='fight'||mode==='intro'){prevMode=mode;mode='paused';}
   }
 }
-addEventListener('keydown',e=>{ if(mode==='online'){if(e.code==='Escape')$n($n('netmenu').style.display==='none'?'nc':'nb').click();return;} if(/^Arrow|Space/.test(e.code))e.preventDefault(); if(!e.repeat)press(e.code); });
+addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT'&&mode!=='online'){if(e.code==='Escape')chatOpen(false);return;} if(mode==='online'){if(e.code==='Escape')$n($n('netmenu').style.display==='none'?'nc':'nb').click();return;} if(/^Arrow|Space/.test(e.code)||net.on&&e.code==='KeyT')e.preventDefault(); if(!e.repeat)press(e.code); });
 addEventListener('keyup',e=>{held[e.code]=false;});
 addEventListener('blur',()=>{for(const k in held)held[k]=false;});
 cv.addEventListener('pointerdown',e=>{
@@ -1424,7 +1436,7 @@ function drawCut(){
   if(cut.n===2){                                     // versus splash
     const q=Math.min(1,t/14),off=(1-q)*(1-q)*600;
     [0,1].forEach(i=>{const f=F[i];ctx.save();ctx.beginPath();if(i){ctx.moveTo(W/2+70,0);ctx.lineTo(W,0);ctx.lineTo(W,H);ctx.lineTo(W/2-70,H);}else{ctx.moveTo(0,0);ctx.lineTo(W/2+70,0);ctx.lineTo(W/2-70,H);ctx.lineTo(0,H);}ctx.clip();
-      const x=i?W-215+off:215-off;rays(f.c,x,250);face(f.ch,t>10&&t<60?'yell':'idle',x+rnd(-1,1)*wob,250,(f.ch==='n'?400:340)+t*.25,i?-1:1);fit(f.name,x,492,62,f.c.tint,360);ctx.restore();});
+      const x=i?W-215+off:215-off;rays(f.c,x,250);face(f.ch,t>10&&t<60?'yell':'idle',x+rnd(-1,1)*wob,250,(f.ch==='n'?400:340)+t*.25,i?-1:1);fit(f.name,x,492,62,f.c.tint,360);if(net.on)fit(i===net.me?myName():rivalName(),x,60,34,'#fff',330);ctx.restore();});
     ctx.strokeStyle='#fff';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(W/2+70,0);ctx.lineTo(W/2-70,H);ctx.stroke();
     if(t>10)label('VS',W/2,H/2+44,120+Math.max(0,20-t)*14,'#ffd34d');
   } else {
@@ -1609,6 +1621,7 @@ function drawHUD(){
     label(f.rage?'RAGE MODE!':f.energy>=COST?(f.ai||away(i)?'ULTIMATE!':'ULTIMATE! PRESS '+(vsAI||net.on||!i?'L':'O')):'ULTIMATE '+Math.floor(f.energy)+'%',X(276),65,14,f.rage?'#ff6a4a':f.energy>=COST?'#ffd34d':'#cbb8c0',al,3);
     for(let k=0;k<2;k++){ctx.fillStyle=k<f.won?'#ffd34d':'#2a1420';ctx.strokeStyle='#12060f';ctx.lineWidth=3;ctx.beginPath();ctx.arc(X(406-k*22),76,7,0,TAU);ctx.stroke();ctx.fill();}
     {const k=vsAI||net.on||!i?'H':'Y',ok=!f.cd;label((f.ai||away(i)?'':k+': ')+f.c.sig+(f.grow?'   +'+f.grow+' DMG':''),X(88),103,13,ok?'#fff':'#8a7a84',al,3);if(!ok)slab(X(90),108,70,4,1-f.cd/(f.c.cd||SIGCD),dir,f.tint);}
+    if(net.on)label(i===net.me?myName():rivalName(),X(418),98,15,i===net.me?'#9fe8ff':'#ffb3a8',i?'left':'right',3);
     if(mode==='fight'&&f.combo>=2&&tick-f.lastHit<55){label(f.combo+' HITS',X(34),176,46,f.tint,al);label(Math.round(f.comboDmg)+' DAMAGE',X(34),200,20,'#fff',al);}
     if(mode==='fight'&&f.comboName&&tick-f.comboAt<75){const a=tick-f.comboAt;label(f.comboName+'!',X(34),238,32+Math.max(0,8-a)*4,'#ffd34d',al);}
     if(!f.ai&&!away(i)&&canFinish(f,F[1-i]))label('FINISH! '+(vsAI||net.on||!i?'S + L':'DOWN + O'),X(34),138,24,frame%16<8?'#ffd34d':'#fff',al);
@@ -1646,7 +1659,7 @@ function drawSelect(){
   ctx.fillStyle='rgba(8,2,12,.62)';ctx.fillRect(-40,-40,W+80,H+80);
   const second=vsAI&&sel.ok[0];
   label(second?'CHOOSE YOUR OPPONENT':'CHOOSE YOUR FIGHTER',W/2,60,46,'#ffd34d');label('‹ BACK',70,40,20,'#ccc');
-  const TAG=net.on?(net.me?['RIVAL','YOU']:['YOU','RIVAL']):vsAI?['YOU','CPU']:['P1','P2'],COL=['#4fc3ff','#ff5a5a'];
+  const who_=p=>p===net.me?myName():rivalName(),TAG=net.on?(net.me?['RIVAL','YOU']:['YOU','RIVAL']):vsAI?['YOU','CPU']:['P1','P2'],COL=['#4fc3ff','#ff5a5a'];
   for(const p of [0,1]){                             // big preview on each side
     const live=!vsAI||p===0||sel.ok[0],cx=p?W-160:160,C=CH[ROSTER[sel.cur[p]]],ch=ROSTER[sel.cur[p]];
     const path=()=>{const a=p?W-308:12,b=a+296,k=p?-14:14;ctx.beginPath();ctx.moveTo(a+Math.max(0,k),80);ctx.lineTo(b+Math.min(0,k),80);ctx.lineTo(b-Math.max(0,k),470);ctx.lineTo(a-Math.min(0,k),470);ctx.closePath();};
@@ -1654,7 +1667,7 @@ function drawSelect(){
     if(live){ctx.globalAlpha=.9;ctx.drawImage(glowSprite,cx-190,90,380,380);ctx.globalAlpha=1;const D=DOLL[ch],fc=D.facing;ctx.translate(cx,352);{const q=ch==='n'?.82:1.02;ctx.scale(q,q);}ctx.translate(0,-FLOOR);D.x=ch==='s'?(p?-34:34):0;D.facing=p?-1:1;D.duo=ch==='s'?2:0;D.draw();D.facing=fc;}
     else label('?',cx,300,150,'#4a3040');
     ctx.restore();path();ctx.lineWidth=4;ctx.strokeStyle=sel.ok[p]?COL[p]:live?'#c9a27a':'#4a3040';ctx.stroke();ctx.restore();
-    label(TAG[p]+(sel.ok[p]?' ✓':''),p?W-46:46,112,26,COL[p]);
+    if(net.on)fit(who_(p)+(sel.ok[p]?' ✓':''),cx,108,24,COL[p],250);else label(TAG[p]+(sel.ok[p]?' ✓':''),p?W-46:46,112,26,COL[p]);
     if(live){fit(C.name,cx,388,36,C.tint,260);fit('ULTIMATE: '+C.move,cx,410,18,'#ffd34d',262);label(C.info[0],cx,428,14,'#eee',undefined,3);label(C.info[1],cx,443,14,'#eee',undefined,3);fit('SPECIAL: '+C.sig,cx,463,16,'#fff',250);}
   }
   for(let i=ROSTER.length;i<12;i++){const x=GRID.x+(i%GRID.n)*GRID.sx,y=GRID.y+(i/GRID.n|0)*GRID.sy;ctx.fillStyle='rgba(20,8,16,.8)';ctx.fillRect(x,y,GRID.w,GRID.h);ctx.lineWidth=2;ctx.strokeStyle='#4a2f3c';ctx.strokeRect(x,y,GRID.w,GRID.h);label('?',x+GRID.w/2,y+74,48,'#4a3040');}
@@ -1663,7 +1676,7 @@ function drawSelect(){
     fit(C.short||C.name,x+GRID.w/2,y+GRID.h-7,16,C.tint,GRID.w-8);
     ctx.lineWidth=2;ctx.strokeStyle='#5a3a4a';ctx.strokeRect(x,y,GRID.w,GRID.h);
     who.forEach((p,k)=>{ctx.lineWidth=5;ctx.strokeStyle=sel.ok[p]||frame%20<12?COL[p]:'#fff';const o=k*6;ctx.strokeRect(x+o,y+o,GRID.w-o*2,GRID.h-o*2);label(TAG[p],p?x+GRID.w-20:x+20,y+19,15,COL[p],undefined,4);});});
-  label(net.on?(sel.ok[net.me]?'Waiting for your rival to pick...':'WASD or arrows to move     ENTER to pick     or tap a fighter'):vsAI?'WASD or arrows to move     ENTER to pick     or tap a fighter':'P1: WASD, J to pick          P2: arrows, U to pick',W/2,508,20,'#fff');
+  label(net.on?(sel.ok[net.me]?'Waiting for your rival to pick...':'WASD or arrows to move     ENTER to pick     or tap a fighter'):vsAI?'WASD or arrows to move     ENTER to pick     or tap a fighter':'P1: WASD, J to pick          P2: arrows, U to pick',W/2,net.on?491:508,net.on?16:20,'#fff');
 }
 const padEl=document.getElementById('pad');let padShown=null;
 function draw(){
@@ -1696,7 +1709,7 @@ function draw(){
 }
 
 // ---------- online play ----------
-// Both players run the same match and only exchange button presses (lockstep). There is no chat and no names.
+// Both players run the same match and only exchange button presses (lockstep), plus usernames and chat lines.
 // PeerJS introduces the two devices to each other; after that they talk directly.
 const BUILD='/*BUILD*/', ROOM='arnvsbarrett-room-', QUICK='arnvsbarrett-quick-'+BUILD+'-', SLOTS=6;
 const BIT={left:1,right:2,down:4,up:8,punch:16,kick:32,special:64,sig:128,start:256};
@@ -1712,7 +1725,7 @@ function netView(state,msg){                          // which part of the onlin
 function openOnline(msg){netClose();netView('menu',msg||'Play someone on another device.');}
 function netClose(){
   net.token++;net.on=net.live=false;const {peer,conn}=net;net.peer=net.conn=null;
-  if(conn){try{conn.send({t:'bye'});}catch(e){}setTimeout(()=>{try{conn.close();}catch(e){}},150);}
+  chatReset();if(conn){try{conn.send({t:'bye'});}catch(e){}setTimeout(()=>{try{conn.close();}catch(e){}},150);}
   if(peer)setTimeout(()=>{try{peer.destroy();}catch(e){}},300);
   $n('net').style.display='none';
 }
@@ -1750,13 +1763,13 @@ function netStart(p,c,me){
   net.peer=p;net.conn=c;net.me=me;net.on=true;net.live=false;net.heard=nowMs();net.rtt=80;net.samples=[];
   c.on('data',m=>{if(net.conn===c)netMsg(m);});c.on('close',()=>{if(net.conn===c)netEnd('Your rival disconnected.');});c.on('error',()=>{if(net.conn===c)netEnd('The connection dropped.');});
   if(me===0)setTimeout(()=>{if(net.peer===p&&!p.destroyed)p.disconnect();},5000);       // frees the room name; the match itself keeps going
-  netSend({t:'v',v:BUILD});netSelect();SFX.ready();
+  net.muted=false;net.rival='Rival';net.spam=[];chatReset();netSend({t:'v',v:BUILD,n:myName()});netSelect();SFX.ready();
 }
 function netSelect(){$n('net').style.display='none';net.live=false;net.again=[false,false];vsAI=false;sel.cur=[0,4];openSelect();}
 const netSend=m=>{const c=net.conn;if(c&&c.open)try{c.send(m);}catch(e){}};
 
 async function goQuick(){
-  initAudio();netClose();const tok=net.token;netView('wait','Looking for someone to fight...');
+  initAudio();netClose();const tok=net.token;net.quick=true;netView('wait','Looking for someone to fight...');
   try{
     for(let round=0;round<3;round++)for(let i=0;i<SLOTS;i++){
       let p=null;try{p=await makePeer(QUICK+i);}catch(e){if(e.type!=='unavailable-id')throw e;}
@@ -1778,7 +1791,7 @@ async function goQuick(){
   }catch(e){if(tok===net.token)openOnline(netWhy(e));}
 }
 async function goHost(){
-  initAudio();netClose();const tok=net.token;netView('wait','Making a room...');
+  initAudio();netClose();const tok=net.token;net.quick=false;netView('wait','Making a room...');
   const W=['GORILLA','LEMMING','GUITAR','DONUT','COPTER','LASER','RECLINER','BIGDOG','METEOR','NECK','HALO','BONES'];
   try{
     for(let k=0;k<5;k++){
@@ -1792,7 +1805,7 @@ async function goHost(){
 }
 async function goJoin(){
   const code=$n('netin').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(!code){$n('netmsg').textContent='Type the code first.';return;}
-  initAudio();netClose();const tok=net.token;netView('wait','Joining '+code.toUpperCase()+'...');
+  initAudio();netClose();const tok=net.token;net.quick=false;netView('wait','Joining '+code.toUpperCase()+'...');
   try{
     const p=await makePeer();if(tok!==net.token)return p.destroy();net.peer=p;
     const c=await dial(p,ROOM+code,12000);if(tok!==net.token)return;
@@ -1807,12 +1820,13 @@ function netMsg(m){
   if(m.t==='i'){if(m.g===net.game)for(let k=0;k<m.b.length;k++)net.inR[m.n+k]=m.b[k];else if(m.g===net.game+1)net.early.push(m);}
   else if(m.t==='p')netSend({t:'q',s:m.s});
   else if(m.t==='q'){net.samples.push(nowMs()-m.s);if(net.samples.length>9)net.samples.shift();net.rtt=[...net.samples].sort((a,b)=>a-b)[net.samples.length*.7|0];}
-  else if(m.t==='v'){if(m.v!==BUILD)netEnd('You have different versions of the game. Both of you should refresh the page.');}
+  else if(m.t==='v'){net.rival=cleanName(m.n);if(m.v!==BUILD)netEnd('You have different versions of the game. Both of you should refresh the page.');}
   else if(m.t==='cur'){if(mode==='select'&&ROSTER[m.i]&&!sel.ok[1-net.me])sel.cur[1-net.me]=m.i;}
   else if(m.t==='pick'){if(ROSTER[m.i]){if(mode==='matchover')netSelect();sel.cur[1-net.me]=m.i;selLock(1-net.me,true);netGo();}}
   else if(m.t==='go'){if(net.me===1&&ROSTER.includes(m.a)&&ROSTER.includes(m.b))netBegin(m);}
   else if(m.t==='h'){const mine=net.hash[m.n];if(mine===undefined)net.theirs[m.n]=m.h;else if(mine!==m.h)netEnd('The two games got out of step. Sorry! Try again.');}
   else if(m.t==='again'){net.again[1-net.me]=true;netAgain();}
+  else if(m.t==='say')netHear(m);
   else if(m.t==='bye')netEnd('Your rival left.');
 }
 function netGo(){                                     // the host starts the match once both have picked
@@ -1849,6 +1863,7 @@ function netStep(){                                   // one step of the match; 
   delete net.inL[n-60];delete net.inR[n-60];net.n++;return true;
 }
 function netPress(code){                              // local buttons while online
+  if(netTalkKey(code))return;
   for(const k of ['left','right','down','up','punch','kick','special','sig'])if(KEYS[0][k]===code||KEYS[1][k]===code)net.pend|=BIT[k];
   if(code==='Enter'||code==='Space')netTap();
   if(code==='Escape')netLeave();
@@ -1865,9 +1880,40 @@ function drawNet(){                                   // small online messages o
   if(net.live&&net.stall>30)label('Waiting for your rival...',W/2,H/2+90,30,'#fff');
   if(t-net.leaveAt<2500)label('Press LEAVE again to quit the match',W/2,H/2+130,24,'#ffd34d');
   if(net.live&&mode==='cut')label(net.skip[net.me]&&!net.skip[1-net.me]?'Waiting for your rival to skip too':'',W-14,46,13,'#ddd','right',3);
-  if(mode==='matchover')label(net.again[net.me]?'Waiting for your rival...':net.again[1-net.me]?'Your rival wants a rematch!':'',W/2,316,22,'#9fe8ff');
+  if(mode==='matchover')label(net.again[net.me]?'Waiting for your rival...':net.again[1-net.me]?rivalName()+' wants a rematch!':'',W/2,316,22,'#9fe8ff');
   if(net.live&&mode==='fight')label(Math.round(net.rtt)+' ms',W/2,96,12,net.rtt<90?'#9be37a':net.rtt<180?'#ffd34d':'#ff7a5a',undefined,3);
 }
+// ----- usernames and chat. Strangers (quick match) can only send the ready-made lines; friends in a room can type.
+const SAY=['Hi!','Good luck!','Good game!','Nice one!','Balright!','LOL','Ouch!','Rematch?','One sec','Sorry!','W','Bye!'];
+const BAD=JSON.parse(atob(/*WORDS*/"W10=")),BADSET=new Set(BAD),BADLONG=BAD.filter(w=>w.length>4).map(w=>w.replace('*',''));      // words marked * are blocked even inside longer words
+function rude(t){                                     // catches swaps like 0 for o, stretched letters and spaced-out words
+  const n=t.toLowerCase().replace(/[@4]/g,'a').replace(/3/g,'e').replace(/[1!|]/g,'i').replace(/0/g,'o').replace(/[$5]/g,'s').replace(/7/g,'t').normalize('NFKD').replace(/[^a-z\s_-]/g,'');
+  const words=n.split(/[\s_-]+/).filter(Boolean),all=[...words];let run='';
+  for(const w of [...words,'  '])if(w.length===1)run+=w;else{if(run.length>2)all.push(run);run='';}
+  return all.some(w=>[w,w.replace(/(.)\1+/g,'$1'),w.replace(/(.)\1+/g,'$1$1')].some(v=>BADSET.has(v)||BADLONG.some(b=>v.includes(b))));
+}
+const personal=t=>/(\d[\s.()-]*){6,}|@|https?:|www\.|\.(com|net|org|gg|io|co|me|tv|app)\b/i.test(t);   // phone numbers, emails, links
+const cleanName=n=>{n=String(n||'').replace(/[^A-Za-z0-9 _-]/g,'').replace(/\s+/g,' ').trim().slice(0,12);return !n||rude(n)||personal(n)?'Player':n;};
+const cleanText=t=>{t=String(t||'').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,60);return !t?'':rude(t)?'***':personal(t)?'(hidden: no links or contact info)':t;};
+let nameNow='';const myName=()=>nameNow||'Player',rivalName=()=>net.muted?'Rival':net.rival||'Rival';
+try{nameNow=cleanName(localStorage.getItem('avb-name')||'');}catch(e){}
+if(nameNow==='Player')nameNow='';$n('nname').value=nameNow;
+$n('nname').addEventListener('change',e=>{const v=e.target.value.trim();nameNow=cleanName(v);if(v&&nameNow==='Player'&&v.toLowerCase()!=='player')$n('netmsg').textContent='Please pick a different username.';if(nameNow==='Player')nameNow='';e.target.value=nameNow;try{localStorage.setItem('avb-name',nameNow);}catch(e){}});
+function chatLine(me,text){const d=document.createElement('div'),b=document.createElement('b');d.className=me?'me':'them';b.textContent=(me?myName():rivalName())+':';d.append(b,text);const f=$n('feed');f.append(d);while(f.children.length>4)f.firstChild.remove();setTimeout(()=>d.remove(),7000);}
+function chatOpen(on){$n('chat').style.display=on?'block':'none';$n('typing').style.display=net.quick?'none':'flex';$n('mute').textContent=net.muted?'Unmute rival':'Mute rival';for(const k in held)held[k]=false;if(on&&!net.quick&&matchMedia('(pointer:fine)').matches)$n('sayin').focus();if(!on){$n('sayin').blur();cv.focus();}}
+function chatReset(){$n('chat').style.display='none';$n('feed').textContent='';$n('sayin').value='';}
+function mayTalk(){const t=nowMs();net.mine=(net.mine||[]).filter(x=>t-x<6000);if(net.mine.length>=5)return false;net.mine.push(t);return true;}
+function sayQuick(i){if(net.on&&mayTalk()){netSend({t:'say',k:i});chatLine(true,SAY[i]);}chatOpen(false);}
+function sayText(){const x=cleanText($n('sayin').value);$n('sayin').value='';if(x&&net.on&&!net.quick&&mayTalk()){netSend({t:'say',x});chatLine(true,x);}chatOpen(false);}
+function netHear(m){                                  // checked again on arrival, so a tampered game cannot get around the rules
+  const t=nowMs();net.spam=net.spam.filter(x=>t-x<6000);if(net.muted||net.spam.length>=6)return;net.spam.push(t);
+  const x=SAY[m.k]!==undefined&&Number.isInteger(m.k)?SAY[m.k]:net.quick?'':cleanText(m.x);if(x){chatLine(false,x);SFX.blip();}
+}
+function netTalkKey(code){if(code==='KeyT'){chatOpen($n('chat').style.display!=='block');return true;}const n=/^Digit([1-9])$/.exec(code);if(n){sayQuick(+n[1]-1);return true;}return false;}
+SAY.forEach((t,i)=>{const b=document.createElement('button');if(i<9){const k=document.createElement('span');k.className='key';k.textContent=i+1+'  ';b.append(k);}b.append(t);b.onclick=()=>sayQuick(i);$n('quickchat').append(b);});
+$n('say').onclick=()=>chatOpen($n('chat').style.display!=='block');$n('send').onclick=sayText;$n('chatx').onclick=()=>chatOpen(false);
+$n('sayin').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sayText();}});
+$n('mute').onclick=()=>{net.muted=!net.muted;if(net.muted)for(const d of [...$n('feed').querySelectorAll('.them')])d.remove();chatOpen(false);};
 $n('nq').onclick=goQuick;$n('nh').onclick=goHost;$n('nj').onclick=goJoin;$n('nb').onclick=()=>{netClose();mode='menu';SFX.back();};$n('nc').onclick=()=>{openOnline();SFX.back();};
 $n('netin').addEventListener('keydown',e=>{if(e.key==='Enter')goJoin();});$n('leave').onclick=netLeave;
 
@@ -1881,7 +1927,7 @@ function loop(now){
     acc-=1000/60;
   }
   music();draw();if(net.on){ctx=screenCtx;ctx.setTransform(2,0,0,2,0,0);drawNet();}
-  const lv=net.on&&mode!=='online'&&mode!=='select'?'block':'none';if($n('leave').style.display!==lv)$n('leave').style.display=lv;
+  const lv=net.on&&mode!=='online'?'flex':'none',ll=mode==='select'?'none':'';if($n('talk').style.display!==lv)$n('talk').style.display=lv;if($n('leave').style.display!==ll)$n('leave').style.display=ll;
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(t=>{last=t;loop(t);});
