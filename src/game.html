@@ -26,6 +26,7 @@
   #chat .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#chat button{min-height:40px;border:0;border-radius:8px;background:#4a2f45;color:#fff;font:bold 14px Arial,sans-serif;cursor:pointer}#chat #send{background:#ffb020;color:#1a0a12;flex:0 0 72px}
   #chat .row{display:flex;gap:6px;margin-top:8px}#chat input{flex:1;min-width:0;min-height:40px;border:2px solid #6b4a63;border-radius:8px;background:#0f0711;color:#fff;font:16px Arial,sans-serif;padding:0 10px;-webkit-user-select:text;user-select:text}
   @media (max-height:480px){#chat{bottom:40px;padding:7px}#chat .g{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#chat button{min-height:36px;font-size:13px}#chat input{min-height:36px}#chat .row{margin-top:5px}}
+  body.cine #talk{visibility:hidden}body.cine #feed{bottom:auto;top:15vh}       /* cutscenes: keep the captions clear */
   @media (pointer:coarse){.key{display:none}}
   #pad{display:none}
   #pad button{position:fixed;width:58px;height:58px;border-radius:50%;border:2px solid #fff8;background:#0007;color:#fff;font:italic 14px Impact,sans-serif;touch-action:none;padding:0}
@@ -43,7 +44,7 @@
 <div id="net"><div class="box"><h2>Online</h2><p id="netmsg" aria-live="polite"></p>
   <div id="netmenu"><input id="nname" style="width:100%;text-transform:none" maxlength="12" placeholder="Your username" autocomplete="off" spellcheck="false" aria-label="Your username"><button id="nq">Quick match</button><button id="nh">Make a room</button>
     <div class="row"><input id="netin" placeholder="Room code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Room code"><button id="nj">Join</button></div>
-    <button id="nb" class="b">Back</button><small>Quick match can pair you with anyone, so do not use your full name. Your device connects straight to theirs.</small></div>
+    <button id="nb" class="b">Back</button><small>Quick match can pair you with anyone. Never share your real name, age, address or accounts. Your device connects straight to theirs. Use bad words in chat and Arn will strike you down: you lose the match.</small></div>
   <div id="netwait"><div id="netcode"></div><button id="nc" class="b">Cancel</button></div></div></div>
 <script>/*PEERJS*/</script>
 <div id="turn">Turn your phone sideways to play</div>
@@ -1348,34 +1349,39 @@ function aiInput(f,o){
 }
 
 // ---------- cutscenes ----------
+// what everyone says: three intros, three ultimates, two victories. The voice clips are named v_<fighter>_i, _i2, _i3, _u, _u2, _u3, _w, _w2
 const LINES={
-  b:["Turn it up! It's showtime!","This one's my big solo!",'Thank you! Goodnight!'],
-  j:["Careful! I've got a short fuse!",'Three! Two! One! KABOOM!','Ha ha ha! Totally worth it!'],
-  c:['Tower, this is Coop Coop. Ready for takeoff.','Get to the Cooper Copter!','Smooth landing. Over and out.'],
-  r:['Go ahead. Blink.','Look into my eyes!','Heh. Seen enough?'],
-  l:["You don't wanna see me mad.","That's IT! RAAAAAGH!",'Nobody messes with one ninety-eight!'],
-  g:['I can see your house from up here.','Heads up!','Neck and neck? Not even close.'],
-  a:['I am what Barrett is afraid of.','Look behind you!','Lights out. Ha ha ha ha.'],
-  m:["There's three of us! And one of you!",'Everybody! CHAAARGE!','Lemmings! Lemmings! Lemmings! Woo hoo!'],
-  n:['Balright, chat! We are LIVE!',"Chat... I'm ASCENDING!","Balright, chat. That's a W."],
-  s:["Slimmy Jimmy's in the house!   And the Big Dog.","Dog pile! Let's go!   Big dog... WOOF!","Who's a good boy?   Me. I am."],
-  z:["Sit down. Let's talk business.","It's a small world. And I'm HUNGRY!",'Pleasure doing business with ya.'],
-  t:['Ugh. I was taking a nap.','Great. Now you made me get up!','Can I go back to sleep now?']};
-let cut=null,ultLen=100;
-const VLEN={"v_a_i": 261, "v_a_u": 63, "v_b_i": 155, "v_b_u": 83, "v_c_i": 130, "v_c_u": 51, "v_g_i": 217, "v_g_u": 42, "v_j_i": 140, "v_j_u": 195, "v_l_i": 120, "v_l_u": 156, "v_m_i": 107, "v_m_u": 75, "v_n_i": 152, "v_n_u": 147, "v_r_i": 127, "v_r_u": 94, "v_s_i": 232, "v_s_u": 198, "v_t_i": 159, "v_t_u": 111, "v_z_i": 113, "v_z_u": 172};
+  b:{i:["Turn it up! It's showtime!", "Who wants an encore?", "This guitar's about to get LOUD!"],u:["This one's my big solo!", "Crank it to eleven!", "Face melter, coming up!"],w:["Thank you! Goodnight!", "Another sold-out show!"]},
+  j:{i:["Careful! I've got a short fuse!", "Does this look safe to you?", "I brought fireworks!"],u:["Three! Two! One! KABOOM!", "Fire in the hole!", "What goes up, comes DOWN!"],w:["Ha ha ha! Totally worth it!", "Did you see the size of that boom?"]},
+  c:{i:["Tower, this is Coop Coop. Ready for takeoff.", "This is your captain speaking. Buckle up.", "Blades are spinning. Let's dance."],u:["Get to the Cooper Copter!", "Rotors to maximum!", "Enjoy your flight!"],w:["Smooth landing. Over and out.", "Thank you for flying Coop Coop."]},
+  r:{i:["Go ahead. Blink.", "You should have worn sunglasses.", "I see right through you."],u:["Look into my eyes!", "Lights OUT!", "Stare at THIS!"],w:["Heh. Seen enough?", "Never even blinked."]},
+  l:{i:["You don't wanna see me mad.", "I've been holding it in all day.", "Somebody's about to get smashed."],u:["That's IT! RAAAAAGH!", "NOW I'M ANGRY!", "LUKE! SMASH! EVERYTHING!"],w:["Nobody messes with one ninety-eight!", "Okay. I feel better now."]},
+  g:{i:["I can see your house from up here.", "Yes. It is all neck.", "I had to duck to get in here."],u:["Heads up!", "Look out below!", "Behold! The NECK!"],w:["Neck and neck? Not even close.", "Stay tall, little one."]},
+  a:{i:["I am what Barrett is afraid of.", "Run, little light.", "The dark has missed you."],u:["Look behind you!", "Into the shadows with you!", "You cannot hide from me!"],w:["Lights out. Ha ha ha ha.", "That was almost fun."]},
+  m:{i:["There's three of us! And one of you!", "Stack up! Stack up!", "Tiny feet! Big trouble!"],u:["Everybody! CHAAARGE!", "Release the lemmings!", "Run run run run run!"],w:["Lemmings! Lemmings! Lemmings! Woo hoo!", "Again! Again! Again!"]},
+  n:{i:["Balright, chat! We are LIVE!", "What's good, chat? Spam the gorilla!", "Chat, is this guy serious?"],u:["Chat... I'm ASCENDING!", "Heaven just followed me back!", "Say less, chat. WINGS!"],w:["Balright, chat. That's a W.", "Clip it and ship it!"]},
+  s:{i:["Slimmy Jimmy's in the house!   And the Big Dog.", "Nothing but bones and bad attitude!   I ate already.", "Tag me in, big guy!   Okay."],u:["Dog pile! Let's go!   Big dog... WOOF!", "Release the hound!   WOOF! WOOF!", "Bone storm!   Big jump!"],w:["Who's a good boy?   Me. I am.", "High five!   High paw."]},
+  z:{i:["Sit down. Let's talk business.", "You want trouble? Take a number.", "Nobody leaves hungry."],u:["It's a small world. And I'm HUNGRY!", "I'll have the WHOLE BUFFET!", "The world is my DONUT!"],w:["Pleasure doing business with ya.", "Somebody bring me a donut."]},
+  t:{i:["Ugh. I was taking a nap.", "Five more minutes. Please.", "This better be quick."],u:["Great. Now you made me get up!", "Nap time's OVER!", "Fine. I brought my chair!"],w:["Can I go back to sleep now?", "Wake me up... never."]},
+};
+const RIVALS={b:"You're just a bad cover band, Arn!",a:"Hello, Barrett. I've come for your spotlight."};      // only when these two meet
+const lineOf=(c,k,n)=>({key:'v_'+c+'_'+k+(n?n+1:''),text:LINES[c][k][n]});
+let cut=null,ultLen=100,ultLine=null,winText='';
+const VLEN={"v_a_i": 261, "v_a_u": 63, "v_b_i": 155, "v_b_u": 83, "v_c_i": 130, "v_c_u": 51, "v_g_i": 217, "v_g_u": 42, "v_j_i": 140, "v_j_u": 195, "v_l_i": 120, "v_l_u": 156, "v_m_i": 107, "v_m_u": 75, "v_n_i": 152, "v_n_u": 147, "v_r_i": 127, "v_r_u": 94, "v_s_i": 232, "v_s_u": 198, "v_t_i": 159, "v_t_u": 111, "v_z_i": 113, "v_z_u": 172, "v_b_i2": 75, "v_b_i3": 123, "v_b_u2": 63, "v_b_u3": 93, "v_b_w2": 111, "v_b_r": 129, "v_j_i2": 51, "v_j_i3": 81, "v_j_u2": 27, "v_j_u3": 105, "v_j_w2": 81, "v_c_i2": 105, "v_c_i3": 105, "v_c_u2": 57, "v_c_u3": 27, "v_c_w2": 51, "v_r_i2": 147, "v_r_i3": 99, "v_r_u2": 57, "v_r_u3": 69, "v_r_w2": 87, "v_l_i2": 153, "v_l_i3": 123, "v_l_u2": 111, "v_l_u3": 117, "v_l_w2": 123, "v_g_i2": 195, "v_g_i3": 159, "v_g_u2": 93, "v_g_u3": 189, "v_g_w2": 141, "v_a_i2": 87, "v_a_i3": 177, "v_a_u2": 141, "v_a_u3": 171, "v_a_w2": 189, "v_a_r": 297, "judge": 249, "v_m_i2": 57, "v_m_i3": 81, "v_m_u2": 51, "v_m_u3": 39, "v_m_w2": 63, "v_t_i2": 171, "v_t_i3": 63, "v_t_u2": 69, "v_t_u3": 87, "v_t_w2": 117, "v_z_i2": 111, "v_z_i3": 87, "v_z_u2": 111, "v_z_u3": 99, "v_z_w2": 75, "v_n_i2": 123, "v_n_i3": 93, "v_n_u2": 99, "v_n_u3": 111, "v_n_w2": 39, "v_s_i2": 231, "v_s_i3": 111, "v_s_u2": 171, "v_s_u3": 129, "v_s_w2": 123};
 const clipLen=k=>VLEN[k]||120;                                                  // voice length in steps, the same on every device
 const talking=t=>Math.floor(t/5)%2===0&&Math.sin(t*1.7)>-.6;                      // simple mouth flap
-function startCut(){cut={n:0,t:0};mode='cut';parts=[];texts=[];fx=[];herd=[];bombs=[];fin=null;ultT=shake=dark=0;F.forEach((f,i)=>f.reset(480,i?-1:1));if(F[0].ch==='m')F[0].grow=-2;}
+function startCut(){cut={n:0,t:0};mode='cut';
+  const feud=F[0].ch!==F[1].ch&&F.every(f=>RIVALS[f.ch]);cut.say=F.map(f=>feud?{key:'v_'+f.ch+'_r',text:RIVALS[f.ch]}:lineOf(f.ch,'i',Math.random()*3|0));parts=[];texts=[];fx=[];herd=[];bombs=[];fin=null;ultT=shake=dark=0;F.forEach((f,i)=>f.reset(480,i?-1:1));if(F[0].ch==='m')F[0].grow=-2;}
 function nextCut(){
   cut.n++;cut.t=0;parts=[];texts=[];fx=[];flash=.8;SFX.bigSwing();
   if(cut.n===1&&F[1].ch==='m')F[1].grow=-2;
   if(cut.n>2){cut=null;startRound();}
 }
-const cutLen=()=>cut.n===2?95:Math.max(165,clipLen('v_'+F[cut.n].ch+'_i')+70);
+const cutLen=()=>cut.n===2?95:Math.max(165,clipLen(cut.say[cut.n].key)+70);
 function stepCut(){
   const t=++cut.t;
   if(cut.n===2){if(t===4){SFX.stinger();SFX.heavy();shake=16;announce('versus');}F.forEach(f=>f.anim++);stepFx();if(t>=cutLen())nextCut();return;}
-  const f=F[cut.n],c=f.ch,d=f.facing,V='v_'+c+'_i',v0=34,on=t>=v0&&t<v0+clipLen(V);
+  const f=F[cut.n],c=f.ch,d=f.facing,V=cut.say[cut.n].key,v0=34,on=t>=v0&&t<v0+clipLen(V);
   if(t===v0)announce(V);
   f.anim++;f.x=480;f.y=FLOOR;f.alpha=1;f.dog=0;f.charge=0;f.cutGuitar=false;f.cutMood=on?(talking(t)?'yell':'idle'):'idle';f.cutPose=c==='m'?{r:.3}:{fhx:44,fhy:-112,r:.18};
   if(c==='b'){                                       // knee-slides in, then rips a chord
@@ -1454,13 +1460,14 @@ function drawCut(){
     const q=Math.min(1,Math.max(0,(t-26)/12)),sl=(1-q)*(1-q)*(i?-500:500);
     if(t>26){fit(f.name,tx+sl,210,86,C.tint,430);label(C.move,tx+sl*1.3,256,28,'#ffd34d');label(C.sig,tx+sl*1.5,288,20,'#fff');}
     if(f.ch==='n')chatPanel(tx-125,306,250,152,t*2,9);
-    subtitle(C,t>=34?LINES[f.ch][0]:'');label(net.live?'ENTER or tap to skip (both players)':'ENTER or tap to skip',W-14,28,15,'#aaa','right',3);
+    subtitle(C,t>=34?cut.say[i].text:'');label(net.live?'ENTER or tap to skip (both players)':'ENTER or tap to skip',W-14,28,15,'#aaa','right',3);
   }
   if(flash>0){ctx.fillStyle='rgba(255,255,255,'+flash*.8+')';ctx.fillRect(0,0,W,H);}
 }
 // full-screen moment when an ultimate goes off
 function ultCine(f){
-  ultLen=Math.min(235,Math.max(92,clipLen('v_'+f.ch+'_u')+34));ultT=ultLen;ultBy=f;announce('v_'+f.ch+'_u');announce('m_'+f.ch,'queue');
+  f.ultN=f.ultN===undefined?Math.random()*3|0:(f.ultN+1)%3;ultLine=lineOf(f.ch,'u',f.ultN);                 // a different line each time
+  ultLen=Math.min(235,Math.max(92,clipLen(ultLine.key)+34));ultT=ultLen;ultBy=f;announce(ultLine.key);announce('m_'+f.ch,'queue');
 }
 function drawUlt(){
   const f=ultBy,C=f.c,c=f.ch,t=ultLen-ultT,q=t/ultLen,d=f.facing,say_=t<ultLen-26,cx=W/2+d*(-150+q*50),cy=c==='n'?270:262,j=rnd(-1,1)*(3+q*7),big=430+q*110;
@@ -1479,10 +1486,10 @@ function drawUlt(){
   if(c!=='z'||q<.3)face(c==='s'?'sj':c,c==='s'&&q>.45&&q<.8?'idle':mood,cx+j+(c==='g'?0:sx),cy+(c==='n'?22:0)+j*.6+drop,c==='z'?big*.86:c==='s'?big*.72:c==='n'?big*.86:big,d,c==='l'||c==='j'?rnd(-.02,.02):0);
   if(c==='l'&&q>.32){ctx.globalAlpha=.3+.2*Math.sin(t*.9);ctx.fillStyle='#ff1a0a';ctx.globalCompositeOperation='overlay';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;}
   if(c==='r'){const ex=[-.158,.108],k=Math.min(1,Math.max(0,(q-.25)/.3)),y0=cy-big*.005;for(const e of ex){const x=cx+d*e*big*.78+j,g=40+k*120+Math.sin(t)*8;ctx.drawImage(pinkGlow,x-g,y0-g,g*2,g*2);if(q>.55){ctx.lineCap='round';for(const [w,col] of [[60,'rgba(255,30,90,.45)'],[34,'#ff2d6a'],[14,'#fff']]){ctx.strokeStyle=col;ctx.lineWidth=w*(.8+.3*Math.sin(t*1.7));ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x+d*1000,y0+260);ctx.stroke();}}}}
-  if(c==='j'){const n=clipLen('v_j_u')/4.1,k=Math.floor(t/n);if(k<3)label(3-k,X(720),340,250+(1-(t%n)/n)*90,'#ffd34d');else{const R=(t-n*3)*22;for(const [m,col] of [[1,'#e8431a'],[.75,'#ff9a2a'],[.5,'#ffe07a']]){ctx.fillStyle=col;ctx.beginPath();for(let i=0;i<=30;i++){const a=i/30*TAU,w=R*m*(i%2?1:.8);ctx.lineTo(X(720)+Math.cos(a)*w,270+Math.sin(a)*w);}ctx.fill();}face('j','yell',cx+j,cy+j,big,d);}}
+  if(c==='j'){const n=f.ultN===0?clipLen('v_j_u')/4.1:ultLen*.16,k=Math.floor(t/n);if(k<3){if(f.ultN===0)label(3-k,X(720),340,250+(1-(t%n)/n)*90,'#ffd34d');}else{const R=(t-n*3)*22;for(const [m,col] of [[1,'#e8431a'],[.75,'#ff9a2a'],[.5,'#ffe07a']]){ctx.fillStyle=col;ctx.beginPath();for(let i=0;i<=30;i++){const a=i/30*TAU,w=R*m*(i%2?1:.8);ctx.lineTo(X(720)+Math.cos(a)*w,270+Math.sin(a)*w);}ctx.fill();}face('j','yell',cx+j,cy+j,big,d);}}
   if(c==='m')for(let i=0;i<13;i++){const x=X(((i*92+t*11)%(W+180))-90);ctx.save();ctx.translate(x,0);ctx.scale(d,1);lemming(ctx,0,H-60-Math.abs(Math.sin(t*.45+i))*20,120+(i%3)*18,{kind:i,run:t*.5+i,mood:'yell',rot:.14,t});ctx.restore();}
   ctx.strokeStyle='rgba(255,255,255,.5)';for(let i=0;i<18;i++){const y=(i*67+t*3)%H,l=rnd(80,260),x=X(((i*211-t*46)%(W+400)+W+400)%(W+400)-200);ctx.lineWidth=rnd(1,4);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+l*d,y);ctx.stroke();}
-  subtitle(C,say_?LINES[c][1]:'');
+  subtitle(C,say_?ultLine.text:'');
   if(!say_){const k=26-ultT;fit(C.move,W/2,320,96+Math.max(0,8-k)*22,C.tint,W-60);}
   if(ultT<5){ctx.fillStyle='rgba(255,255,255,'+(5-ultT)/5+')';ctx.fillRect(0,0,W,H);}
 }
@@ -1492,15 +1499,42 @@ function startMatch(ai){
   vsAI=ai;for(const i of [0,1]){F[i]=new Fighter(pick[i]);F[i].ai=ai&&i?{}:null;}F[1].alt=pick[0]===pick[1];round=1;startCut();
 }
 function startRound(){
-  F[0].reset(290,1);F[1].reset(670,-1);parts=[];texts=[];fx=[];bombs=[];herd=[];bones=[];msgs=[];fin=null;hitstop=shake=dark=ultT=0;timeLeft=ROUND;introT=145;mode='intro';SFX.gong();announce('round'+Math.min(3,round),'queue');for(const k in buf)delete buf[k];
+  F[0].reset(290,1);F[1].reset(670,-1);parts=[];texts=[];fx=[];bombs=[];herd=[];bones=[];msgs=[];fin=judge=null;hitstop=shake=dark=ultT=0;timeLeft=ROUND;introT=145;mode='intro';SFX.gong();announce('round'+Math.min(3,round),'queue');for(const k in buf)delete buf[k];
 }
+function winLine(w){const l=lineOf(w.ch,'w',Math.random()*2|0);winText=l.text;announce(l.key,'queue');}
 function endRound(){
   F.forEach(f=>{f.end();f.blocking=false;if(f.y<0)f.y=FLOOR;});
   const w=F[0].hp>F[1].hp?F[0]:F[1].hp>F[0].hp?F[1]:null;
   if(!w){announce('draw','queue');msg='DRAW';msgSub='Round replays';mode='roundover';return;}
-  w.won++;w.won_=true;round++;SFX.win();SFX.cheer(2.2,.3);announce('w_'+w.ch,'queue');if(w.won>=2){announce('champion','queue');announce('v_'+w.ch+'_w','queue');}else if(w.taken===0)announce('flawless','queue');msgSub=w.taken===0?'FLAWLESS!':'';
-  if(w.won>=2){mode='matchover';msg=w.name+(w.c.plural?' WIN':' WINS')+' THE MATCH';msgSub='"'+LINES[w.ch][2]+'"';}
+  w.won++;w.won_=true;round++;SFX.win();SFX.cheer(2.2,.3);announce('w_'+w.ch,'queue');if(w.won>=2){announce('champion','queue');winLine(w);}else if(w.taken===0)announce('flawless','queue');msgSub=w.taken===0?'FLAWLESS!':'';
+  if(w.won>=2){mode='matchover';msg=w.name+(w.c.plural?' WIN':' WINS')+' THE MATCH';msgSub='"'+winText+'"';}
   else{mode='roundover';msg=w.name+(w.c.plural?' WIN':' WINS')+' THE ROUND';}
+}
+// Say something nasty online and Arn himself comes down: the match is over and you lose.
+let judge=null;
+function startJudge(p){
+  if(judge||!['intro','fight','ko','finisher','roundover'].includes(mode))return;
+  judge={p,t:0,hit:clipLen('judge')-40};mode='judge';ultT=hitstop=0;fin=null;herd=[];bones=[];bombs=[];msgs=[];texts=[];
+  F.forEach(f=>{f.end();f.blocking=false;f.alpha=1;f.world=0;f.beam=null;f.charge=0;f.duo=0;f.launched=false;f.vy=0;if(f.y<0)f.y=FLOOR;});
+  SFX.shadow();announce('judge');flash=.6;
+}
+function stepJudge(){
+  const j=judge,t=++j.t,v=F[j.p],w=F[1-j.p];dark=lerp(dark,.8,.08);
+  F.forEach(f=>{f.anim++;f.vx=0;f.state='idle';f.inv=0;if(t<j.hit){f.hitStun=f===v?5:0;}f.physics();f.downT=0;f.animate();});
+  if(t<j.hit){shake=Math.max(shake,1+t/j.hit*5);if(t%5===0)smoke(v.x+rnd(-120,120),FLOOR-rnd(60,300),2,'#3a0014');if(t===j.hit-24)SFX.charge(.4);}
+  if(t===j.hit){
+    v.hitStun=0;v.hp=0;v.vy=-17;v.y-=1;v.launched=true;flash=1;shake=30;SFX.boom();SFX.slash();SFX.ko();SFX.cheer(2.6,.4);
+    for(const o of [-40,0,40])bolt(v.x+o,'#ff2030');slash(v.x,v.y-120,-1.1,'#ff2a3c',190);slash(v.x,v.y-120,1.1,'#ff2a3c',190);explode(v.x,FLOOR-80,1.5);burst(v.x,FLOOR-100,70,'#ff2030',17,46,.3,11);ring(v.x,FLOOR+4,'#ff2030',360);
+  }
+  if(t===j.hit+50)w.won_=true;
+  if(t>=j.hit+110){w.won=2;mode='matchover';msg=w.name+(w.c.plural?' WIN':' WINS')+' THE MATCH';msgSub='Arn struck '+(net.on?j.p===net.me?'you':rivalName():v.name)+' down for bad language';judge=null;SFX.win();announce('w_'+w.ch,'queue');}
+}
+function drawJudge(){                                 // a giant Arn hangs in the air above the guilty one
+  const j=judge,t=j.t,v=F[j.p],A=DOLL.a,q=Math.min(1,t/40),after=t-j.hit,al=after>50?Math.max(0,1-(after-50)/40):q;if(al<=0)return;
+  const side=v.x>W/2?-1:1,x=v.x+side*120,y=FLOOR-96+(1-q)*-160+Math.sin(t*.07)*7;
+  ctx.globalAlpha=al*.75;ctx.drawImage(redGlow,x-300,y-420,600,600);ctx.globalAlpha=al*.16;ctx.fillStyle='#ff2030';for(let i=0;i<8;i++){const a=i/8*TAU+t*.012;ctx.beginPath();ctx.moveTo(x,y-150);ctx.lineTo(x+Math.cos(a)*700,y-150+Math.sin(a)*700);ctx.lineTo(x+Math.cos(a+.14)*700,y-150+Math.sin(a+.14)*700);ctx.fill();}ctx.globalAlpha=1;
+  ctx.save();ctx.translate(x,y);ctx.scale(1.35,1.35);ctx.translate(-x,-FLOOR);A.x=x;A.y=FLOOR-14;A.facing=-side;A.anim=t;A.alpha=al;A.cutMood=t<j.hit?(talking(t)?'yell':'idle'):'yell';
+  A.cutPose=t<j.hit-14?{ln:-.12,hd:-.05,fhx:74,fhy:-176+Math.sin(t*.1)*8,bhx:-68,bhy:-172,ffx:16,ffy:-6,bfx:-12,r:.25}:{ln:.6,fhx:96,fhy:-70,bhx:-60,bhy:-120,ffx:20,bfx:-26,r:.6};A.animate();A.draw();A.cutMood=A.cutPose=null;A.alpha=1;ctx.restore();
 }
 const inputFor=i=>net.live?netInput(i):F[i].ai?aiInput(F[i],F[1-i]):humanInput(KEYS[vsAI?0:i]);
 
@@ -1509,6 +1543,7 @@ function step(){
   if(mode==='paused')return;
   if(mode==='menu'||mode==='help'||mode==='online'){stepFx();return;}
   if(mode==='cut'){stepCut();return;}
+  if(mode==='judge'){stepJudge();stepFx();return;}
   if(mode==='select'){
     for(const c in DOLL){const d=DOLL[c];d.anim++;d.won_=[0,1].some(p=>sel.ok[p]&&ROSTER[sel.cur[p]]===c);d.animate();}
     stepFx();if(sel.wait&&--sel.wait===0)startMatch(vsAI);return;
@@ -1688,21 +1723,22 @@ function draw(){
   if(mode==='cut'){drawCut();return;}
   if(mode==='fight'&&ultT>0&&ultBy){drawUlt();return;}
   // camera follows the fighters and zooms in when they are close
-  const gap=Math.abs(F[0].x-F[1].x),z=F.some(f=>f.angel>.02)?1:mode==='finisher'?1.18:mode==='ko'?1.28:clamp(1.3-gap/1500,1,1.22);
+  const gap=Math.abs(F[0].x-F[1].x),z=mode==='judge'||F.some(f=>f.angel>.02)?1:mode==='finisher'?1.18:mode==='ko'?1.28:clamp(1.3-gap/1500,1,1.22);
   cam.z=lerp(cam.z,z,F.some(f=>f.angel>.02)?.2:.06);cam.x=lerp(cam.x,(F[0].x+F[1].x)/2,.1);
   const half=W/2/cam.z,cx=clamp(cam.x,half,W-half);
   ctx.save();ctx.translate(W/2+rnd(-1,1)*shake,H+rnd(-1,1)*shake*.7);ctx.scale(cam.z,cam.z);ctx.translate(-cx,-H);
   drawStage();
   if(dark>.01){ctx.fillStyle='rgba(6,0,12,'+dark+')';ctx.fillRect(-60,-60,W+120,H+120);}
   const back=F[0].state==='attack'||(fin&&fin.att===F[0])?1:0;
-  drawHerd(false);drawHeaven();F[back].draw();F[1-back].draw();drawHerd(true);for(const f of F)if(f.angel>.02)halo(f.x,f.y-326,1.1,f.angel);for(const m of msgs)bubble(m.x,m.y,m.s,m.c,19);drawBeams();drawBombs();for(const b of bones){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.rot);ctx.globalAlpha=Math.min(1,b.life/12);bone(1);ctx.restore();}ctx.globalAlpha=1;drawWater();if(fin&&fin.fist)gorillaFist(fin.fist.x,fin.fist.y,fin.fist.s);if(fin&&fin.donut)donut(fin.donut.x,fin.donut.y,112,fin.donut.rot);if(fin&&fin.att.ch==='s'&&fin.t<=94&&fin.jx!==undefined){const f=DOLL.s;f.x=fin.jx;f.y=FLOOR;f.dog=0;f.facing=fin.vic.x>=fin.jx?1:-1;f.anim=frame;f.cutMood=Math.floor(fin.t/6)%2?'yell':'idle';f.cutPose={fhx:92,fhy:-138,bhx:-30,bhy:-84,r:.3};f.animate();f.draw();f.cutMood=f.cutPose=null;}
+  drawHerd(false);if(mode==='judge')drawJudge();drawHeaven();F[back].draw();F[1-back].draw();drawHerd(true);for(const f of F)if(f.angel>.02)halo(f.x,f.y-326,1.1,f.angel);for(const m of msgs)bubble(m.x,m.y,m.s,m.c,19);drawBeams();drawBombs();for(const b of bones){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.rot);ctx.globalAlpha=Math.min(1,b.life/12);bone(1);ctx.restore();}ctx.globalAlpha=1;drawWater();if(fin&&fin.fist)gorillaFist(fin.fist.x,fin.fist.y,fin.fist.s);if(fin&&fin.donut)donut(fin.donut.x,fin.donut.y,112,fin.donut.rot);if(fin&&fin.att.ch==='s'&&fin.t<=94&&fin.jx!==undefined){const f=DOLL.s;f.x=fin.jx;f.y=FLOOR;f.dog=0;f.facing=fin.vic.x>=fin.jx?1:-1;f.anim=frame;f.cutMood=Math.floor(fin.t/6)%2?'yell':'idle';f.cutPose={fhx:92,fhy:-138,bhx:-30,bhy:-84,r:.3};f.animate();f.draw();f.cutMood=f.cutPose=null;}
   drawFx();ctx.restore();
   if(flash>0){ctx.fillStyle='rgba(255,255,255,'+flash*.7+')';ctx.fillRect(0,0,W,H);}
-  if(mode==='finisher'||mode==='ko'){ctx.fillStyle='#000';ctx.fillRect(0,H-26,W,26);}
+  if(mode==='finisher'||mode==='ko'||mode==='judge'){ctx.fillStyle='#000';ctx.fillRect(0,H-26,W,26);}
   drawHUD();
   if(mode==='finisher'&&fin.att.ch==='n')chatPanel(fin.att===F[0]?14:W-244,206,230,250,fin.t,4);
   if(mode==='intro')introT>40?label('ROUND '+round,W/2,270,90+Math.max(0,introT-130)*8,'#fff'):label('FIGHT!',W/2,275,110+Math.max(0,introT-30)*8,'#ffd34d');
   else if(mode==='finisher'&&fin.t<fin.end)label(fin.att.c.fin,W/2,160,66+Math.max(0,8-fin.t)*8,fin.att.tint);
+  else if(mode==='judge'){if(judge.t<judge.hit)fit('"You DARE speak such filth? PERISH!"',W/2,H-34,30,'#ff6a5a',W-60);else label('STRUCK DOWN!',W/2,230,100,'#ff2a2a');}
   else if(mode==='ko')label('K.O.',W/2,230,130,'#ff3b3b');
   else if(mode==='paused'){ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(0,0,W,H);label('PAUSED',W/2,62,54,'#fff');drawCombos(104);label('P to resume     Esc for menu     M for sound: '+SOUND[soundMode],W/2,520,20,'#ccc');}
   else if(mode==='roundover'||mode==='matchover'){fit(msg,W/2,200,62,'#ffd34d',W-80);if(msgSub)label(msgSub,W/2,240,28,'#fff');label(mode==='matchover'?(net.on?'ENTER or tap for a rematch':'ENTER or tap to choose fighters'):net.on?'Next round coming up...':'ENTER or tap for next round',W/2,280,22,'#ddd');}
@@ -1712,7 +1748,7 @@ function draw(){
 // Both players run the same match and only exchange button presses (lockstep), plus usernames and chat lines.
 // PeerJS introduces the two devices to each other; after that they talk directly.
 const BUILD='/*BUILD*/', ROOM='arnvsbarrett-room-', QUICK='arnvsbarrett-quick-'+BUILD+'-', SLOTS=6;
-const BIT={left:1,right:2,down:4,up:8,punch:16,kick:32,special:64,sig:128,start:256};
+const BIT={left:1,right:2,down:4,up:8,punch:16,kick:32,special:64,sig:128,start:256,sin:512};
 const net={on:false,live:false,me:0,peer:null,conn:null,token:0,pend:0,rtt:80,delay:3,game:0,heard:0,stall:0,again:[false,false],leaveAt:-9e9};
 const $n=id=>document.getElementById(id), nowMs=()=>performance.now(), local=()=>net.on?net.me:0;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1763,7 +1799,7 @@ function netStart(p,c,me){
   net.peer=p;net.conn=c;net.me=me;net.on=true;net.live=false;net.heard=nowMs();net.rtt=80;net.samples=[];
   c.on('data',m=>{if(net.conn===c)netMsg(m);});c.on('close',()=>{if(net.conn===c)netEnd('Your rival disconnected.');});c.on('error',()=>{if(net.conn===c)netEnd('The connection dropped.');});
   if(me===0)setTimeout(()=>{if(net.peer===p&&!p.destroyed)p.disconnect();},5000);       // frees the room name; the match itself keeps going
-  net.muted=false;net.rival='Rival';net.spam=[];chatReset();netSend({t:'v',v:BUILD,n:myName()});netSelect();SFX.ready();
+  net.muted=net.sin=false;net.rival='Rival';net.spam=[];chatReset();netSend({t:'v',v:BUILD,n:myName()});netSelect();SFX.ready();
 }
 function netSelect(){$n('net').style.display='none';net.live=false;net.again=[false,false];vsAI=false;sel.cur=[0,4];openSelect();}
 const netSend=m=>{const c=net.conn;if(c&&c.open)try{c.send(m);}catch(e){}};
@@ -1849,11 +1885,12 @@ function netInput(p){                                 // the same "remember a pr
 const isHeld=k=>held[KEYS[0][k]]||held[KEYS[1][k]];
 function netStep(){                                   // one step of the match; false means we are still waiting for the rival's buttons
   const n=net.n;if(net.inR[n]===undefined)return false;
-  const at=n+net.delay;net.inL[at]=net.pend|(isHeld('left')?1:0)|(isHeld('right')?2:0)|(isHeld('down')?4:0);net.pend=0;
+  const at=n+net.delay;net.inL[at]=net.pend|(isHeld('left')?1:0)|(isHeld('right')?2:0)|(isHeld('down')?4:0);net.pend=0;if(net.sin&&mode==='fight'){net.inL[at]|=BIT.sin;net.sin=false;}
   netSend({t:'i',g:net.game,n:Math.max(0,at-1),b:net.inL.slice(Math.max(0,at-1),at+1)});
   const both=[0,0];both[net.me]=net.inL[n];both[1-net.me]=net.inR[n];
   simulating=true;
   for(const p of [0,1]){const s=net.pad[p];s.now=both[p];for(const k of ['up','punch','kick','special','sig'])if(both[p]&BIT[k])s[k]=tick;if(both[p]&BIT.start)net.skip[p]=true;}
+  for(const p of [0,1])if(both[p]&BIT.sin)startJudge(p);
   const st=mode+(cut?cut.n:'')+round;if(st!==net.stage){net.stage=st;net.skip=[false,false];net.wait=0;for(const p of [0,1])if(mode==='intro')for(const k of ['up','punch','kick','special','sig'])delete net.pad[p][k];}
   net.wait++;
   if(mode==='cut'&&net.skip[0]&&net.skip[1]&&cut.t>12)skipCut();
@@ -1883,31 +1920,47 @@ function drawNet(){                                   // small online messages o
   if(mode==='matchover')label(net.again[net.me]?'Waiting for your rival...':net.again[1-net.me]?rivalName()+' wants a rematch!':'',W/2,316,22,'#9fe8ff');
   if(net.live&&mode==='fight')label(Math.round(net.rtt)+' ms',W/2,96,12,net.rtt<90?'#9be37a':net.rtt<180?'#ffd34d':'#ff7a5a',undefined,3);
 }
-// ----- usernames and chat. Strangers (quick match) can only send the ready-made lines; friends in a room can type.
+// ----- usernames and chat. Anyone can type. In a quick match, trading accounts or personal details is blocked as well.
 const SAY=['Hi!','Good luck!','Good game!','Nice one!','Balright!','LOL','Ouch!','Rematch?','One sec','Sorry!','W','Bye!'];
-const BAD=JSON.parse(atob(/*WORDS*/"W10=")),BADSET=new Set(BAD),BADLONG=BAD.filter(w=>w.length>4).map(w=>w.replace('*',''));      // words marked * are blocked even inside longer words
-function rude(t){                                     // catches swaps like 0 for o, stretched letters and spaced-out words
+const BAD=JSON.parse(atob(/*WORDS*/"W10=")),BADSET=new Set(BAD);
+// these are only hidden, Arn lets them slide
+const MILD=new Set(['ass','arse','balls','boob','boobs','butt','piss','poop','pawn','knob','turd','sex','lust','muff','wang','spac','hoar','teets','dink','pron','pube','penis','vulva','semen','boner','crap','bum','lmao','lmfao','hell','damn','sob','horny','poof','tit','tits','titt','booooobs','bloody','pissed','pissoff','doosh','duche','cox','cok','shi','xxx','heshe','hoer','leich','dirsa','woose','asses','arses']);
+const nasty=t=>rude(t,true);
+const CORE=BAD.filter(w=>w[0]==='*').map(w=>w.slice(1)),FINE=/^(assess|snigger(s|ed|ing)?|cummings|scunthorpe|matsushita|saltwater|flatwater|swank(y|ier|iest)?)$/;      // the worst words count even inside longer ones
+function rude(t,harsh){                               // catches swaps like 0 for o, stretched letters and spaced-out words
   const n=t.toLowerCase().replace(/[@4]/g,'a').replace(/3/g,'e').replace(/[1!|]/g,'i').replace(/0/g,'o').replace(/[$5]/g,'s').replace(/7/g,'t').normalize('NFKD').replace(/[^a-z\s_-]/g,'');
   const words=n.split(/[\s_-]+/).filter(Boolean),all=[...words];let run='';
   for(const w of [...words,'  '])if(w.length===1)run+=w;else{if(run.length>2)all.push(run);run='';}
-  return all.some(w=>[w,w.replace(/(.)\1+/g,'$1'),w.replace(/(.)\1+/g,'$1$1')].some(v=>BADSET.has(v)||BADLONG.some(b=>v.includes(b))));
+  return all.some(w=>{
+    if(FINE.test(w))return false;
+    const one=w.replace(/(.)\1+/g,'$1'),forms=[w,w.replace(/(.)\1{2,}/g,'$1'),w.replace(/(.)\1{2,}/g,'$1$1')];
+    if(CORE.some(b=>w.includes(b)||one.includes(b.replace(/(.)\1/g,'$1'))&&!/^(sni|re|e|a)/.test(b)&&b!=='nigg'))return true;
+    return forms.some(v=>[v,v.replace(/s$/,''),v.replace(/e[rd]s?$/,''),v.replace(/ing$/,'')].some((x,q)=>BADSET.has(x)&&(q<2||x.length>3)&&!(harsh&&(MILD.has(x)||MILD.has(v)))));
+  });
 }
 const personal=t=>/(\d[\s.()-]*){6,}|@|https?:|www\.|\.(com|net|org|gg|io|co|me|tv|app)\b/i.test(t);   // phone numbers, emails, links
+const contact=t=>/\b(snapchat|my snap|ur snap|your snap|instagram|my insta|ur insta|discord|whats ?app|telegram|tik ?tok|facebook|roblox|skype|kik|gmail|my (number|address|school)|(phone|cell) ?(number|#)?)\b|how old|\b(what|which) school|where (do|r|are|u|ya|you)\b.{0,12}\b(live|from|at)\b|(ur|your|my|what) age\b|\b(meet|meeting) (up|me|irl)/i.test(t);      // things nobody should ask a stranger
 const cleanName=n=>{n=String(n||'').replace(/[^A-Za-z0-9 _-]/g,'').replace(/\s+/g,' ').trim().slice(0,12);return !n||rude(n)||personal(n)?'Player':n;};
-const cleanText=t=>{t=String(t||'').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,60);return !t?'':rude(t)?'***':personal(t)?'(hidden: no links or contact info)':t;};
+const cleanText=t=>{t=String(t||'').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,60);return !t?'':rude(t)?'***':personal(t)||net.quick&&contact(t)?'(hidden: no personal info)':t;};
 let nameNow='';const myName=()=>nameNow||'Player',rivalName=()=>net.muted?'Rival':net.rival||'Rival';
 try{nameNow=cleanName(localStorage.getItem('avb-name')||'');}catch(e){}
 if(nameNow==='Player')nameNow='';$n('nname').value=nameNow;
 $n('nname').addEventListener('change',e=>{const v=e.target.value.trim();nameNow=cleanName(v);if(v&&nameNow==='Player'&&v.toLowerCase()!=='player')$n('netmsg').textContent='Please pick a different username.';if(nameNow==='Player')nameNow='';e.target.value=nameNow;try{localStorage.setItem('avb-name',nameNow);}catch(e){}});
 function chatLine(me,text){const d=document.createElement('div'),b=document.createElement('b');d.className=me?'me':'them';b.textContent=(me?myName():rivalName())+':';d.append(b,text);const f=$n('feed');f.append(d);while(f.children.length>4)f.firstChild.remove();setTimeout(()=>d.remove(),7000);}
-function chatOpen(on){$n('chat').style.display=on?'block':'none';$n('typing').style.display=net.quick?'none':'flex';$n('mute').textContent=net.muted?'Unmute rival':'Mute rival';for(const k in held)held[k]=false;if(on&&!net.quick&&matchMedia('(pointer:fine)').matches)$n('sayin').focus();if(!on){$n('sayin').blur();cv.focus();}}
+function chatOpen(on){$n('chat').style.display=on?'block':'none';$n('mute').textContent=net.muted?'Unmute rival':'Mute rival';for(const k in held)held[k]=false;if(on&&matchMedia('(pointer:fine)').matches)$n('sayin').focus();if(!on){$n('sayin').blur();cv.focus();}}
 function chatReset(){$n('chat').style.display='none';$n('feed').textContent='';$n('sayin').value='';}
 function mayTalk(){const t=nowMs();net.mine=(net.mine||[]).filter(x=>t-x<6000);if(net.mine.length>=5)return false;net.mine.push(t);return true;}
 function sayQuick(i){if(net.on&&mayTalk()){netSend({t:'say',k:i});chatLine(true,SAY[i]);}chatOpen(false);}
-function sayText(){const x=cleanText($n('sayin').value);$n('sayin').value='';if(x&&net.on&&!net.quick&&mayTalk()){netSend({t:'say',x});chatLine(true,x);}chatOpen(false);}
+function sayText(){
+  const raw=$n('sayin').value,x=cleanText(raw);$n('sayin').value='';
+  if(x&&net.on&&nasty(raw)){net.sin=true;netSend({t:'say',x:'***'});chatLine(true,'***');if(mode!=='fight')chatNote('Arn heard that. He is waiting for you in the next fight...');}
+  else if(x&&net.on&&mayTalk()){netSend({t:'say',x});chatLine(true,x);}
+  chatOpen(false);
+}
+function chatNote(text){const d=document.createElement('div');d.style.color='#ff8a7a';d.textContent=text;$n('feed').append(d);setTimeout(()=>d.remove(),7000);}
 function netHear(m){                                  // checked again on arrival, so a tampered game cannot get around the rules
   const t=nowMs();net.spam=net.spam.filter(x=>t-x<6000);if(net.muted||net.spam.length>=6)return;net.spam.push(t);
-  const x=SAY[m.k]!==undefined&&Number.isInteger(m.k)?SAY[m.k]:net.quick?'':cleanText(m.x);if(x){chatLine(false,x);SFX.blip();}
+  const x=SAY[m.k]!==undefined&&Number.isInteger(m.k)?SAY[m.k]:cleanText(m.x);if(x){chatLine(false,x);SFX.blip();}
 }
 function netTalkKey(code){if(code==='KeyT'){chatOpen($n('chat').style.display!=='block');return true;}const n=/^Digit([1-9])$/.exec(code);if(n){sayQuick(+n[1]-1);return true;}return false;}
 SAY.forEach((t,i)=>{const b=document.createElement('button');if(i<9){const k=document.createElement('span');k.className='key';k.textContent=i+1+'  ';b.append(k);}b.append(t);b.onclick=()=>sayQuick(i);$n('quickchat').append(b);});
@@ -1927,7 +1980,7 @@ function loop(now){
     acc-=1000/60;
   }
   music();draw();if(net.on){ctx=screenCtx;ctx.setTransform(2,0,0,2,0,0);drawNet();}
-  const lv=net.on&&mode!=='online'?'flex':'none',ll=mode==='select'?'none':'';if($n('talk').style.display!==lv)$n('talk').style.display=lv;if($n('leave').style.display!==ll)$n('leave').style.display=ll;
+  const lv=net.on&&mode!=='online'?'flex':'none',ll=mode==='select'?'none':'';if($n('talk').style.display!==lv)$n('talk').style.display=lv;if($n('leave').style.display!==ll)$n('leave').style.display=ll;document.body.classList.toggle('cine',net.on&&(mode==='cut'||mode==='judge'||ultT>0));
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(t=>{last=t;loop(t);});

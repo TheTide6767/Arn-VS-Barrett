@@ -23,7 +23,7 @@ P pauses and M changes the sound. The combo list is on the main menu.
 
 Pick **Online** on the main menu. **Quick match** finds anyone who is waiting. **Make a room** gives you a code to share with a friend, who types it in and presses **Join**. Online needs the game to be on a website, and both players need the same version, so refresh the page if it says they differ.
 
-Usernames are optional. In a quick match, players can only send ready-made messages. In a room with a friend you can type. Both are filtered for bad words, links and contact info, and you can mute your rival.
+Usernames are optional. Players can send ready-made messages or type. Messages are filtered for bad words, links and contact info, and quick matches also block asking for personal details. You can mute your rival. If someone types something nasty, Arn strikes them down and they lose the match.
 
 The two devices connect straight to each other, so each one can see the other's internet address. Some school and work networks block this.
 
