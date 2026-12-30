@@ -1,6 +1,6 @@
 # Arn-VS-Barrett
 
-A 2D fighting game that runs in the browser. Sixteen fighters, each with a special move, an ultimate, a finisher, cutscenes and their own voice. There are eight arenas to pick from, and every fighter has their own victory scene.
+A 2D fighting game that runs in the browser. Seventeen fighters, each with a special move, an ultimate, a finisher, cutscenes and their own voice. There are eight arenas to pick from, and every fighter has their own victory scene.
 
 ## Play
 
