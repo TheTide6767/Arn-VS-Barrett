@@ -17,6 +17,8 @@ Open `index.html` in any browser. Everything is inside that one file. On a phone
 | Ultimate (full meter) | L | O |
 | Finisher (opponent low) | S + L | Down + O |
 
+On phones and tablets, slide your left thumb to move, flick up to jump and hold down to block. The attack buttons are on the right.
+
 P pauses and M changes the sound. The controls and combo list are under How to play on the title screen.
 
 ## Play online
