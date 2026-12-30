@@ -1,6 +1,6 @@
 # Arn-VS-Barrett
 
-A 2D fighting game that runs in the browser. Fifteen fighters, each with a special move, an ultimate, a finisher, cutscenes and their own voice.
+A 2D fighting game that runs in the browser. Fifteen fighters, each with a special move, an ultimate, a finisher, cutscenes and their own voice. There are eight arenas to pick from.
 
 ## Play
 
@@ -17,7 +17,7 @@ Open `index.html` in any browser. Everything is inside that one file. On a phone
 | Ultimate (full meter) | L | O |
 | Finisher (opponent low) | S + L | Down + O |
 
-P pauses and M changes the sound. The combo list is on the main menu.
+P pauses and M changes the sound. The controls and combo list are under How to play on the title screen.
 
 ## Play online
 
