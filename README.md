@@ -1,1 +1,29 @@
 # Arn-VS-Barrett
+
+A 2D fighting game that runs in the browser. Twelve fighters, each with a special move, an ultimate, a finisher, cutscenes and their own voice.
+
+## Play
+
+Open `index.html` in any browser. Everything is inside that one file. On a phone, turn it sideways and use the on-screen buttons.
+
+| | Player 1 | Player 2 |
+|---|---|---|
+| Move | A / D | Left / Right |
+| Jump | W | Up |
+| Block | S | Down |
+| Punch | J | U |
+| Kick | K | I |
+| Special | H | Y |
+| Ultimate (full meter) | L | O |
+| Finisher (opponent low) | S + L | Down + O |
+
+P pauses and M changes the sound. The combo list is on the main menu.
+
+## Change the game
+
+- `src/game.html`: the game code. Edit this one, not `index.html`.
+- `src/faces.json` and `src/voices.json`: the face pictures and voice clips.
+- `build.py`: puts them together into `index.html`. Run `python3 build.py` after every change.
+- `tools/winrates.js`: makes the computer play itself and prints everyone's win rate.
+
+The voices are computer-generated and are not recordings of real people.
