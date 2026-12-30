@@ -29,6 +29,7 @@
   @media (max-height:480px){#net .box{width:min(94vw,560px);padding:8px 16px 10px}#net h2{font-size:22px}#net p{margin:2px 0 6px}#netmenu:not([style*=none]){display:grid!important;grid-template-columns:1fr 1fr;gap:0 8px}#nname,#netmenu small{grid-column:1/3}#net button,#net input{min-height:42px;margin:3px 0}#net small{margin:3px 0 0;font-size:11px;line-height:1.25;text-align:left}#net .row button{flex-basis:80px}}
   #me{display:none;position:fixed;left:calc(var(--l) + 8px);top:calc(var(--t) + 8px);z-index:3;align-items:center;gap:8px;padding:4px 14px 4px 5px;border:2px solid #ffb020;border-radius:26px;background:#1c0e1dee;color:#fff;font:italic 17px Impact,sans-serif;cursor:pointer;touch-action:manipulation}body.menus #me{display:flex}@media (max-width:760px) and (orientation:landscape){#me{padding:3px 10px 3px 4px;font-size:14px;gap:6px}#me canvas{width:30px!important;height:30px!important}}@media (orientation:portrait){#me{top:auto;bottom:calc(var(--b) + 18px);left:50%;transform:translateX(-50%)}}#me canvas,#pface canvas{width:38px;height:38px;border-radius:50%;background:#3a1c40}#me small{color:#ffd34d;font-size:13px}
   #prof{display:none;position:fixed;inset:0;align-items:center;justify-content:center;background:#07040acc;color:#fff;font:15px/1.4 Arial,sans-serif;z-index:7;touch-action:manipulation}#prof .box{box-sizing:border-box;width:min(94vw,560px);max-height:calc(var(--vh) - 12px);overflow:auto;background:#1c0e1d;border:3px solid #ffb020;border-radius:14px;padding:12px 18px}#prof h2{margin:0 0 6px;font:italic 28px Impact,sans-serif;color:#ffd34d;text-align:center}
+  #ptitle{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}#prof #ptitle button{min-height:34px;padding:2px 12px;font-size:15px;border:2px solid transparent;background:#2c1432}#prof #ptitle button.on{border-color:#ffd34d}#prof #ptitle button:disabled{opacity:.45;color:#cbb8c0!important;cursor:default}#prof #ptitle small{margin:0;font:11px Arial,sans-serif}
   #prof input{box-sizing:border-box;width:100%;min-height:42px;border:2px solid #6b4a63;border-radius:8px;background:#0f0711;color:#fff;font:bold 17px Arial,sans-serif;text-align:center;-webkit-user-select:text;user-select:text}#prof button{min-height:42px;border:0;border-radius:8px;background:#4a2f45;color:#fff;font:italic 18px Impact,sans-serif;cursor:pointer}#prof .go{background:#ffb020;color:#1a0a12;width:100%;position:sticky;bottom:-2px;box-shadow:0 0 0 8px #1c0e1d}#pface{display:grid;justify-items:center;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:6px;margin:8px 0}#pface button{padding:3px;min-height:0;background:none;border:3px solid transparent;border-radius:12px;line-height:0}#pface button.on{border-color:#ffd34d;background:#ffd34d33}#pstat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:8px 0}#pstat div{background:#2c1432;border-radius:8px;padding:6px 2px}#pstat b{display:block;font:italic 22px Impact,sans-serif;color:#ffd34d}#pbar{height:12px;border-radius:6px;background:#0f0711;overflow:hidden}#pbar i{display:block;height:100%;background:linear-gradient(90deg,#ff9a1a,#ffe07a)}#prof .row{display:flex;gap:8px;margin:6px 0}#prof .row button{flex:1}#prof small{color:#cbb8c0;display:block;margin:4px 0}
   #netcode{font:italic 46px Impact,sans-serif;color:#6cc4ff;letter-spacing:2px;-webkit-user-select:text;user-select:text}
   #talk{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:6px;z-index:4;gap:8px}#talk button{padding:7px 14px;border:1px solid #fff6;border-radius:8px;background:#0009;color:#ddd;font:13px Arial,sans-serif}
@@ -67,7 +68,8 @@
   <div class="row"><button id="mute" style="flex:1">Mute rival</button><button id="chatx" style="flex:1">Close</button></div></div>
 <div id="talk"><button id="say">CHAT<span class="key"> (T)</span></button><button id="leave">LEAVE</button></div>
 <button id="me" aria-label="Your profile"><span id="mface"></span><span><span id="mname"></span><br><small id="mlvl"></small></span></button>
-<div id="prof"><div class="box"><h2>Your profile</h2><input id="pname" maxlength="12" placeholder="Pick a username" autocomplete="off" spellcheck="false" aria-label="Username"><div id="pface"></div><div id="plv"></div><div id="pbar"><i></i></div><div id="pstat"></div>
+<div id="prof"><div class="box"><h2>Your profile</h2><input id="pname" maxlength="12" placeholder="Pick a username" autocomplete="off" spellcheck="false" aria-label="Username"><div id="pface"></div><div id="ptitle"></div><div id="plv"></div><div id="pbar"><i></i></div><div id="pstat"></div>
+  <div class="row"><input id="psecret" maxlength="40" placeholder="Enter a code" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Secret code"><button id="puse" style="flex:0 0 96px">Redeem</button></div>
   <div class="row"><button id="psave">Copy backup code</button><button id="pload">Use a backup code</button></div><input id="pcode" style="display:none;font-size:13px" placeholder="Paste your backup code here" autocomplete="off" spellcheck="false" aria-label="Backup code"><small id="pmsg">Only online matches count. Saved on this device only: to move it to another phone or computer, copy the backup code and paste it there.</small><button id="pdone" class="go">Done</button></div></div>
 <div id="net"><div class="box"><h2>Online</h2><p id="netmsg" aria-live="polite"></p>
   <div id="netmenu"><input id="nname" style="width:100%;text-transform:none" maxlength="12" placeholder="Your username" autocomplete="off" spellcheck="false" aria-label="Your username"><button id="nq">Quick match</button><button id="nh">Make a room</button>
@@ -1971,7 +1973,7 @@ function drawCut(){
   if(cut.n===2){                                     // versus splash
     const q=Math.min(1,t/14),off=(1-q)*(1-q)*600;
     ctx.save();ctx.translate(W/2,H/2);{const k=1.12-eOut(seg(t,0,22))*.12+t*.0006;ctx.scale(k,k);ctx.rotate((1-eOut(seg(t,0,20)))*-.05);}ctx.translate(-W/2+rnd(-1,1)*wob*.5,-H/2+rnd(-1,1)*wob*.5);[0,1].forEach(i=>{const f=F[i];ctx.save();ctx.beginPath();if(i){ctx.moveTo(W/2+70,0);ctx.lineTo(W,0);ctx.lineTo(W,H);ctx.lineTo(W/2-70,H);}else{ctx.moveTo(0,0);ctx.lineTo(W/2+70,0);ctx.lineTo(W/2-70,H);ctx.lineTo(0,H);}ctx.clip();
-      const x=i?W-215+off:215-off;rays(f.c,x,250);face(f.ch,t>10&&t<60?'yell':'idle',x+rnd(-1,1)*wob,250,((f.ch==='n'?400:f.ch==='o'?290:340)+t*.35)*(1+(1-eOut(seg(t,0,18)))*.7),i?-1:1,(1-eOut(seg(t,0,16)))*(i?.3:-.3));dashes(t,i?-1:1,.22,9);if(t>14)popText(f.name,x,492,62,f.c.tint,360,t-14-i*6);if(net.on)fit(i===net.me?myName():rivalName(),x,60,34,'#fff',330);ctx.restore();});
+      const x=i?W-215+off:215-off;rays(f.c,x,250);face(f.ch,t>10&&t<60?'yell':'idle',x+rnd(-1,1)*wob,250,((f.ch==='n'?400:f.ch==='o'?290:340)+t*.35)*(1+(1-eOut(seg(t,0,18)))*.7),i?-1:1,(1-eOut(seg(t,0,16)))*(i?.3:-.3));dashes(t,i?-1:1,.22,9);if(t>14)popText(f.name,x,492,62,f.c.tint,360,t-14-i*6);if(net.on)fit(i===net.me?myName():rivalName(),x,60,34,'#fff',330);if(net.on&&titleOf(i))label(titleOf(i)[0],x,86,22,titleOf(i)[1]);ctx.restore();});
     ctx.lineJoin='miter';for(const [w,c] of [[22,'rgba(255,211,77,.35)'],[9,'#ffd34d'],[3,'#fff']]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();for(let k=0;k<=9;k++)ctx.lineTo(W/2+70-k*15.6+(k%9?Math.sin(k*7.3+(t>>2)*2.1)*17:0),k*H/9);ctx.stroke();}
     if(t>=10&&t<26){ctx.strokeStyle='rgba(255,255,255,'+(1-seg(t,10,26))+')';ctx.lineWidth=16*(1-seg(t,10,26));ctx.beginPath();ctx.arc(W/2,H/2,seg(t,10,26)*620,0,TAU);ctx.stroke();}
     if(t>10){const e=eBack(seg(t,10,20));ctx.save();ctx.translate(W/2,H/2);ctx.rotate((1-e)*1.2+Math.sin(t*.1)*.03);const k=1+(1-Math.min(1,e))*3;ctx.scale(k,k);ctx.fillStyle='#ffd34d';ctx.strokeStyle='#0b0410';ctx.lineWidth=6;ctx.beginPath();for(let i=0;i<28;i++){const a=i/28*TAU+t*.01,l=i%2?78:108+Math.sin(t*.25+i)*5;ctx.lineTo(Math.cos(a)*l,Math.sin(a)*l);}ctx.closePath();ctx.fill();ctx.stroke();label('VS',-3,36,100,'#fff');ctx.restore();}ctx.restore();wipe(1-seg(t,0,10),'#ffd34d','#12060f');wipe(seg(t,85,95),F[0].c.bar,F[1].c.bar);
@@ -2499,6 +2501,7 @@ function drawHUD(){
     for(let k=0;k<2;k++){ctx.fillStyle=k<f.won?'#ffd34d':'#2a1420';ctx.strokeStyle='#12060f';ctx.lineWidth=3;ctx.beginPath();ctx.arc(X(406-k*22),76,7,0,TAU);ctx.stroke();ctx.fill();}
     {const k=vsAI||net.on||!i?'H':'Y',ok=!f.cd;label((f.ai||away(i)||TOUCH?'':k+': ')+f.c.sig+(f.grow?'   +'+f.grow+' DMG':''),X(88),103,13,ok?'#fff':'#8a7a84',al,3);if(!ok)slab(X(90),108,70,4,1-f.cd/(f.c.cd||SIGCD),dir,f.tint);}
     if(net.on)label(i===net.me?myName():rivalName(),X(418),98,15,i===net.me?'#9fe8ff':'#ffb3a8',i?'left':'right',3);
+    if(net.on&&titleOf(i))label(titleOf(i)[0],X(418),113,13,titleOf(i)[1],i?'left':'right',3);
     if(mode==='fight'&&f.combo>=2&&tick-f.lastHit<55){label(f.combo+' HITS',X(34),176,46,f.tint,al);label(Math.round(f.comboDmg)+' DAMAGE',X(34),200,20,'#fff',al);}
     if(mode==='fight'&&f.comboName&&tick-f.comboAt<75){const a=tick-f.comboAt;label(f.comboName+'!',X(34),238,32+Math.max(0,8-a)*4,'#ffd34d',al);}
     if(!f.ai&&!away(i)&&canFinish(f,F[1-i]))label('FINISH! '+(TOUCH?'':vsAI||net.on||!i?'S + L':'DOWN + O'),X(34),138,24,frame%16<8?'#ffd34d':'#fff',al);
@@ -2578,7 +2581,8 @@ function drawSelect(){
     else if(B&&B.show)label('NO BAN',cx,290,48,'#8a6a78');else label('?',cx,300,150,'#4a3040');
     if(B&&live&&(B.show||mine)){ctx.restore();ctx.save();path();ctx.clip();ctx.strokeStyle='rgba(255,60,60,.85)';ctx.lineWidth=16;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(cx-95,150);ctx.lineTo(cx+95,345);ctx.moveTo(cx+95,150);ctx.lineTo(cx-95,345);ctx.stroke();}
     ctx.restore();path();ctx.lineWidth=4;ctx.strokeStyle=sel.ok[p]?COL[p]:live?'#c9a27a':'#4a3040';ctx.stroke();ctx.restore();
-    if(net.on)fit(who_(p)+(p===net.me?'  LV '+lvlOf(me_.x)[0]:net.lv?'  LV '+net.lv:'')+(sel.ok[p]||B&&B.v[p]!==null?' ✓':''),cx,108,24,COL[p],250);else label(TAG[p]+(sel.ok[p]?' ✓':''),p?W-46:46,112,26,COL[p]);
+    if(net.on)fit(who_(p)+(p===net.me?'  LV '+lvlOf(me_.x)[0]:net.lv?'  LV '+net.lv:'')+(sel.ok[p]||B&&B.v[p]!==null?' ✓':''),cx,104,24,COL[p],250);else label(TAG[p]+(sel.ok[p]?' ✓':''),p?W-46:46,112,26,COL[p]);
+    if(net.on&&titleOf(p))label(titleOf(p)[0],cx,124,17,titleOf(p)[1],undefined,4);
     if(live){fit(C.name,cx,388,36,C.tint,260);fit('ULTIMATE: '+C.move,cx,410,18,'#ffd34d',262);label(C.info[0],cx,428,14,'#eee',undefined,3);label(C.info[1],cx,443,14,'#eee',undefined,3);fit('SPECIAL: '+C.sig,cx,463,16,'#fff',250);}
   }
   for(let i=ROSTER.length;i<18;i++){const x=GRID.x+(i%GRID.n)*GRID.sx,y=GRID.y+(i/GRID.n|0)*GRID.sy;ctx.fillStyle='rgba(20,8,16,.8)';ctx.fillRect(x,y,GRID.w,GRID.h);ctx.lineWidth=2;ctx.strokeStyle='#4a2f3c';ctx.strokeRect(x,y,GRID.w,GRID.h);label('?',x+GRID.w/2,y+74,48,'#4a3040');}
@@ -2745,7 +2749,7 @@ function netStart(p,c,me){
   net.peer=p;net.conn=c;net.me=me;net.on=true;net.live=false;net.heard=nowMs();net.rtt=80;net.samples=[];
   net.key=null;net.lost=0;net.lastGo=null;net.said=false;netHook(c);if(me===0)backDoor();
   keepAwake(true);setTimeout(()=>{if(net.peer===p&&!p.destroyed)p.disconnect();},5000);       // frees the room name; the match itself keeps going
-  net.muted=net.sin=false;net.rival='Rival';net.spam=[];chatReset();net.lv=0;netSend({t:'v',v:BUILD,n:myName(),l:lvlOf(me_.x)[0]});netSelect();SFX.ready();
+  net.muted=net.sin=false;net.rival='Rival';net.spam=[];chatReset();net.lv=0;net.rt='';net.proved='';net.nonce=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');netSend({t:'v',v:BUILD,n:myName(),l:lvlOf(me_.x)[0],tt:myTitle(),q:net.nonce});netSelect();SFX.ready();
 }
 function netSelect(){$n('net').style.display='none';net.live=false;net.again=[false,false];vsAI=false;sel.cur=[0,4];openSelect();}
 const netSend=m=>{const c=net.conn;if(c&&c.open)try{c.send(m);}catch(e){}};
@@ -2812,7 +2816,8 @@ function netMsg(m){
   if(m.t==='i'){if(m.g===net.game)for(let k=0;k<m.b.length;k++)net.inR[m.n+k]=m.b[k];else if(m.g===net.game+1)net.early.push(m);}
   else if(m.t==='p')netSend({t:'q',s:m.s});
   else if(m.t==='q'){net.samples.push(nowMs()-m.s);if(net.samples.length>9)net.samples.shift();net.rtt=[...net.samples].sort((a,b)=>a-b)[net.samples.length*.7|0];}
-  else if(m.t==='v'){net.rival=cleanName(m.n);net.lv=clamp(Math.floor(+m.l)||0,0,99);if(m.v!==BUILD)netEnd('You have different versions of the game. Both of you should refresh the page.');}
+  else if(m.t==='own'){const q=net.nonce,t=String(m.o);if(typeof m.s==='string'&&m.s.length<200&&!net.proved){net.proved=q;secretCheck(t,q,m.s).then(ok=>{if(ok&&net.on&&net.nonce===q)net.rt=t;});}}
+  else if(m.t==='v'){net.rival=cleanName(m.n);net.lv=clamp(Math.floor(+m.l)||0,0,99);if(typeof m.tt==='string'&&Object.hasOwn(TITLES,m.tt)&&!isSecret(m.tt))net.rt=m.tt;netProve(m.q);if(m.v!==BUILD)netEnd('You have different versions of the game. Both of you should refresh the page.');}
   else if(m.t==='cur'){if(mode==='select'&&!banning()&&ROSTER[m.i]&&!sel.ok[1-net.me])sel.cur[1-net.me]=m.i;}
   else if(m.t==='ban'){if(m.g===net.game&&(mode==='matchover'||mode==='select')){if(mode==='matchover')netSelect();if(banning())banSet(1-net.me,m.i);}}
   else if(m.t==='pick'){if(ROSTER[m.i]){if(mode==='matchover')netSelect();if(sel.ban&&sel.ban.v[1-net.me]===null&&(m.b===-1||ROSTER[m.b]))sel.ban.v[1-net.me]=m.b;sel.cur[1-net.me]=m.i;selLock(1-net.me,true);}}
@@ -2836,6 +2841,10 @@ function netBegin(m){
   simulating=true;startMatch(false);simulating=false;
 }
 net.early=[];net.theirs={};net.hash={};
+async function netProve(q){                            // answer the rival's fresh question with my secret title's key
+  const t=myTitle();if(!secretKeys[t]||typeof q!=='string'||!/^[0-9a-f]{32}$/.test(q))return;try{const s=tob(await crypto.subtle.sign(SG,secretKeys[t],msgOf(t,q)));netSend({t:'own',o:t,s});}catch(e){}
+}
+const titleOf=p=>TITLES[p===net.me?myTitle():net.rt]||null;
 function netAgain(){if(net.again[0]&&net.again[1])netSelect();}
 function netInput(p){                                 // the same "remember a press briefly" rule as local play
   const s=net.pad[p],hit=k=>s[k]!==undefined&&tick-s[k]<=11;
@@ -2905,9 +2914,28 @@ const contact=t=>/\b(snapchat|my snap|ur snap|your snap|instagram|my insta|ur in
 const cleanName=n=>{n=String(n||'').replace(/[^A-Za-z0-9 _-]/g,'').replace(/\s+/g,' ').trim().slice(0,12);return !n||rude(n)||personal(n)?'Player':n;};
 const cleanText=t=>{t=String(t||'').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,60);return !t?'':rude(t)?'***':personal(t)||net.quick&&contact(t)?'(hidden: no personal info)':t;};
 // A profile is a name, a face and a record. It lives in this browser. There is no password and nothing is uploaded
-const PROF={n:'',f:'b',w:0,l:0,s:0,b:0,x:0,u:{},v:2};let me_={...PROF,u:{}};
+// Titles: most are earned online. Secret ones need a code. The code is not in here: it opens a locked signing key, and rivals check a fresh
+// signature before they show the title, so editing a save file or this page is not enough to fake it in front of others
+const TITLES={rookie:['ROOKIE','#cbd5e0','',()=>true],fire:['ON FIRE','#ff9a4a','3 wins in a row',m=>m.b>=3],brawler:['BRAWLER','#8dff7a','5 online wins',m=>m.w>=5],veteran:['VETERAN','#4fc3ff','level 10',m=>lvlOf(m.x)[0]>=10],champ:['CHAMPION','#ffd34d','25 online wins',m=>m.w>=25],unstop:['UNSTOPPABLE','#ff5a8a','10 wins in a row',m=>m.b>=10],legend:['LEGEND','#c98aff','level 25',m=>lvlOf(m.x)[0]>=25],owner:['OWNER','#ff4a4a','secret',()=>!!secretKeys.owner]};
+const SECRETS=[
+  {t:'owner',s:'SCxlIaAjvGHLvj/+jtpOtg==',iv:'PGIY4H9DB5Ht6e+4',box:'Ae7i/M6JxkWsLRBfj+adoMKi2y+WN54WW8VllQGmeQmyqacjqY/bQzQ1/w0ayzq9f9z/oKH8YR6KP9v50M2MjUGFS0eb+oyJ8NnfqHxsJI1gdy0+pMosnXEimRmQ+cbc/dD50m88F63jvHThr5EBwX6IHdUhZ9E7GE+lx151HHfbIe7VpopCLDLpDxS0AXS/GwDgLk3xjlvMTQ==',pub:'BFIeQ4CVePuAfPXBGWS06GdcQY5tydWUwq9LrUqT5Ehi6tNcMNdDtY1kzNwKugVfc87+J3FAN6+UClFfIIuPU/8='},
+];
+const secretKeys={},isSecret=t=>SECRETS.some(v=>v.t===t),hasTitle=t=>!!TITLES[t]&&!!TITLES[t][3](me_),myTitle=()=>hasTitle(me_.t)?me_.t:'rookie';
+const unb=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),tob=b=>btoa(String.fromCharCode(...new Uint8Array(b))),EC={name:'ECDSA',namedCurve:'P-256'},SG={name:'ECDSA',hash:'SHA-256'},msgOf=(t,q)=>new TextEncoder().encode('avb-title|'+t+'|'+q);
+async function secretCheck(t,q,sig){const v=SECRETS.find(v=>v.t===t);try{return !!v&&await crypto.subtle.verify(SG,await crypto.subtle.importKey('raw',unb(v.pub),EC,false,['verify']),unb(sig),msgOf(t,q));}catch(e){return false;}}
+async function secretUse(t,pk){                       // only counts if this key really belongs to the title
+  try{const k=await crypto.subtle.importKey('pkcs8',unb(pk),EC,false,['sign']),sig=tob(await crypto.subtle.sign(SG,k,msgOf(t,'self')));if(!await secretCheck(t,'self',sig))return false;secretKeys[t]=k;return true;}catch(e){return false;}
+}
+async function redeem(code){
+  const raw=new TextEncoder().encode(String(code).trim().toLowerCase());
+  for(const v of SECRETS)try{const base=await crypto.subtle.importKey('raw',raw,'PBKDF2',false,['deriveKey']),k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:unb(v.s),iterations:600000},base,{name:'AES-GCM',length:256},false,['decrypt']),pk=tob(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb(v.iv)},k,unb(v.box)));
+    if(await secretUse(v.t,pk)){try{localStorage.setItem('avb-key-'+v.t,pk);}catch(e){}return v.t;}}catch(e){}
+  return null;
+}
+async function secretLoad(){for(const v of SECRETS){let pk=null;try{pk=localStorage.getItem('avb-key-'+v.t);}catch(e){}if(pk)await secretUse(v.t,pk);}profShow();}
+const PROF={n:'',f:'b',w:0,l:0,s:0,b:0,x:0,u:{},v:2,t:'rookie'};let me_={...PROF,u:{}};
 const lvlNeed=l=>60+l*40,lvlOf=x=>{let l=1;while(x>=lvlNeed(l)&&l<99){x-=lvlNeed(l);l++;}return [l,x,lvlNeed(l)];};
-function profClean(o){const n=(v,m=1e6)=>Math.min(m,Math.max(0,Math.floor(+v)||0)),p={n:o.n?cleanName(o.n):'',f:ROSTER.includes(o.f)?o.f:'b',w:n(o.w),l:n(o.l),s:n(o.s),b:n(o.b),x:n(o.x),u:{},v:2};if(o.v!==2){const w=n(o.ow);return {...p,n:p.n==='Player'?'':p.n,w,l:0,s:0,b:0,x:w*50};}      // older profiles mixed in computer matches: only the online wins carry over
+function profClean(o){const n=(v,m=1e6)=>Math.min(m,Math.max(0,Math.floor(+v)||0)),p={n:o.n?cleanName(o.n):'',f:ROSTER.includes(o.f)?o.f:'b',w:n(o.w),l:n(o.l),s:n(o.s),b:n(o.b),x:n(o.x),u:{},v:2,t:Object.hasOwn(TITLES,o.t)?o.t:'rookie'};if(o.v!==2){const w=n(o.ow);return {...p,n:p.n==='Player'?'':p.n,w,l:0,s:0,b:0,x:w*50};}      // older profiles mixed in computer matches: only the online wins carry over
   if(p.n==='Player')p.n='';if(o.u&&typeof o.u==='object')for(const c of ROSTER)if(o.u[c])p.u[c]=n(o.u[c]);return p;}
 function profSave(){try{localStorage.setItem('avb-me',JSON.stringify(me_));}catch(e){}profShow();}
 const sum_=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36);};
@@ -2915,13 +2943,14 @@ const profCode=()=>{const t=btoa(JSON.stringify(me_));return 'AVB-'+t+'-'+sum_(t
 function profRead(c){const m=/^AVB-([A-Za-z0-9+/=]+)-([a-z0-9]+)$/.exec(String(c).replace(/\s+/g,''));if(!m||sum_(m[1])!==m[2])return null;try{return profClean(JSON.parse(atob(m[1])));}catch(e){return null;}}
 function faceChip(c){const k=c==='s'?'sj':c,v=document.createElement('canvas');v.width=v.height=96;const g=v.getContext('2d'),im=IMG[k+'_idle'],go=()=>{const z=Math.min(92/im.naturalHeight,92/im.naturalWidth);g.fillStyle=CH[c].bg;g.fillRect(0,0,96,96);g.drawImage(im,48-im.naturalWidth*z/2,50-im.naturalHeight*z/2,im.naturalWidth*z,im.naturalHeight*z);};if(im.complete&&im.naturalWidth)go();else im.addEventListener('load',go,{once:true});return v;}
 function profShow(){
-  const [l,x,n]=lvlOf(me_.x);$n('mface').replaceChildren(faceChip(me_.f));$n('mname').textContent=me_.n||'Make your profile';$n('mlvl').textContent='LEVEL '+l;
+  const [l,x,n]=lvlOf(me_.x);$n('mface').replaceChildren(faceChip(me_.f));$n('mname').textContent=me_.n||'Make your profile';{const T=TITLES[myTitle()],b=document.createElement('span');b.textContent=T[0];b.style.color=T[1];$n('mlvl').replaceChildren('LEVEL '+l+'  ',b);}
   if($n('prof').style.display!=='flex')return;$n('plv').textContent='Level '+l+'   ('+x+' of '+n+' points to the next one)';$n('pbar').firstChild.style.width=100*x/n+'%';const fav=Object.keys(me_.u).sort((a,b)=>me_.u[b]-me_.u[a])[0];
   $n('pstat').replaceChildren(...[[me_.w,'wins'],[me_.l,'losses'],[me_.w+me_.l?Math.round(100*me_.w/(me_.w+me_.l))+'%':'-','win rate'],[me_.b,'best streak']].map(([v,t])=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=v;d.append(b,t);return d;}));
+  $n('ptitle').replaceChildren(...Object.keys(TITLES).filter(t=>!isSecret(t)||hasTitle(t)).map(t=>{const T=TITLES[t],b=document.createElement('button'),ok=hasTitle(t);b.textContent=T[0];b.style.color=T[1];b.disabled=!ok;if(!ok){const s=document.createElement('small');s.textContent=T[2];b.append(s);}b.classList.toggle('on',t===myTitle());b.onclick=()=>{me_.t=t;SFX.move();profSave();};return b;}));
   if(!$n('pface').children.length)for(const c of ROSTER){const b=document.createElement('button');b.append(faceChip(c));b.dataset.c=c;b.setAttribute('aria-label',CH[c].name);b.onclick=()=>{me_.f=c;SFX.move();profSave();};$n('pface').append(b);}
   for(const b of $n('pface').children)b.classList.toggle('on',b.dataset.c===me_.f);if(fav)$n('plv').textContent+='   Favorite: '+CH[fav].name;
 }
-function profOpen(){initAudio();$n('prof').style.display='flex';$n('pname').value=me_.n;$n('pcode').style.display='none';$n('pmsg').textContent='Only online matches count. Saved on this device only: to move it to another phone or computer, copy the backup code and paste it there.';profShow();}
+function profOpen(){initAudio();$n('prof').style.display='flex';$n('pname').value=me_.n;$n('pcode').style.display='none';$n('psecret').value='';$n('psecret').placeholder='Enter a code';$n('pmsg').textContent='Only online matches count. Saved on this device only: to move it to another phone or computer, copy the backup code and paste it there.';profShow();}
 function profResult(won,mineCh){                      // called once when a match ends
   me_.u[mineCh]=(me_.u[mineCh]||0)+1;const was=lvlOf(me_.x)[0];if(won){me_.w++;me_.s++;me_.b=Math.max(me_.b,me_.s);}else{me_.l++;me_.s=0;}const pts=won?50+Math.min(20,me_.s*2):15;me_.x+=pts;profSave();const now_=lvlOf(me_.x)[0];net.gain='+'+pts+' POINTS'+(now_>was?'   LEVEL UP! You are level '+now_:'');
 }
@@ -2932,7 +2961,12 @@ try{const o=JSON.parse(localStorage.getItem('avb-me')||'null');if(o)me_=profClea
 $n('me').onclick=profOpen;$n('pdone').onclick=()=>{const v=$n('pname').value.trim(),n=cleanName(v);if(v&&n==='Player'&&v.toLowerCase()!=='player'){$n('pmsg').textContent='Please pick a different username.';return;}me_.n=v?n:'';if(me_.n==='Player')me_.n='';nameNow=me_.n;$n('nname').value=nameNow;$n('prof').style.display='none';profSave();cv.focus();};
 $n('psave').onclick=async()=>{const c=profCode();try{await navigator.clipboard.writeText(c);$n('pmsg').textContent='Copied! Keep it somewhere safe, like your notes.';}catch(e){$n('pcode').style.display='block';$n('pcode').value=c;$n('pcode').select();$n('pmsg').textContent='Copy the code above and keep it somewhere safe.';}};
 $n('pload').onclick=()=>{const b=$n('pcode');if(b.style.display==='none'){b.style.display='block';b.value='';b.focus();$n('pmsg').textContent='Paste your code, then press "Use a backup code" again. It replaces the profile on this device.';return;}const p=profRead(b.value);if(!p){$n('pmsg').textContent='That code does not work. Make sure you copied all of it.';return;}me_=p;nameNow=me_.n;$n('nname').value=$n('pname').value=me_.n;b.style.display='none';profSave();$n('pmsg').textContent='Welcome back'+(me_.n?', '+me_.n:'')+'!';};
-$n('prof').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'&&e.target===$n('pname'))$n('pdone').click();if(e.key==='Escape')$n('pdone').click();});
+$n('puse').onclick=async()=>{
+  const i=$n('psecret'),b=$n('puse');if(b.disabled||!i.value.trim())return;b.disabled=true;$n('pmsg').textContent='Checking...';const t=await redeem(i.value);b.disabled=false;
+  if(!t){SFX.block();i.value='';i.placeholder='That code does not work';$n('pmsg').textContent='That code does not work.';return;}
+  i.value='';i.placeholder=TITLES[t][0]+' unlocked!';me_.t=t;SFX.ready();SFX.cheer(1.2,.25);profSave();$n('pmsg').textContent='Unlocked the '+TITLES[t][0]+' title! It is on now. Backup codes do not include it, so enter this code again on your other devices.';
+};
+$n('prof').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'&&e.target===$n('psecret'))$n('puse').click();if(e.key==='Enter'&&e.target===$n('pname'))$n('pdone').click();if(e.key==='Escape')$n('pdone').click();});
 $n('nname').addEventListener('change',e=>{const v=e.target.value.trim();nameNow=cleanName(v);if(v&&nameNow==='Player'&&v.toLowerCase()!=='player')$n('netmsg').textContent='Please pick a different username.';if(nameNow==='Player')nameNow='';e.target.value=nameNow;me_.n=nameNow;profSave();});
 function chatLine(me,text){const d=document.createElement('div'),b=document.createElement('b');d.className=me?'me':'them';b.textContent=(me?myName():rivalName())+':';d.append(b,text);const f=$n('feed');f.append(d);while(f.children.length>4)f.firstChild.remove();setTimeout(()=>d.remove(),7000);}
 function chatOpen(on){$n('chat').style.display=on?'block':'none';$n('mute').textContent=net.muted?'Unmute rival':'Mute rival';for(const k in held)held[k]=false;if(on&&matchMedia('(pointer:fine)').matches)$n('sayin').focus();if(!on){$n('sayin').blur();cv.focus();}}
@@ -2959,7 +2993,7 @@ $n('nt').onclick=testNet;$n('nq').onclick=goQuick;$n('nh').onclick=goHost;$n('nj
 $n('netin').addEventListener('keydown',e=>{if(e.key==='Enter')goJoin();});$n('leave').onclick=netLeave;
 
 // ---------- loop: fixed 60 steps a second, so speed is the same on every screen ----------
-profShow();setArena(0);setRes();layout();el('load').remove();let last=0,acc=0;
+profShow();secretLoad();setArena(0);setRes();layout();el('load').remove();let last=0,acc=0;
 let slowF=0,fastF=0;
 function pace(ms){                                    // two bad seconds in a row: draw fewer pixels
   if(document.hidden||ms>250)return;if(ms>21.5)slowF++;else fastF++;if(slowF+fastF<120)return;if(slowF>66&&RES>1){resCap=Math.max(1,RES-.25);setRes();}slowF=fastF=0;
