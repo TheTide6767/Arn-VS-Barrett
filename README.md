@@ -19,11 +19,22 @@ Open `index.html` in any browser. Everything is inside that one file. On a phone
 
 P pauses and M changes the sound. The combo list is on the main menu.
 
+## Play online
+
+Pick **Online** on the main menu. **Quick match** finds anyone who is waiting. **Make a room** gives you a code to share with a friend, who types it in and presses **Join**. Online needs the game to be on a website, and both players need the same version, so refresh the page if it says they differ.
+
+There is no chat. The two devices connect straight to each other, so each one can see the other's internet address. Some school and work networks block this.
+
 ## Change the game
 
 - `src/game.html`: the game code. Edit this one, not `index.html`.
 - `src/faces.json` and `src/voices.json`: the face pictures and voice clips.
+- `src/peerjs.min.js`: [PeerJS](https://peerjs.com) (MIT license), which introduces the two devices for online play.
 - `build.py`: puts them together into `index.html`. Run `python3 build.py` after every change.
 - `tools/winrates.js`: makes the computer play itself and prints everyone's win rate.
 
 The voices are computer-generated and are not recordings of real people.
+
+### Keeping online play in step
+
+Both devices run the whole fight themselves and only send button presses, so a match must come out exactly the same on both. In code that affects the fight, use `Math.random()` as normal (online it uses shared dice), and never use the clock, the sound or the screen size to decide anything.
