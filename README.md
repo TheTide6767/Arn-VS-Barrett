@@ -29,6 +29,8 @@ If the connection drops mid-match, both players keep the match and reconnect by 
 
 Your profile (name, picture, wins and level, from online matches only) is saved in your browser only. A backup code moves it to another device.
 
+Every online match starts with a ban: both players secretly pick one fighter that nobody can use, with 20 seconds to choose.
+
 Usernames are optional. Players can send ready-made messages or type. Messages are filtered for bad words, links and contact info, and quick matches also block asking for personal details. You can mute your rival. If someone types something nasty, Arn strikes them down and they lose the match.
 
 The two devices connect straight to each other, so each one can see the other's internet address. Some school and work networks block this.

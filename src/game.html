@@ -133,7 +133,7 @@ const ROSTER=['b','j','c','r','a','l','g','m','t','z','s','n','o','x','h','d','k
 // fine-tuning from thousands of computer matches: multiplies all of a fighter's damage
 const PWR={"b": 1.058, "j": 1.023, "c": 0.984, "r": 1.016, "a": 1.134, "l": 0.992, "g": 1.069, "m": 0.915, "t": 0.88, "z": 0.915, "s": 1.018, "n": 0.9, "o": 0.915, "x": 0.935, "h": 0.91, "d": 0.92, "k": 1.02, "e": 0.97};
 const pick=['b','a'];                    // chosen fighter for each side
-const sel={cur:[0,4],ok:[false,false],wait:0};
+const sel={cur:[0,4],ok:[false,false],wait:0,ban:null};
 
 // ---------- state ----------
 let mode='menu', prevMode='fight', frame=0, tick=0;
@@ -164,10 +164,24 @@ function menuPick(i){
   if(i===1&&TOUCH&&!matchMedia('(any-pointer:fine)').matches)openOnline('Two players on phones play online: make a room and send your friend the code.');
   else if(i<2){vsAI=i===0;openSelect();} else if(i===2)openOnline(); else if(i===3)diff=(diff+1)%3; else if(i===4)soundMode=(soundMode+1)%3; else mode='help';
 }
-function openSelect(){map.vote=[null,null];sel.ok=[false,false];sel.wait=0;mode='select';announce('choose');}
+function openSelect(){map.vote=[null,null];sel.ok=[false,false];sel.wait=0;mode='select';sel.ban=net.on?{v:[null,null],left:1200,show:0,done:false}:null;announce(net.on?'ban':'choose');}
+// Online matches start with a ban: both players secretly rule out one fighter (-1 means they ran out of time), then both bans are shown
+const banning=()=>!!sel.ban&&!sel.ban.done,isBanned=i=>!!sel.ban&&sel.ban.v[0]!==null&&sel.ban.v[1]!==null&&sel.ban.v.includes(i);
+function banSend(){netSend({t:'ban',i:sel.ban.v[net.me],g:net.game});}
+function banSet(p,i){
+  const b=sel.ban;if(!b||b.v[p]!==null||!(i===-1||ROSTER[i]))return;b.v[p]=i;if(p===net.me){banSend();SFX.pick();}
+  if(b.v[0]!==null&&b.v[1]!==null){b.show=130;flash=.4;SFX.stinger();if(Math.max(...b.v)>=0)announce('banned');}
+}
+function banEnd(){sel.ban.done=true;announce('choose','queue');}
+function stepBan(){
+  const b=sel.ban;if(b.show){if(--b.show===0)banEnd();return;}
+  b.left--;if(b.v[net.me]===null){if(b.left<=0)banSet(net.me,-1);}else if(b.left%120===0)banSend();      // repeated in case the first one was lost
+}
 // in 1 player you pick your fighter, then your opponent; in 2 player both pick at once
-function selMove(p,d){if(!sel.ok[p]){const N=ROSTER.length,M=Math.abs(d)>1?Math.ceil(N/GRID.n)*GRID.n:N;let i=sel.cur[p];do i=(i+d+M)%M;while(i>=N);sel.cur[p]=i;SFX.move();if(net.on)netSend({t:'cur',i});}}
-function selLock(p,remote){if(sel.ok[p])return;sel.ok[p]=true;if(net.on&&!remote)netSend({t:'pick',i:sel.cur[p]});pick[p]=ROSTER[sel.cur[p]];SFX.pick();announce(pick[p],sel.ok[1-p]?'queue':'cut');flash=.5;if(sel.ok[0]&&sel.ok[1])sel.wait=60;}
+function selMove(p,d){if(!sel.ok[p]&&!(banning()&&sel.ban.v[p]!==null)){const N=ROSTER.length,M=Math.abs(d)>1?Math.ceil(N/GRID.n)*GRID.n:N;let i=sel.cur[p];do i=(i+d+M)%M;while(i>=N);sel.cur[p]=i;SFX.move();if(net.on&&!banning())netSend({t:'cur',i});}}
+function selLock(p,remote){
+  if(sel.ok[p])return;if(banning()){if(!remote){if(!sel.ban.show)banSet(p,sel.cur[p]);return;}sel.ban.done=true;}if(isBanned(sel.cur[p])){if(!remote)SFX.block();return;}
+  sel.ok[p]=true;if(net.on&&!remote)netSend({t:'pick',i:sel.cur[p],b:sel.ban?sel.ban.v[p]:-1});pick[p]=ROSTER[sel.cur[p]];SFX.pick();announce(pick[p],sel.ok[1-p]?'queue':'cut');flash=.5;if(sel.ok[0]&&sel.ok[1])sel.wait=60;}
 const map={cur:0,vote:[null,null],wait:0,left:0};
 function openMap(){mode='map';map.wait=0;map.left=900;SFX.ready();if(net.on)netMapGo();}
 function mapVote(p,i,remote){                         // i = arena number, or the one past the end for random
@@ -230,7 +244,7 @@ cv.addEventListener('pointerdown',e=>{
   else if(mode==='menu'){const i=BTN.findIndex(b=>x>=b[0]-6&&x<=b[0]+b[2]+6&&y>=b[1]-3&&y<=b[1]+b[3]+3); if(i>=0)menuPick(i);}
   else if(mode==='select'){
     if(y<60&&x<150)return selBack();
-    const a=Math.floor((x-GRID.x)/GRID.sx),b=Math.floor((y-GRID.y)/GRID.sy),p=net.on?net.me:sel.ok[0]?1:0; if(a>=0&&a<GRID.n&&b>=0&&b*GRID.n+a<ROSTER.length){if(!sel.ok[p])sel.cur[p]=b*GRID.n+a;selLock(p);}
+    const a=Math.floor((x-GRID.x)/GRID.sx),b=Math.floor((y-GRID.y)/GRID.sy),p=net.on?net.me:sel.ok[0]?1:0; if(a>=0&&a<GRID.n&&b>=0&&b*GRID.n+a<ROSTER.length){if(!sel.ok[p]&&!(banning()&&sel.ban.v[p]!==null))sel.cur[p]=b*GRID.n+a;selLock(p);}
   } else if(mode==='map'){if(y<60&&x<150)return mapBack();const i=mapAt(x,y),p=net.on?net.me:0;if(i>=0&&map.vote[p]===null){map.cur=i;mapVote(p,i);}
   } else if(mode==='paused'){if(y<70&&x<190){SFX.back();mode='menu';}else mode=prevMode;} else advance();
 });
@@ -2257,6 +2271,7 @@ function step(){
   if(mode==='judge'){stepJudge();stepFx();return;}
   if(mode==='select'){
     for(const c in DOLL){const d=DOLL[c];d.anim++;d.won_=[0,1].some(p=>sel.ok[p]&&ROSTER[sel.cur[p]]===c);d.animate();}
+    if(banning()){stepFx();stepBan();return;}
     stepFx();if(sel.wait&&--sel.wait===0)openMap();return;
   }
   if(mode==='map'){stepFx();if(map.wait&&--map.wait===0)return startMatch(vsAI);if(net.on&&--map.left<=0&&map.vote[net.me]===null)mapVote(net.me,ARENAS.length);return;}
@@ -2552,25 +2567,31 @@ function drawMap(){
 const GRID={x:W/2-163,y:92,w:52,h:112,sx:55,sy:118,n:6};
 function drawSelect(){
   ctx.fillStyle='rgba(8,2,12,.62)';ctx.fillRect(-40,-40,W+80,H+80);
-  const second=vsAI&&sel.ok[0];
-  label(second?'CHOOSE YOUR OPPONENT':'CHOOSE YOUR FIGHTER',W/2,60,46,'#ffd34d');label('‹ BACK',70,40,20,'#ccc');
+  const second=vsAI&&sel.ok[0],B=banning()?sel.ban:null,mine=B&&B.v[net.me]!==null;
+  if(B)label(B.show?'BANNED!':'BAN A FIGHTER',W/2,60,46,'#ff5a5a');else label(second?'CHOOSE YOUR OPPONENT':'CHOOSE YOUR FIGHTER',W/2,60,46,'#ffd34d');label('‹ BACK',70,40,20,'#ccc');
   const who_=p=>p===net.me?myName():rivalName(),TAG=net.on?(net.me?['RIVAL','YOU']:['YOU','RIVAL']):vsAI?['YOU','CPU']:['P1','P2'],COL=['#4fc3ff','#ff5a5a'];
   for(const p of [0,1]){                             // big preview on each side
-    const live=!vsAI||p===0||sel.ok[0],cx=p?W-160:160,C=CH[ROSTER[sel.cur[p]]],ch=ROSTER[sel.cur[p]];
+    const bi=B&&B.show?B.v[p]:sel.cur[p],live=B?(p===net.me||B.show>0)&&bi>=0:!vsAI||p===0||sel.ok[0],cx=p?W-160:160,ch=ROSTER[Math.max(0,bi)],C=CH[ch];
     const path=()=>{const a=p?W-308:12,b=a+296,k=p?-14:14;ctx.beginPath();ctx.moveTo(a+Math.max(0,k),80);ctx.lineTo(b+Math.min(0,k),80);ctx.lineTo(b-Math.max(0,k),470);ctx.lineTo(a-Math.min(0,k),470);ctx.closePath();};
     ctx.save();path();const g=ctx.createLinearGradient(0,80,0,470);g.addColorStop(0,'#160812');g.addColorStop(1,live?C.bg:'#1a1018');ctx.fillStyle=g;ctx.fill();ctx.save();ctx.clip();
     if(live){ctx.globalAlpha=.9;ctx.drawImage(glowSprite,cx-190,90,380,380);ctx.globalAlpha=1;const D=DOLL[ch],fc=D.facing;ctx.translate(cx,352);{const q=ch==='n'?.82:1.02;ctx.scale(q,q);}ctx.translate(0,-FLOOR);D.x=ch==='s'?(p?-34:34):0;D.facing=p?-1:1;D.duo=ch==='s'?2:0;D.draw();D.facing=fc;}
-    else label('?',cx,300,150,'#4a3040');
+    else if(B&&B.show)label('NO BAN',cx,290,48,'#8a6a78');else label('?',cx,300,150,'#4a3040');
+    if(B&&live&&(B.show||mine)){ctx.restore();ctx.save();path();ctx.clip();ctx.strokeStyle='rgba(255,60,60,.85)';ctx.lineWidth=16;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(cx-95,150);ctx.lineTo(cx+95,345);ctx.moveTo(cx+95,150);ctx.lineTo(cx-95,345);ctx.stroke();}
     ctx.restore();path();ctx.lineWidth=4;ctx.strokeStyle=sel.ok[p]?COL[p]:live?'#c9a27a':'#4a3040';ctx.stroke();ctx.restore();
-    if(net.on)fit(who_(p)+(p===net.me?'  LV '+lvlOf(me_.x)[0]:net.lv?'  LV '+net.lv:'')+(sel.ok[p]?' ✓':''),cx,108,24,COL[p],250);else label(TAG[p]+(sel.ok[p]?' ✓':''),p?W-46:46,112,26,COL[p]);
+    if(net.on)fit(who_(p)+(p===net.me?'  LV '+lvlOf(me_.x)[0]:net.lv?'  LV '+net.lv:'')+(sel.ok[p]||B&&B.v[p]!==null?' ✓':''),cx,108,24,COL[p],250);else label(TAG[p]+(sel.ok[p]?' ✓':''),p?W-46:46,112,26,COL[p]);
     if(live){fit(C.name,cx,388,36,C.tint,260);fit('ULTIMATE: '+C.move,cx,410,18,'#ffd34d',262);label(C.info[0],cx,428,14,'#eee',undefined,3);label(C.info[1],cx,443,14,'#eee',undefined,3);fit('SPECIAL: '+C.sig,cx,463,16,'#fff',250);}
   }
   for(let i=ROSTER.length;i<18;i++){const x=GRID.x+(i%GRID.n)*GRID.sx,y=GRID.y+(i/GRID.n|0)*GRID.sy;ctx.fillStyle='rgba(20,8,16,.8)';ctx.fillRect(x,y,GRID.w,GRID.h);ctx.lineWidth=2;ctx.strokeStyle='#4a2f3c';ctx.strokeRect(x,y,GRID.w,GRID.h);label('?',x+GRID.w/2,y+74,48,'#4a3040');}
-  ROSTER.forEach((c,i)=>{const x=GRID.x+(i%GRID.n)*GRID.sx,y=GRID.y+(i/GRID.n|0)*GRID.sy,C=CH[c],who=[0,1].filter(p=>sel.cur[p]===i&&(!vsAI||p===0||sel.ok[0]));
+  ROSTER.forEach((c,i)=>{const x=GRID.x+(i%GRID.n)*GRID.sx,y=GRID.y+(i/GRID.n|0)*GRID.sy,C=CH[c],out=isBanned(i),who=[0,1].filter(p=>sel.cur[p]===i&&(B?p===net.me&&!B.show:!vsAI||p===0||sel.ok[0]));
     ctx.fillStyle=C.bg;ctx.fillRect(x,y,GRID.w,GRID.h);ctx.save();ctx.beginPath();ctx.rect(x,y,GRID.w,GRID.h);ctx.clip();ctx.globalAlpha=who.length?1:.45;ctx.drawImage(glowSprite,x-22,y-14,120,120);ctx.globalAlpha=1;face(c,who.length?'yell':'idle',x+GRID.w/2,y+48,(who.length?74:68)*(c==='z'||c==='m'||c==='s'||c==='o'?.78:1));ctx.restore();
     fit(C.short||C.name,x+GRID.w/2,y+GRID.h-7,16,C.tint,GRID.w-8);
+    if(out){ctx.fillStyle='rgba(10,2,8,.74)';ctx.fillRect(x,y,GRID.w,GRID.h);ctx.strokeStyle='#ff3b3b';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x+10,y+24);ctx.lineTo(x+GRID.w-10,y+GRID.h-34);ctx.moveTo(x+GRID.w-10,y+24);ctx.lineTo(x+10,y+GRID.h-34);ctx.stroke();fit('BANNED',x+GRID.w/2,y+GRID.h-7,16,'#ff5a5a',GRID.w-8);}
     ctx.lineWidth=2;ctx.strokeStyle='#5a3a4a';ctx.strokeRect(x,y,GRID.w,GRID.h);
     who.forEach((p,k)=>{ctx.lineWidth=5;ctx.strokeStyle=sel.ok[p]||frame%20<12?COL[p]:'#fff';const o=k*6;ctx.strokeRect(x+o,y+o,GRID.w-o*2,GRID.h-o*2);label(TAG[p],p?x+GRID.w-20:x+20,y+19,15,COL[p],undefined,4);});});
+  const tip=(t,c)=>TOUCH?fit(t,W/2,460,18,c,322):fit(t,W/2,491,18,c,620);      // above the chat button on phones
+  if(net.on&&sel.ok[net.me]||net.on&&TOUCH&&!B&&!isBanned(sel.cur[net.me])){tip(sel.ok[net.me]?'Waiting for your rival to pick...':'Tap a fighter','#fff');return;}
+  if(B){const n=Math.max(0,Math.ceil(B.left/60));tip(B.show?'Nobody can pick these this match':mine?'Waiting for your rival to ban...':(TOUCH?'Tap a fighter nobody can use':'Pick a fighter nobody can use, then press ENTER')+'     '+n,!B.show&&!mine&&n<=5?'#ff5a5a':'#fff');return;}
+  if(net.on&&isBanned(sel.cur[net.me])&&!sel.ok[net.me]){tip('That fighter is banned. Pick another one','#ff7a7a');return;}
   label(net.on?(sel.ok[net.me]?'Waiting for your rival to pick...':TOUCH?'Tap a fighter':'WASD or arrows to move     ENTER to pick     or tap a fighter'):TOUCH?'Tap a fighter':vsAI?'WASD or arrows to move     ENTER to pick     or tap a fighter':'P1: WASD, J to pick          P2: arrows, U to pick',W/2,net.on?491:508,net.on?16:20,'#fff');
 }
 const padEl=document.getElementById('pad');let padShown=null;
@@ -2718,7 +2739,7 @@ function netSwap(c){
   const old=net.conn;net.conn=c;net.lost=0;net.heard=nowMs();net.stall=0;netHook(c);if(old&&old!==c)setTimeout(()=>{try{old.close();}catch(e){}},400);
   if(net.live){                                      // send every button press the rival could have missed
     if(net.me===0&&net.lastGo)netSend(net.lastGo);const a=Math.max(0,net.n-58),b=[];for(let i=a;net.inL[i]!==undefined;i++)b.push(net.inL[i]);if(b.length)netSend({t:'i',g:net.game,n:a,b});
-  }else{if((mode==='select'||mode==='map')&&sel.ok[net.me])netSend({t:'pick',i:sel.cur[net.me]});if(mode==='map'&&map.vote[net.me]!==null)netSend({t:'map',i:map.vote[net.me]});if(net.again[net.me])netSend({t:'again'});}
+  }else{if((mode==='select'||mode==='map')&&sel.ban&&sel.ban.v[net.me]!==null)banSend();if((mode==='select'||mode==='map')&&sel.ok[net.me])netSend({t:'pick',i:sel.cur[net.me],b:sel.ban?sel.ban.v[net.me]:-1});if(mode==='map'&&map.vote[net.me]!==null)netSend({t:'map',i:map.vote[net.me]});if(net.again[net.me])netSend({t:'again'});}
 }
 function netStart(p,c,me){
   net.peer=p;net.conn=c;net.me=me;net.on=true;net.live=false;net.heard=nowMs();net.rtt=80;net.samples=[];
@@ -2792,8 +2813,9 @@ function netMsg(m){
   else if(m.t==='p')netSend({t:'q',s:m.s});
   else if(m.t==='q'){net.samples.push(nowMs()-m.s);if(net.samples.length>9)net.samples.shift();net.rtt=[...net.samples].sort((a,b)=>a-b)[net.samples.length*.7|0];}
   else if(m.t==='v'){net.rival=cleanName(m.n);net.lv=clamp(Math.floor(+m.l)||0,0,99);if(m.v!==BUILD)netEnd('You have different versions of the game. Both of you should refresh the page.');}
-  else if(m.t==='cur'){if(mode==='select'&&ROSTER[m.i]&&!sel.ok[1-net.me])sel.cur[1-net.me]=m.i;}
-  else if(m.t==='pick'){if(ROSTER[m.i]){if(mode==='matchover')netSelect();sel.cur[1-net.me]=m.i;selLock(1-net.me,true);}}
+  else if(m.t==='cur'){if(mode==='select'&&!banning()&&ROSTER[m.i]&&!sel.ok[1-net.me])sel.cur[1-net.me]=m.i;}
+  else if(m.t==='ban'){if(m.g===net.game&&(mode==='matchover'||mode==='select')){if(mode==='matchover')netSelect();if(banning())banSet(1-net.me,m.i);}}
+  else if(m.t==='pick'){if(ROSTER[m.i]){if(mode==='matchover')netSelect();if(sel.ban&&sel.ban.v[1-net.me]===null&&(m.b===-1||ROSTER[m.b]))sel.ban.v[1-net.me]=m.b;sel.cur[1-net.me]=m.i;selLock(1-net.me,true);}}
   else if(m.t==='map'){if((mode==='select'||mode==='map')&&Number.isInteger(m.i)&&m.i>=0&&m.i<=ARENAS.length)mapVote(1-net.me,m.i,true);}
   else if(m.t==='b'){if(net.me===1&&typeof m.k==='string'&&/^[a-z0-9]{10,60}$/.test(m.k))net.key=m.k;}
   else if(m.t==='go'){if(net.me===1&&!(net.live&&m.g===net.game)&&ROSTER.includes(m.a)&&ROSTER.includes(m.b))netBegin(m);}
