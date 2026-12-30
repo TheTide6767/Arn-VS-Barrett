@@ -27,7 +27,7 @@ Pick **Online** on the main menu. **Quick match** finds anyone who is waiting. *
 
 If the connection drops mid-match, both players keep the match and reconnect by themselves. **Test connection** shows what a network is blocking.
 
-Your profile (name, picture, wins and level, from online matches only) is saved in your browser only. A backup code moves it to another device. Titles are earned by playing online, and secret codes unlock special ones. `tools/make-title-code.js` makes a new secret code; never put the code itself in this repository.
+Your profile (name, picture, title and level, earned in online matches only) is saved in your browser only. A backup code moves it to another device. Titles are earned by playing online, and secret codes unlock special ones. `tools/make-title-code.js` makes a new secret code; never put the code itself in this repository.
 
 Every online match starts with a ban: both players secretly pick one fighter that nobody can use, with 20 seconds to choose.
 
