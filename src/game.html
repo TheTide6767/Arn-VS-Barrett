@@ -124,7 +124,7 @@ const CH={
   o:{name:'GIGGLE GOBERT',short:'GOBERT',tint:'#ffd84a',bar:'#f2a71b',bg:'#5a3a08',move:'LEG HEIST',sig:'GIGGLE ROLL',fin:"GRANDMA'S HERE",finEnd:96,win:'He cannot stop laughing',info:['Steals your legs, so you','cannot walk or jump']},
   x:{name:'ROSS',cd:400,tint:'#d3bcff',bar:'#8e6bff',bg:'#2a1c5c',move:'TOUCHDOWN',sig:'MOG',fin:'AURA OVERLOAD',finEnd:92,win:'Infinite aura',info:['Turns you into a football','and throws you around']},
   h:{name:'NOAH',cd:760,tint:'#ffb03a',bar:'#ff8a1a',bg:'#5c2a08',move:'TAKE FLIGHT',sig:'DOUBLE TROUBLE',fin:"NOAH'S ARK",finEnd:92,win:'Smooth landing',info:['Flies around the arena and','swoops down on you']},
-  k:{name:'CALEB',cd:300,tint:'#ffe07a',bar:'#3d6be0',bg:'#16245c',move:'COIN FLIP',sig:'SHIELD TOSS',fin:'JACKPOT',finEnd:84,win:'Never in doubt!',info:['Heads: massive damage.','Tails: it bonks him instead']},
+  k:{name:'CALEB',cd:300,tint:'#ffe07a',bar:'#3d6be0',bg:'#16245c',move:'COIN FLIP',sig:'SHIELD TOSS',fin:'JACKPOT',finEnd:84,win:'Never in doubt!',info:['Heads: a giant coin lands.','Tails: it bonks him instead']},
   d:{name:'TOMO',cd:300,tint:'#6ff0e0',bar:'#1fb8b0',bg:'#0c3f46',move:'COPYCAT',sig:'SPRING FIST',fin:'THE VANISHING ACT',finEnd:98,win:'Gadzooks!',info:['Turns into a chrome copy of','you and uses your ultimate']},
   j:{name:'JOHN',tint:'#ffa02e',bar:'#f58a1c',bg:'#5c3208',move:'SKY BOMB',sig:'FIRECRACKER',fin:'METEOR MAYHEM',finEnd:92,win:'Went out with a bang',info:['Blows himself up, then','slams from the sky']}
 };
@@ -586,7 +586,7 @@ class Fighter{
     if(t===58){this.side=Math.random()<.5;SFX.block();flash=Math.max(flash,.3);say(480,190,this.side?'HEADS!':'TAILS!',this.side?'#ffe07a':'#9fc0ff',70);}
     if(t===74){
       if(this.side){const x=o.x;explode(x,FLOOR-50,1.1);SFX.heavy();SFX.cheer(2,.35);shake=20;for(let i=0;i<26;i++)parts.push({x:x+rnd(-30,30),y:FLOOR-80,vx:rnd(-9,9),vy:rnd(-15,-5),life:55,max:55,color:i%3?'#ffd34d':'#fff3b0',grav:.45,size:rnd(5,10),round:true});
-        hit(this,o,{dmg:58,stun:34,guard:70,kb:8,launch:-15,chip:.45,heavy:true});}
+        hit(this,o,{dmg:42,stun:34,guard:65,kb:8,launch:-15,chip:.5,heavy:true});if(o.hp<=0)o.hp=1;}      // never a knockout by itself
       else{this.end();this.hp=Math.max(1,this.hp-8);this.state='hit';this.hitStun=46;this.knock=-this.facing*5;SFX.bonk();SFX.dizzy();shake=9;say(this.x,this.y-250,'BONK!','#9fc0ff',40);burst(this.x,this.y-200,18,'#ffd34d',7,24,.3,7);}
     }
   }
@@ -1342,7 +1342,7 @@ class Fighter{
       ctx.save();ctx.translate(sx+4+p.nx,sy+2+p.ny);ctx.rotate(p.ln*.35+p.hd);
       if(!G){ctx.fillStyle=C.hand;ctx.strokeStyle=INK;ctx.lineWidth=3;ctx.beginPath();ctx.rect(-10,-16,20,20);ctx.fill();ctx.stroke();}
       if(X){if(im.complete&&im.naturalWidth){ctx.drawImage(im,-58,-125,118,141);jawline(9,mood==='hurt'?-1:-13,this.mog,this.anim);if(this.won_||fin&&fin.att===this&&fin.t>16)shades(1,-62,1);}}
-      else if(im.complete&&im.naturalWidth){const h=K?148:TM?150:NO?138:this.ch==='j'?126:P?122:B?130:U?128:G?132:T?126:Z?112:Q?98:D?116:N?192:118,w=h*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,-w/2+2,-h+4,w,h);if(T)headset();}
+      else if(im.complete&&im.naturalWidth){const h=K?172:TM?150:NO?138:this.ch==='j'?126:P?122:B?130:U?128:G?132:T?126:Z?112:Q?98:D?116:N?192:118,w=h*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,-w/2+2,-h+4,w,h);if(T)headset();}
       ctx.restore();
     };
     this.farHead=G&&(Math.abs(p.nx)>70||p.ny<-70||p.ny>30)?headPart:null;      // too far for the fighter's own layer: drawn straight onto the stage
@@ -1391,16 +1391,6 @@ function coin(x,y,R,spin=0,heads=true){                // spin 0 is face on; hea
 function shield(x,y,s,rot){
   ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(s,s);ctx.strokeStyle='#0b0710';ctx.lineWidth=4;ctx.fillStyle='#e2ab35';ctx.beginPath();ctx.arc(0,0,37,0,TAU);ctx.fill();ctx.stroke();ctx.fillStyle='#3d6be0';ctx.beginPath();ctx.arc(0,0,27,0,TAU);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();for(let i=0;i<10;i++){const a=i/10*TAU-Math.PI/2,q=i%2?8:19;ctx.lineTo(Math.cos(a)*q,Math.sin(a)*q);}ctx.closePath();ctx.fill();ctx.restore();
 }
-function knightFace(g,mood){                         // drawn in code: a silver helmet with a gold brow, a red plume and bright eyes in the visor
-  const I='#0b0710',hurt=mood==='hurt',yell=mood==='yell';g.lineJoin=g.lineCap='round';g.strokeStyle=I;g.lineWidth=7;
-  for(let i=0;i<6;i++){g.fillStyle=i%2?'#ff5a52':'#d62f3c';g.beginPath();g.ellipse(168-i*25,58+i*i*3.2,38,22,-.25-i*.2,0,TAU);g.fill();g.stroke();}
-  const c=g.createLinearGradient(50,90,250,310);c.addColorStop(0,'#fff');c.addColorStop(.5,'#bcc8d8');c.addColorStop(1,'#7383a0');g.fillStyle=c;g.beginPath();g.moveTo(48,196);g.bezierCurveTo(44,60,256,60,252,196);g.lineTo(246,268);g.quadraticCurveTo(236,300,152,322);g.quadraticCurveTo(66,300,54,268);g.closePath();g.fill();g.stroke();
-  g.fillStyle='#0d1430';g.beginPath();g.moveTo(66,164);g.lineTo(238,164);g.lineTo(232,214);g.quadraticCurveTo(152,232,72,214);g.closePath();g.fill();g.stroke();
-  g.strokeStyle=g.fillStyle=hurt?'#ff9a8a':'#ffe07a';g.lineWidth=9;for(const s of [-1,1]){const x=154+s*42,y=190;g.beginPath();if(hurt){g.moveTo(x-12,y-12);g.lineTo(x+12,y+12);g.moveTo(x+12,y-12);g.lineTo(x-12,y+12);g.stroke();}else if(yell){g.arc(x,y+8,16,Math.PI*1.05,TAU*.975);g.stroke();}else{g.ellipse(x,y,12,15,0,0,TAU);g.fill();}}
-  g.strokeStyle=I;g.lineWidth=5;g.fillStyle='#e2ab35';g.beginPath();g.moveTo(56,142);g.quadraticCurveTo(152,112,246,142);g.lineTo(242,168);g.quadraticCurveTo(152,140,60,168);g.closePath();g.fill();g.stroke();g.beginPath();g.moveTo(140,82);g.lineTo(166,82);g.lineTo(162,136);g.lineTo(144,136);g.closePath();g.fill();g.stroke();
-  g.lineWidth=7;for(let i=0;i<5;i++){const x=104+i*24;g.beginPath();g.moveTo(x,250);g.lineTo(152+(x-152)*.85,286);g.stroke();}g.fillStyle='#e2ab35';g.lineWidth=5;for(const x of [62,242]){g.beginPath();g.arc(x,226,11,0,TAU);g.fill();g.stroke();}
-}
-for(const mo of ['idle','yell','hurt']){const c=document.createElement('canvas');c.width=300;c.height=326;knightFace(c.getContext('2d'),mo);Object.defineProperties(c,{complete:{value:true},naturalWidth:{value:300},naturalHeight:{value:326}});IMG['k_'+mo]=c;}
 function topHat(x,y,s,rot=0){
   ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(s,s);ctx.strokeStyle='#0b0710';ctx.lineWidth=3;ctx.lineJoin='round';const g=ctx.createLinearGradient(-30,0,30,0);g.addColorStop(0,'#17131f');g.addColorStop(.65,'#4a4260');g.addColorStop(1,'#1c1726');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-27,0);ctx.lineTo(-31,-56);ctx.quadraticCurveTo(0,-64,31,-56);ctx.lineTo(27,0);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#e0304a';ctx.fillRect(-28,-15,56,11);ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,0,46,9,0,0,TAU);ctx.fill();ctx.stroke();ctx.restore();
 }
