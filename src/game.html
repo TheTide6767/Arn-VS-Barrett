@@ -68,7 +68,7 @@
 <div id="talk"><button id="say">CHAT<span class="key"> (T)</span></button><button id="leave">LEAVE</button></div>
 <button id="me" aria-label="Your profile"><span id="mface"></span><span><span id="mname"></span><br><small id="mlvl"></small></span></button>
 <div id="prof"><div class="box"><h2>Your profile</h2><input id="pname" maxlength="12" placeholder="Pick a username" autocomplete="off" spellcheck="false" aria-label="Username"><div id="pface"></div><div id="plv"></div><div id="pbar"><i></i></div><div id="pstat"></div>
-  <div class="row"><button id="psave">Copy backup code</button><button id="pload">Use a backup code</button></div><input id="pcode" style="display:none;font-size:13px" placeholder="Paste your backup code here" autocomplete="off" spellcheck="false" aria-label="Backup code"><small id="pmsg">Saved on this device only. To move it to another phone or computer, copy the backup code and paste it there.</small><button id="pdone" class="go">Done</button></div></div>
+  <div class="row"><button id="psave">Copy backup code</button><button id="pload">Use a backup code</button></div><input id="pcode" style="display:none;font-size:13px" placeholder="Paste your backup code here" autocomplete="off" spellcheck="false" aria-label="Backup code"><small id="pmsg">Only online matches count. Saved on this device only: to move it to another phone or computer, copy the backup code and paste it there.</small><button id="pdone" class="go">Done</button></div></div>
 <div id="net"><div class="box"><h2>Online</h2><p id="netmsg" aria-live="polite"></p>
   <div id="netmenu"><input id="nname" style="width:100%;text-transform:none" maxlength="12" placeholder="Your username" autocomplete="off" spellcheck="false" aria-label="Your username"><button id="nq">Quick match</button><button id="nh">Make a room</button>
     <div class="row"><input id="netin" placeholder="Room code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Room code"><button id="nj">Join</button></div>
@@ -2068,8 +2068,12 @@ function startVictory(w){
   const l=F[0]===w?F[1]:F[0],say_=lineOf(w.ch,'w',Math.random()*2|0);winText=say_.text;mode='victory';parts=[];texts=[];fx=[];herd=[];bombs=[];bones=[];msgs=[];shots=[];fin=null;ultT=hitstop=shake=dark=0;w.unmorph();l.unmorph();parts=[];
   w.reset(480,1);l.reset(700,-1);l.hp=l.ghost=0;l.tilt=1.5;w.won_=false;w.ai&&(w.ai={timer:20,intent:{},blockT:0});vic={f:w,ch:w.ch,l,t:0,key:say_.key,at:118,len:Math.max(262,118+clipLen(say_.key)+62)};announce('w_'+w.ch);
 }
+function netQuit(stayed){                              // someone left mid-match: the one who stayed gets the win
+  if(!net.on||!net.live||mode==='matchover')return'';const me=F[net.me];profResult(vic?vic.f===me:stayed,me.ch);net.live=false;return ' '+net.gain;
+}
 function matchDone(w){                                 // one place that knows who won, for the profile
-  if(!vsAI&&!net.on)return void(net.gain='');const mine=F[local()];profResult(w===mine,mine.ch);
+  net.gain='';if(!net.on)return;                       // only online matches count
+  const mine=F[local()];profResult(w===mine,mine.ch);
 }
 function endVictory(){
   const {f,l}=vic,i=F.indexOf(f);vic=null;f.cutPose=f.cutMood=null;f.cutGuitar=false;f.reset(i?640:320,i?-1:1);l.reset(i?320:640,i?1:-1);l.hp=l.ghost=0;l.tilt=1.5;f.won_=true;parts=[];texts=[];fx=[];bones=[];flash=.6;
@@ -2687,7 +2691,7 @@ function netMsg(m){
   else if(m.t==='h'){const mine=net.hash[m.n];if(mine===undefined)net.theirs[m.n]=m.h;else if(mine!==m.h)netEnd('The two games got out of step. Sorry! Try again.');}
   else if(m.t==='again'){net.again[1-net.me]=true;netAgain();}
   else if(m.t==='say')netHear(m);
-  else if(m.t==='bye')netEnd('Your rival left.');
+  else if(m.t==='bye'){const g=netQuit(true);netEnd(g?'Your rival left, so you win!'+g:'Your rival left.');}
 }
 function netMapGo(){                                  // the host starts the match once both votes are in
   if(net.me!==0||mode!=='map'||map.vote[0]===null||map.vote[1]===null||map.wait)return;const tok=net.token;map.wait=-1;
@@ -2731,7 +2735,7 @@ function netPress(code){                              // local buttons while onl
   if(code==='Escape')netLeave();
 }
 function netTap(){if(mode==='matchover'){if(!net.again[net.me]){net.again[net.me]=true;netSend({t:'again'});SFX.pick();netAgain();}}else net.pend|=BIT.start;}
-function netLeave(){if(nowMs()-net.leaveAt<2500){net.leaveAt=-9e9;netEnd();}else{net.leaveAt=nowMs();SFX.back();}}
+function netLeave(){if(nowMs()-net.leaveAt<2500){net.leaveAt=-9e9;const g=netQuit(false);netEnd(g?'You left the match, so it counts as a loss.':'');}else{net.leaveAt=nowMs();SFX.back();}}
 setInterval(()=>{                                     // keep-alive, lag measuring, and noticing when someone is gone
   if(!net.on)return;netSend({t:'p',s:nowMs()});
   const gone=nowMs()-net.heard;if(net.key&&gone>4500&&!net.lost)netLost();
@@ -2742,7 +2746,7 @@ function drawNet(){                                   // small online messages o
   if(!net.on)return;const t=nowMs();
   if(net.lost){ctx.fillStyle='rgba(6,2,10,.7)';ctx.fillRect(0,H/2-52,W,88);label('Connection lost. Reconnecting'+'.'.repeat(1+(t/400|0)%3),W/2,H/2-6,34,'#ffd34d');label('Your match is saved',W/2,H/2+22,18,'#fff');}
   else if(net.live&&net.stall>30)label('Waiting for your rival...',W/2,H/2+90,30,'#fff');
-  if(t-net.leaveAt<2500)label('Press LEAVE again to quit the match',W/2,H/2+130,24,'#ffd34d');
+  if(t-net.leaveAt<2500)label(net.live&&mode!=='matchover'?'Press LEAVE again to quit. It counts as a loss':'Press LEAVE again to quit the match',W/2,H/2+130,24,'#ffd34d');
   if(net.live&&(mode==='cut'||mode==='victory'))label(net.skip[net.me]&&!net.skip[1-net.me]?'Waiting for your rival to skip too':'',W-14,46,13,'#ddd','right',3);
   if(mode==='matchover')label(net.again[net.me]?'Waiting for your rival...':net.again[1-net.me]?rivalName()+' wants a rematch!':'',W/2,316,22,'#9fe8ff');
   if(net.live&&mode==='fight')label(Math.round(net.rtt)+' ms',W/2,96,12,net.rtt<90?'#9be37a':net.rtt<180?'#ffd34d':'#ff7a5a',undefined,3);
@@ -2770,9 +2774,10 @@ const contact=t=>/\b(snapchat|my snap|ur snap|your snap|instagram|my insta|ur in
 const cleanName=n=>{n=String(n||'').replace(/[^A-Za-z0-9 _-]/g,'').replace(/\s+/g,' ').trim().slice(0,12);return !n||rude(n)||personal(n)?'Player':n;};
 const cleanText=t=>{t=String(t||'').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,60);return !t?'':rude(t)?'***':personal(t)||net.quick&&contact(t)?'(hidden: no personal info)':t;};
 // A profile is a name, a face and a record. It lives in this browser. There is no password and nothing is uploaded
-const PROF={n:'',f:'b',w:0,l:0,ow:0,s:0,b:0,x:0,u:{}};let me_={...PROF,u:{}};
+const PROF={n:'',f:'b',w:0,l:0,s:0,b:0,x:0,u:{},v:2};let me_={...PROF,u:{}};
 const lvlNeed=l=>60+l*40,lvlOf=x=>{let l=1;while(x>=lvlNeed(l)&&l<99){x-=lvlNeed(l);l++;}return [l,x,lvlNeed(l)];};
-function profClean(o){const n=(v,m=1e6)=>Math.min(m,Math.max(0,Math.floor(+v)||0)),p={n:o.n?cleanName(o.n):'',f:ROSTER.includes(o.f)?o.f:'b',w:n(o.w),l:n(o.l),ow:n(o.ow),s:n(o.s),b:n(o.b),x:n(o.x),u:{}};if(p.n==='Player')p.n='';if(o.u&&typeof o.u==='object')for(const c of ROSTER)if(o.u[c])p.u[c]=n(o.u[c]);return p;}
+function profClean(o){const n=(v,m=1e6)=>Math.min(m,Math.max(0,Math.floor(+v)||0)),p={n:o.n?cleanName(o.n):'',f:ROSTER.includes(o.f)?o.f:'b',w:n(o.w),l:n(o.l),s:n(o.s),b:n(o.b),x:n(o.x),u:{},v:2};if(o.v!==2){const w=n(o.ow);return {...p,n:p.n==='Player'?'':p.n,w,l:0,s:0,b:0,x:w*50};}      // older profiles mixed in computer matches: only the online wins carry over
+  if(p.n==='Player')p.n='';if(o.u&&typeof o.u==='object')for(const c of ROSTER)if(o.u[c])p.u[c]=n(o.u[c]);return p;}
 function profSave(){try{localStorage.setItem('avb-me',JSON.stringify(me_));}catch(e){}profShow();}
 const sum_=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36);};
 const profCode=()=>{const t=btoa(JSON.stringify(me_));return 'AVB-'+t+'-'+sum_(t);};
@@ -2781,13 +2786,13 @@ function faceChip(c){const k=c==='s'?'sj':c,v=document.createElement('canvas');v
 function profShow(){
   const [l,x,n]=lvlOf(me_.x);$n('mface').replaceChildren(faceChip(me_.f));$n('mname').textContent=me_.n||'Make your profile';$n('mlvl').textContent='LEVEL '+l;
   if($n('prof').style.display!=='flex')return;$n('plv').textContent='Level '+l+'   ('+x+' of '+n+' points to the next one)';$n('pbar').firstChild.style.width=100*x/n+'%';const fav=Object.keys(me_.u).sort((a,b)=>me_.u[b]-me_.u[a])[0];
-  $n('pstat').replaceChildren(...[[me_.w,'wins'],[me_.l,'losses'],[me_.ow,'online wins'],[me_.b,'best streak']].map(([v,t])=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=v;d.append(b,t);return d;}));
+  $n('pstat').replaceChildren(...[[me_.w,'wins'],[me_.l,'losses'],[me_.w+me_.l?Math.round(100*me_.w/(me_.w+me_.l))+'%':'-','win rate'],[me_.b,'best streak']].map(([v,t])=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=v;d.append(b,t);return d;}));
   if(!$n('pface').children.length)for(const c of ROSTER){const b=document.createElement('button');b.append(faceChip(c));b.dataset.c=c;b.setAttribute('aria-label',CH[c].name);b.onclick=()=>{me_.f=c;SFX.move();profSave();};$n('pface').append(b);}
   for(const b of $n('pface').children)b.classList.toggle('on',b.dataset.c===me_.f);if(fav)$n('plv').textContent+='   Favorite: '+CH[fav].name;
 }
-function profOpen(){initAudio();$n('prof').style.display='flex';$n('pname').value=me_.n;$n('pcode').style.display='none';$n('pmsg').textContent='Saved on this device only. To move it to another phone or computer, copy the backup code and paste it there.';profShow();}
+function profOpen(){initAudio();$n('prof').style.display='flex';$n('pname').value=me_.n;$n('pcode').style.display='none';$n('pmsg').textContent='Only online matches count. Saved on this device only: to move it to another phone or computer, copy the backup code and paste it there.';profShow();}
 function profResult(won,mineCh){                      // called once when a match ends
-  me_.u[mineCh]=(me_.u[mineCh]||0)+1;const was=lvlOf(me_.x)[0];if(won){me_.w++;me_.s++;me_.b=Math.max(me_.b,me_.s);if(net.on)me_.ow++;}else{me_.l++;me_.s=0;}const pts=won?(net.on?50:[15,25,40][diff])+Math.min(20,me_.s*2):net.on?15:6;me_.x+=pts;profSave();const now_=lvlOf(me_.x)[0];net.gain='+'+pts+' POINTS'+(now_>was?'   LEVEL UP! You are level '+now_:'');
+  me_.u[mineCh]=(me_.u[mineCh]||0)+1;const was=lvlOf(me_.x)[0];if(won){me_.w++;me_.s++;me_.b=Math.max(me_.b,me_.s);}else{me_.l++;me_.s=0;}const pts=won?50+Math.min(20,me_.s*2):15;me_.x+=pts;profSave();const now_=lvlOf(me_.x)[0];net.gain='+'+pts+' POINTS'+(now_>was?'   LEVEL UP! You are level '+now_:'');
 }
 let nameNow='';const myName=()=>nameNow||'Player',rivalName=()=>net.muted?'Rival':net.rival||'Rival';
 try{nameNow=cleanName(localStorage.getItem('avb-name')||'');}catch(e){}

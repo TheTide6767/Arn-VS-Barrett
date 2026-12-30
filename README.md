@@ -27,7 +27,7 @@ Pick **Online** on the main menu. **Quick match** finds anyone who is waiting. *
 
 If the connection drops mid-match, both players keep the match and reconnect by themselves. **Test connection** shows what a network is blocking.
 
-Your profile (name, picture, wins and level) is saved in your browser only. A backup code moves it to another device.
+Your profile (name, picture, wins and level, from online matches only) is saved in your browser only. A backup code moves it to another device.
 
 Usernames are optional. Players can send ready-made messages or type. Messages are filtered for bad words, links and contact info, and quick matches also block asking for personal details. You can mute your rival. If someone types something nasty, Arn strikes them down and they lose the match.
 
