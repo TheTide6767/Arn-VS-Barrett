@@ -1,6 +1,6 @@
 # Arn-VS-Barrett
 
-A 2D fighting game that runs in the browser. Eighteen fighters, each with a special move, an ultimate, a finisher, cutscenes and their own voice. There are eight arenas to pick from, and every fighter has their own victory scene.
+A 2D fighting game that runs in the browser. Nineteen fighters, each with a special move, an ultimate, a finisher, cutscenes and their own voice. There are eight arenas to pick from, and every fighter has their own victory scene.
 
 ## Play
 
@@ -30,6 +30,8 @@ If the connection drops mid-match, both players keep the match and reconnect by 
 Your profile (name, picture, title and level, earned in online matches only) is saved in your browser only. A backup code moves it to another device. Titles are earned by playing online, and secret codes unlock special ones. `tools/make-title-code.js` makes a new secret code; never put the code itself in this repository.
 
 Every online match starts with a ban: both players secretly pick one fighter that nobody can use, with 20 seconds to choose.
+
+The Online menu has a lobby with a player count and a chat board of ready-made messages. It needs no server: the first player there holds it, everyone else connects to them, and someone else takes over when they leave.
 
 Usernames are optional. Players can send ready-made messages or type. Messages are filtered for bad words, links and contact info, and quick matches also block asking for personal details. You can mute your rival. If someone types something nasty, Arn strikes them down and they lose the match.
 
