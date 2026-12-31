@@ -240,7 +240,7 @@ let shake=0,hitstop=0,flash=0,dark=0,fin=null,parts=[],texts=[],fx=[];
 const cam={x:W/2,z:1};
 const DIFF=[{name:'EASY',react:26,block:.15,aggr:.4},{name:'NORMAL',react:15,block:.4,aggr:.65},{name:'HARD',react:7,block:.68,aggr:.88}];
 const COST=100;                          // the ultimate needs a full meter
-const MAXHP=180, LOW=45;                 // full health, and the danger zone where finishers unlock
+const MAXHP=180, LOW=45;                 // full health, and the danger zone where the music speeds up
 const ROUND=99*60;                       // round length
 const SIGCD=240;                         // special moves recharge by themselves in 4 seconds
 const RAGE=300;                          // how long Luke's rage lasts (60 = 1 second)
@@ -409,7 +409,7 @@ function touchOn(){                                   // built the first time it
   stick.addEventListener('pointermove',e=>{if(e.pointerId===sid)steer(e);});for(const t of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(t,e=>{if(e.pointerId===sid)clear();});
   // right thumb: buttons you can slide between
   const down=new Map(),fire=(b,on)=>{b.classList.toggle('on',on);for(const k of b.keys)if(on){held[k]=false;press(k);}else held[k]=false;if(on)buzz(8);};
-  for(const [t,id,keys,css] of [['PUNCH','bp',['KeyJ'],'--s:1.3;--x:1.12;--y:0;--c:#4fc3ff'],['KICK','bk',['KeyK'],'--s:1.12;--x:0;--y:.62;--c:#ff8a4a'],['SPECIAL','bs',['KeyH'],'--s:1.08;--x:1.9;--y:1.28;--c:#8dff7a'],['ULT','bu',['KeyL'],'--s:1.08;--x:.72;--y:1.72;--c:#ffd34d'],['FINISH','fin',['KeyS','KeyL'],'--x:2.5;--y:.02;--c:#ff3a3a']]){
+  for(const [t,id,keys,css] of [['PUNCH','bp',['KeyJ'],'--s:1.3;--x:1.12;--y:0;--c:#4fc3ff'],['KICK','bk',['KeyK'],'--s:1.12;--x:0;--y:.62;--c:#ff8a4a'],['SPECIAL','bs',['KeyH'],'--s:1.08;--x:1.9;--y:1.28;--c:#8dff7a'],['ULT','bu',['KeyL'],'--s:1.08;--x:.72;--y:1.72;--c:#ffd34d']]){
     const b=document.createElement('button');b.id=id;b.textContent=t;b.style.cssText=css;b.keys=keys;pad.append(b);btns.push(b);}
   const at=e=>{const n=document.elementFromPoint(e.clientX,e.clientY);return btns.includes(n)?n:null;},lift=e=>{const b=down.get(e.pointerId);if(b)fire(b,false);down.delete(e.pointerId);};
   for(const b of btns){b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.releasePointerCapture(e.pointerId);}catch(x){}down.set(e.pointerId,b);fire(b,true);});}
@@ -422,8 +422,8 @@ if(matchMedia('(pointer:coarse)').matches)touchOn();addEventListener('touchstart
 let shown='';
 function touchUi(){                                   // keeps the buttons in step with the fight: cooldowns, a full ultimate, a finisher
   document.body.classList.toggle('menus',mode==='menu');if(!TOUCH)return;const f=F[local()],o=F[1-local()],q=v=>Math.round(clamp(v,0,1)*40)/40;
-  const s=[q(1-f.cd/(f.c.cd||SIGCD)),q(f.gun?f.gun/GUNTIME:f.fly?f.fly/FLYTIME:f.rage?f.rage/RAGE:f.energy/COST),f.energy>=COST,canFinish(f,o),!net.on&&(mode==='fight'&&!ultT||mode==='intro'),mode==='menu'&&touchOn.full].join();if(s===shown)return;shown=s;const [a,b,hot,fin_,pause,full]=s.split(',');
-  el('bs').style.setProperty('--q',a);el('bs').classList.toggle('wait',a<1);el('bu').style.setProperty('--q',b);el('bu').classList.toggle('wait',hot==='false');el('bu').classList.toggle('hot',hot==='true');el('fin').classList.toggle('show',fin_==='true');el('fin').classList.toggle('hot',fin_==='true');el('tpause').classList.toggle('show',pause==='true');el('tfull').classList.toggle('show',full==='true');
+  const s=[q(1-f.cd/(f.c.cd||SIGCD)),q(f.gun?f.gun/GUNTIME:f.fly?f.fly/FLYTIME:f.rage?f.rage/RAGE:f.energy/COST),f.energy>=COST,false,!net.on&&(mode==='fight'&&!ultT||mode==='intro'),mode==='menu'&&touchOn.full].join();if(s===shown)return;shown=s;const [a,b,hot,fin_,pause,full]=s.split(',');
+  el('bs').style.setProperty('--q',a);el('bs').classList.toggle('wait',a<1);el('bu').style.setProperty('--q',b);el('bu').classList.toggle('wait',hot==='false');el('bu').classList.toggle('hot',hot==='true');el('tpause').classList.toggle('show',pause==='true');el('tfull').classList.toggle('show',full==='true');
 }
 // phones: no zooming, no long-press menu, pause when you leave, and wake the sound up again afterwards
 for(const t of ['gesturestart','contextmenu','dblclick'])document.addEventListener(t,e=>{if(e.target.tagName!=='INPUT')e.preventDefault();});
@@ -750,7 +750,7 @@ class Fighter{
   reset(x,facing){
     if(this.real){this.ch=this.real;this.real=null;this.isArn=false;}
     Object.assign(this,{x,facing,y:FLOOR,vx:0,vy:0,airVx:0,knock:0,hp:MAXHP,ghost:MAXHP,state:'idle',t:0,atk:null,hitDone:false,hitStun:0,
-      downT:0,launched:false,inv:0,lby:null,blocking:false,anim:Math.random()*50,combo:0,lastHit:-999,taken:0,finUsed:false,alpha:1,tilt:0,arm:0,guard:100,guardWait:0,dizzy:false,copHits:0,copOn:false,spinT:0,rot:0,beam:null,aimA:0,charge:0,rage:0,big:0,cd:0,grow:0,pop:0,gun:0,ammo:0,wall:0,world:0,chew:0,dog:0,duo:0,aimP:0,angel:0,marks:[],meal:null,legless:0,sunk:0,loot:null,rolling:0,rollA:0,mog:0,pig:null,sq:1,sqv:0,wasAir:false,noSh:false,fell:0,pv:null,trail:[],fly:0,flyY:0,flyCd:0,split:0,tw:null,small:0,cape:false,jig:0,cutPose:null,cutMood:null,cutGuitar:false,stampN:0,stampAt:0,str:'',strT:0,comboName:'',comboAt:-99,linked:false,jug:0,comboDmg:0,aimX:0,won_:false,tnT:0,dnT:0,dnOff:99,clean:false,parried:false});
+      downT:0,launched:false,inv:0,lby:null,blocking:false,anim:Math.random()*50,combo:0,lastHit:-999,taken:0,alpha:1,tilt:0,arm:0,guard:100,guardWait:0,dizzy:false,copHits:0,copOn:false,spinT:0,rot:0,beam:null,aimA:0,charge:0,rage:0,big:0,cd:0,grow:0,pop:0,gun:0,ammo:0,wall:0,world:0,chew:0,dog:0,duo:0,aimP:0,angel:0,marks:[],meal:null,legless:0,sunk:0,loot:null,rolling:0,rollA:0,mog:0,pig:null,sq:1,sqv:0,wasAir:false,noSh:false,fell:0,pv:null,trail:[],fly:0,flyY:0,flyCd:0,split:0,tw:null,small:0,cape:false,jig:0,cutPose:null,cutMood:null,cutGuitar:false,stampN:0,stampAt:0,str:'',strT:0,comboName:'',comboAt:-99,linked:false,jug:0,comboDmg:0,aimX:0,won_:false,tnT:0,dnT:0,dnOff:99,clean:false,parried:false});
     this.pose=null; if(this.ai)this.ai={timer:20,intent:{},blockT:0};
   }
   get onG(){return this.y>=FLOOR;}
@@ -1205,7 +1205,7 @@ class Fighter{
     } else if(!this.onG){
       this.state='air';this.vx=this.airVx;
       if(inp.kick){inp.use('kick');this.attack(ATK.jk);} else if(inp.punch){inp.use('punch');this.attack(ATK.jp);}
-    } else if(inp.down&&inp.special&&canFinish(this,o)){inp.use('special');startFinisher(this,o);return;}
+    }
     else if(inp.down){this.state='block';this.blocking=true;this.vx=0;this.guardWait=35;this.guard-=.3;if(this.guard<=0)breakGuard(this,-this.facing);}
     else {
       if(inp.taunt){inp.use('taunt');if(!this.tnT&&this.ch!=='m'){this.tnT=TAUNT;SFX.boing();}}const d=this.legless>0?0:(inp.right?1:0)-(inp.left?1:0);if(d)this.tnT=0; this.vx=d*(d===this.facing?5:4)*(1+.14*pk(this,'feet'))*(this.rage?1.3:this.ch==='z'?.88:this.ch==='s'?(this.dog?.84:1.15):1); this.state=d?'walk':'idle';
@@ -2162,9 +2162,13 @@ function hit(a,v,m){
 }
 
 // ---------- finishers ----------
-const canFinish=(f,o)=>mode==='fight'&&!raid&&!f.finUsed&&o.hp>0&&o.hp<=LOW&&Math.abs(o.x-f.x)<=140&&f.onG&&!f.hitStun&&!f.downT&&!o.downT&&!o.launched;
+// the knockout blow sets it off by itself: the loser is stood up in front of the winner, who does the rest
+function autoFinish(att,vic){
+  herd=[];bombs=[];shots=[];msgs=[];ultT=0;hitstop=0;for(const f of [att,vic]){f.end();f.blocking=false;f.launched=false;f.y=FLOOR;f.vx=f.vy=f.knock=f.airVx=0;f.downT=0;f.hitStun=0;f.dizzy=false;f.legless=0;f.tilt=0;f.inv=0;f.state='idle';}vic.hp=1;
+  vic.x=clamp(vic.x,90,W-90);if(Math.abs(vic.x-att.x)>140||Math.abs(vic.x-att.x)<70){let d=att.x<=vic.x?-1:1;if(vic.x+d*115<60||vic.x+d*115>W-60)d=-d;att.x=vic.x+d*115;}att.facing=vic.x>=att.x?1:-1;vic.facing=-att.facing;SFX.ko();SFX.heavy();shake=16;startFinisher(att,vic);
+}
 function startFinisher(att,vic){
-  tallyUp(att,'f');  att.finUsed=true;att.end();vic.end();att.unmorph();vic.unmorph();vic.hitStun=0;vic.blocking=false;fin={att,vic,t:0,pose:null,end:att.c.finEnd,x0:att.x};mode='finisher';flash=1;SFX.stinger();announce('f_'+att.ch);
+  tallyUp(att,'f');  att.end();vic.end();att.unmorph();vic.unmorph();vic.hitStun=0;vic.blocking=false;fin={att,vic,t:0,pose:null,end:att.c.finEnd,x0:att.x};mode='finisher';flash=1;SFX.stinger();announce('f_'+att.ch);
   att.isArn?SFX.shadow():att.ch==='j'?SFX.fuse():att.ch==='r'?SFX.charge(.65):SFX.guitar();
 }
 function finalBlow(){
@@ -2376,7 +2380,6 @@ function aiInput(f,o){
   if(o.atk&&o.atk.kind==='heist'&&o.t===14&&Math.random()<d.block){if(Math.random()<.5&&f.onG&&f.state!=='attack'&&!f.legless&&dist<240&&dist>90){n.up=true;return n;}ai.blockT=40;}
   if(f.guard<28)ai.blockT=0;                         // the computer lets go before its guard breaks
   if(ai.blockT>0){ai.blockT--;n.down=true;return n;}
-  if(canFinish(f,o)&&Math.random()<d.aggr*.05){n.down=n.special=true;return n;}
   // keep a string going: better computers plan and finish whole combos
   if(f.strT>0&&f.linked&&(f.state==='attack'||f.state==='idle')&&dist<150+edge){
     if(!ai.plan||!ai.plan.startsWith(f.str)||ai.plan===f.str)ai.plan=(combosOf(f.ch).map(c=>c.in).filter(c=>c.startsWith(f.str)&&c!==f.str).sort(()=>Math.random()-.5)[0])||'';
@@ -3186,7 +3189,8 @@ function step(){
       if(mode==='fight'&&Math.abs(b.o.x-b.x)<84&&Math.abs(b.o.y-95-b.y)<150)hit(b.by,b.o,{dmg:10,stun:18,kb:8,heavy:true});return false;});
     if(mode==='fight'){
       timeLeft--;if(prac)pracStep();if(raid)raidStep();if(mode!=='fight'){stepFx();return;}if(timeLeft<600&&timeLeft%60===0)SFX.tick();if(timeLeft===600)announce('ten','extra');
-      if(tower)perkWind();if(F[0].hp<=0||F[1].hp<=0){mode='ko';koT=150;SFX.ko();SFX.cheer(2.4,.38);announce('ko');flash=.8;F.forEach(f=>{f.end();f.blocking=false;if(f.y<0)f.y=FLOOR;});}
+      if(tower)perkWind();if(F[0].hp<=0!==F[1].hp<=0)autoFinish(F[F[0].hp<=0?1:0],F[F[0].hp<=0?0:1]);
+      else if(F[0].hp<=0){mode='ko';koT=150;SFX.ko();SFX.cheer(2.4,.38);announce('ko');flash=.8;F.forEach(f=>{f.end();f.blocking=false;if(f.y<0)f.y=FLOOR;});}
       else if(timeLeft<=0){announce('time');endRound();}
     }
   } else if(mode==='finisher'){stepFinisher();F.forEach(f=>f.animate());}
@@ -3402,7 +3406,6 @@ function drawHUD(){
     if(net.on&&titleOf(i))label(titleOf(i)[0],X(418),113,13,titleOf(i)[1],i?'left':'right',3);
     if(mode==='fight'&&f.combo>=2&&tick-f.lastHit<55){label(f.combo+' HITS',X(34),176,46,f.tint,al);label(Math.round(f.comboDmg)+' DAMAGE',X(34),200,20,'#fff',al);}
     if(mode==='fight'&&f.comboName&&tick-f.comboAt<75){const a=tick-f.comboAt;label(f.comboName+'!',X(34),238,32+Math.max(0,8-a)*4,'#ffd34d',al);}
-    if(!f.ai&&!away(i)&&canFinish(f,F[1-i]))label('FINISH! '+(TOUCH?'':vsAI||net.on||!i?'S + L':'DOWN + O'),X(34),138,24,frame%16<8?'#ffd34d':'#fff',al);
   });
   label(Math.max(0,Math.ceil(timeLeft/60)),W/2,54,46,timeLeft<600&&frame%30<15?'#ff5050':'#ffe9b0');
 }
@@ -3505,7 +3508,7 @@ function draw(){
 function drawScene(){
   ctx=screenCtx;ctx.setTransform(RES,0,0,RES,0,0);
   if(mode==='menu'||mode==='online'){drawStage();drawMenu();return;}
-  if(mode==='help'){drawStage();ctx.fillStyle='rgba(8,2,12,.7)';ctx.fillRect(-40,-40,W+80,H+80);label('HOW TO PLAY',W/2,50,46,'#ffd34d');drawCombos(66);if(TOUCH){label('LEFT THUMB: slide to move, flick up to jump, hold down to block',W/2,418,18,'#8fd8ff');label('RIGHT THUMB: attack. ULT glows when it is ready, FINISH appears when they are nearly beaten',W/2,446,18,'#ffb0a4');}else label('PLAYER 1:  A D move   W jump   S block   J punch   K kick   H special   L ultimate   S+L finisher   G taunt',W/2,418,16,'#8fd8ff');if(!TOUCH)label('PLAYER 2:  arrows move, jump, block   U punch   I kick   Y special   O ultimate   Down+O finisher',W/2,446,16,'#ffb0a4');label(TOUCH?'The ❚❚ button at the top pauses':'P pause     M sound     Phones get buttons on the screen',W/2,470,16,'#ffe9d0');label('CONTROLLER:  stick move and jump   X punch   A kick   Y special   B ultimate   down or a shoulder button blocks   block+B finisher',W/2,494,14.5,'#8dff7a',undefined,3);label(TOUCH?'Tap to go back':'Any key or tap to go back',W/2,518,20,'#ccc');return;}
+  if(mode==='help'){drawStage();ctx.fillStyle='rgba(8,2,12,.7)';ctx.fillRect(-40,-40,W+80,H+80);label('HOW TO PLAY',W/2,50,46,'#ffd34d');drawCombos(66);if(TOUCH){label('LEFT THUMB: slide to move, flick up to jump, hold down to block',W/2,418,18,'#8fd8ff');label('RIGHT THUMB: attack. ULT glows when it is ready. A knockout sets off your finisher',W/2,446,18,'#ffb0a4');}else label('PLAYER 1:  A D move   W jump   S block   J punch   K kick   H special   L ultimate   G taunt',W/2,418,16,'#8fd8ff');if(!TOUCH)label('PLAYER 2:  arrows move, jump, block   U punch   I kick   Y special   O ultimate   / taunt',W/2,446,16,'#ffb0a4');label(TOUCH?'The ❚❚ button at the top pauses':'P pause     M sound     Phones get buttons on the screen',W/2,470,16,'#ffe9d0');label('CONTROLLER:  stick move and jump   X punch   A kick   Y special   B ultimate   down or a shoulder button blocks   Back taunts',W/2,494,14.5,'#8dff7a',undefined,3);label(TOUCH?'Tap to go back':'Any key or tap to go back',W/2,518,20,'#ccc');return;}
   if(mode==='select'){drawStage();drawSelect();if(flash>0){ctx.fillStyle='rgba(255,255,255,'+flash*.5+')';ctx.fillRect(0,0,W,H);}return;}
   if(mode==='map'){drawMap();if(flash>0){ctx.fillStyle='rgba(255,255,255,'+flash*.5+')';ctx.fillRect(0,0,W,H);}return;}
   if(mode==='crate'){drawCrate();return;}
@@ -3549,7 +3552,7 @@ function drawScene(){
 // ---------- online play ----------
 // Both players run the same match and only exchange button presses (lockstep), plus usernames and chat lines.
 // PeerJS introduces the two devices to each other; after that they talk directly.
-const BUILD='403992d5', ROOM='arnvsbarrett-room-', QUICK='arnvsbarrett-quick-'+BUILD+'-', SLOTS=6;
+const BUILD='459e71e1', ROOM='arnvsbarrett-room-', QUICK='arnvsbarrett-quick-'+BUILD+'-', SLOTS=6;
 const BIT={left:1,right:2,down:4,up:8,punch:16,kick:32,special:64,sig:128,start:256,sin:512,taunt:1024};
 const net={on:false,live:false,me:0,peer:null,conn:null,token:0,pend:0,rtt:80,delay:3,game:0,heard:0,stall:0,again:[false,false],leaveAt:-9e9};
 const $n=id=>document.getElementById(id), nowMs=()=>performance.now(), local=()=>net.on&&!net.watch?net.me:0;
@@ -4090,7 +4093,7 @@ function tomoThink(raw,ctx){                          // ctx is set on the main 
   if(has(/\b(beat|counter|against|stop|defeat|versus|vs|lose to|losing to|kill)\b/)&&c)return CH[c].name+'? '+TOMO_TIPS[c];
   if(has(/\b(who|which|what)\b.*\b(pick|play|use|choose|main|be)\b|\brandom (fighter|character)\b/)){const p=ROSTER[freeRandom()*ROSTER.length|0];return 'The gears say... '+CH[p].name+'! Special: '+CH[p].sig.toLowerCase()+'. Ultimate: '+CH[p].move.toLowerCase()+'.';}
   if(has(/\b(best|strongest|op|broken|favou?rite|goat)\b/))return tomoOne('best',['Me, obviously. But the fights are close to even, so the best fighter is the one you practice.','I am made of chrome, so I am biased. Try everyone and see who fits you!']);
-  if(has(/\b(how|what)\b.*\b(play|controls?|buttons?|keys|punch|kick|block|jump|finisher|ultimate|ult|special|fight)\b|\bcontrols\b/)&&!c)return ctx?'On a phone: left thumb moves, right thumb hits. On a keyboard: WASD moves, J punches, K kicks, H is your special, L is your ultimate.':TOUCH?'Left thumb: slide to move, flick up to jump, hold down to block. Right thumb: PUNCH, KICK, SPECIAL and ULT. FINISH pops up when your rival is almost beaten.':'A and D move, W jumps, S blocks. J punches, K kicks, H is your special, L is your ultimate when the bar is full. S and L together is the finisher, when they are nearly beaten.';
+  if(has(/\b(how|what)\b.*\b(play|controls?|buttons?|keys|punch|kick|block|jump|finisher|ultimate|ult|special|fight)\b|\bcontrols\b/)&&!c)return ctx?'On a phone: left thumb moves, right thumb hits. On a keyboard: WASD moves, J punches, K kicks, H is your special, L is your ultimate.':TOUCH?'Left thumb: slide to move, flick up to jump, hold down to block. Right thumb: PUNCH, KICK, SPECIAL and ULT. Knock them out and your finisher plays by itself.':'A and D move, W jumps, S blocks. J punches, K kicks, H is your special, L is your ultimate when the bar is full. Knock them out and your finisher plays by itself.';
   if(has(/\bparr(y|ies|ying)\b/))return 'Ah, the parry! Tap block a blink before the hit lands. No damage, and they are wide open. Mashing does not work!';
   if(has(/\b(combo|combos)\b/))return 'Punch, punch, kick! Then try punch, kick, punch. The full list is under HOW TO PLAY.';
   if(has(/\b(win|better|good|tips?|help|losing|lose|hard)\b/)&&!c)return tomoOne('tip',['Block more! Then hit back while they recover.','Save your ultimate. Use it right after they miss something big.','Do not hold block forever, or your guard breaks and you get dizzy.','Your special has no cost, just a short wait. Use it a lot!','Learn one fighter really well before you try them all.']);
@@ -4468,7 +4471,7 @@ function pracDummy(){                                 // what the dummy does
   return n;
 }
 function pracStep(){
-  const P=prac;timeLeft=ROUND;P.calm=F.some(f=>f.hitStun||f.downT||f.launched)?0:P.calm+1;if(P.calm>50)for(const f of F)f.hp=f.ghost=Math.min(MAXHP,f.hp+4);F[0].guard=Math.max(F[0].guard,40);F[0].finUsed=false;if(P.d!=='parry')F[0].energy=100;if(P.d==='notes')F[1].energy=100;if(F[0].cd>45)F[0].cd=45;
+  const P=prac;timeLeft=ROUND;P.calm=F.some(f=>f.hitStun||f.downT||f.launched)?0:P.calm+1;if(P.calm>50)for(const f of F)f.hp=f.ghost=Math.min(MAXHP,f.hp+4);F[0].guard=Math.max(F[0].guard,40);if(P.d!=='parry')F[0].energy=100;if(P.d==='notes')F[1].energy=100;if(F[0].cd>45)F[0].cd=45;
 }
 function drawBoxes(){for(const f of F){const B=hurtBox(f),q=(b,c,w)=>{ctx.globalAlpha=.22;ctx.fillStyle=c;ctx.fillRect(b.l,b.t,b.r-b.l,b.b-b.t);ctx.globalAlpha=1;ctx.strokeStyle=c;ctx.lineWidth=w;ctx.strokeRect(b.l,b.t,b.r-b.l,b.b-b.t);};if(!f.downT)q(B,'#4fc3ff',2.5);const a=f.atk;if(f.state==='attack'&&a&&a.reach&&f.t>=a.from&&f.t<=a.to)q(hitBox(f,a),f.hitDone?'#ffd34d':'#ff3b4a',4);}}
 function drawPrac(){
@@ -4589,6 +4592,8 @@ $n('mopen').onclick=moveCrate;$n('mvagain').onclick=moveCrate;$n('mvok').onclick
 $n('ttaunt').onclick=()=>{if(net.live)net.pend|=BIT.taunt;else buf[KEYS[0].taunt]=tick;};
 // ============================== patch notes. Newest first. A line is [who it is about, better '+' worse '-' or '', what changed]; a new top id lights up the NEW tag
 const PATCH=[
+ {id:'2027-01-01-1',t:'Finishers play by themselves',d:'January 1',L:[
+  ['','','Every knockout now ends with the winner\'s finisher. There is no button to press any more.']]},
  {id:'2026-12-31-6',t:'Controllers',d:'December 31',L:[
   ['','','Play with a controller! Plug one in or connect it, then press any button. Two controllers work for 2 PLAYERS.'],['','','X punch, A kick, Y special, B ultimate. Down or any shoulder button blocks, and Start pauses.']]},
  {id:'2026-12-31-5',t:'No more juggling',d:'December 31',L:[

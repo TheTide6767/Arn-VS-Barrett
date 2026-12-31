@@ -15,7 +15,8 @@ Open `index.html` in any browser. Everything is inside that one file. On a phone
 | Kick | K | I |
 | Special | H | Y |
 | Ultimate (full meter) | L | O |
-| Finisher (opponent low) | S + L | Down + O |
+
+Every knockout ends with the winner's finisher.
 
 On phones and tablets, slide your left thumb to move, flick up to jump and hold down to block. The attack buttons are on the right.
 
