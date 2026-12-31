@@ -212,7 +212,7 @@ const CH={
 };
 const ROSTER=['b','j','c','r','a','l','g','m','t','z','s','n','o','x','h','d','k','e','q','f'];
 // fine-tuning from thousands of computer matches: multiplies all of a fighter's damage
-const PWR={"b": 1.03, "j": 0.975, "c": 0.975, "r": 1.016, "a": 1.14, "l": 0.975, "g": 1.07, "m": 0.9, "t": 0.885, "z": 1.025, "s": 1.018, "n": 0.875, "o": 1.12, "x": 0.86, "h": 0.84, "d": 0.945, "k": 1.07, "e": 0.885, "q": 0.855, "f": 0.835};
+const PWR={"b": 1.005, "j": 0.975, "c": 0.99, "r": 0.98, "a": 1.12, "l": 0.975, "g": 1.07, "m": 0.93, "t": 0.845, "z": 0.985, "s": 0.98, "n": 0.85, "o": 1.14, "x": 0.9, "h": 0.865, "d": 0.925, "k": 1.045, "e": 0.85, "q": 0.855, "f": 0.8};
 const pick=['b','a'];                    // chosen fighter for each side
 const sel={cur:[0,4],ok:[false,false],wait:0,ban:null};
 
@@ -689,7 +689,7 @@ class Fighter{
   reset(x,facing){
     if(this.real){this.ch=this.real;this.real=null;this.isArn=false;}
     Object.assign(this,{x,facing,y:FLOOR,vx:0,vy:0,airVx:0,knock:0,hp:MAXHP,ghost:MAXHP,state:'idle',t:0,atk:null,hitDone:false,hitStun:0,
-      downT:0,launched:false,inv:0,blocking:false,anim:Math.random()*50,combo:0,lastHit:-999,taken:0,finUsed:false,alpha:1,tilt:0,arm:0,guard:100,guardWait:0,dizzy:false,copHits:0,copOn:false,spinT:0,rot:0,beam:null,aimA:0,charge:0,rage:0,big:0,cd:0,grow:0,pop:0,gun:0,ammo:0,wall:0,world:0,chew:0,dog:0,duo:0,aimP:0,angel:0,marks:[],meal:null,legless:0,sunk:0,loot:null,rolling:0,rollA:0,mog:0,pig:null,sq:1,sqv:0,wasAir:false,noSh:false,fell:0,pv:null,trail:[],fly:0,flyY:0,flyCd:0,split:0,tw:null,small:0,cape:false,jig:0,cutPose:null,cutMood:null,cutGuitar:false,stampN:0,stampAt:0,str:'',strT:0,comboName:'',comboAt:-99,linked:false,jug:0,comboDmg:0,aimX:0,won_:false,tnT:0,dnT:0,dnOff:99,clean:false,parried:false});
+      downT:0,launched:false,inv:0,lby:null,blocking:false,anim:Math.random()*50,combo:0,lastHit:-999,taken:0,finUsed:false,alpha:1,tilt:0,arm:0,guard:100,guardWait:0,dizzy:false,copHits:0,copOn:false,spinT:0,rot:0,beam:null,aimA:0,charge:0,rage:0,big:0,cd:0,grow:0,pop:0,gun:0,ammo:0,wall:0,world:0,chew:0,dog:0,duo:0,aimP:0,angel:0,marks:[],meal:null,legless:0,sunk:0,loot:null,rolling:0,rollA:0,mog:0,pig:null,sq:1,sqv:0,wasAir:false,noSh:false,fell:0,pv:null,trail:[],fly:0,flyY:0,flyCd:0,split:0,tw:null,small:0,cape:false,jig:0,cutPose:null,cutMood:null,cutGuitar:false,stampN:0,stampAt:0,str:'',strT:0,comboName:'',comboAt:-99,linked:false,jug:0,comboDmg:0,aimX:0,won_:false,tnT:0,dnT:0,dnOff:99,clean:false,parried:false});
     this.pose=null; if(this.ai)this.ai={timer:20,intent:{},blockT:0};
   }
   get onG(){return this.y>=FLOOR;}
@@ -759,7 +759,7 @@ class Fighter{
     if(t===22)SFX.bigSwing();
     if(t===26){
       const d=(o.x-this.x)*f;
-      if(d>-20&&d<330&&Math.abs(o.y-this.y)<95&&!o.inv&&!o.downT&&o.hp>0){
+      if(d>-20&&d<330&&Math.abs(o.y-this.y)<95&&!o.inv&&!o.downT&&!o.launched&&o.hp>0){
         if(o.blocking){hit(this,o,{dmg:38,stun:30,guard:62,kb:8,chip:.5,heavy:true});this.t=84;}
         else{o.end();o.blocking=false;o.launched=false;o.str='';this.held=true;SFX.squeak(4);shake=10;say(o.x,o.y-250,'GOTCHA!','#ffb65a',38);}
       } else this.t=84;
@@ -820,7 +820,7 @@ class Fighter{
     const t=this.t,f=this.facing;this.vx=0;if(t>=44&&t<148)this.inv=2;
     const A=[this.x+f*46,FLOOR-168];
     if(t===22){SFX.block();SFX.ready();ring(this.x+f*50,FLOOR-160,'#ffd84a',360);}
-    if(t>=22&&t<44&&!this.meal&&Math.abs(o.x-this.x)<330&&o.y>FLOOR-70&&!o.downT&&!o.inv){
+    if(t>=22&&t<44&&!this.meal&&Math.abs(o.x-this.x)<330&&o.y>FLOOR-70&&!o.downT&&!o.launched&&!o.inv){
       if(o.blocking){hit(this,o,{dmg:26,stun:20,kb:12,chip:.5,heavy:true,guard:70});this.t=148;}
       else{o.end();o.blocking=false;o.launched=false;o.str='';this.meal=o;this.pig={x:o.x,y:FLOOR-60,rot:0,ch:o.ch,fx:o.x};this.t=44;smoke(o.x,FLOOR-90,16,'#e8dcff');SFX.boing();shake=10;say(o.x,o.y-240,'FOOTBALL!','#ffd84a',36);}
     } else if(t===44&&!this.meal)this.t=148;         // nobody there
@@ -846,7 +846,7 @@ class Fighter{
     else if(t<66){
       if((o.x-this.x)*this.facing<-70)this.facing*=-1;            // rolled past them: turns round and comes back
       this.roll(13);if(t%8===0)SFX.step();
-      if(Math.abs(o.x-this.x)<92&&o.y>FLOOR-62&&!o.downT&&!o.inv){
+      if(Math.abs(o.x-this.x)<92&&o.y>FLOOR-62&&!o.downT&&!o.launched&&!o.inv){
         const held=o.blocking;this.t=66;hit(this,o,{dmg:24,stun:34,kb:3,chip:.45,heavy:true,guard:55});
         if(o.hp>0){                                  // blocking only halves the time
           o.legless=held?130:270;this.loot=o;shake=16;SFX.gulp();SFX.boing();SFX.cheer(1.6,.3);giggle();burst(o.x,FLOOR-40,30,'#ffd84a',11,30,.3,8);ring(o.x,FLOOR+4,'#ffd84a',200);say(o.x,o.y-272,'LEGS STOLEN!','#ffd84a',38);
@@ -893,7 +893,7 @@ class Fighter{
     if(t>=28&&t<72&&!this.meal){                     // rolling, mouth snapping
       const wall=this.facing>0?W-95:95,left=Math.abs(wall-this.x);this.vx=left<12?0:this.facing*10.5;shake=Math.max(shake,5);
       if(t%8===0)SFX.chomp();if(t%3===0)burst(this.x-this.facing*60,FLOOR,3,'#a08468',6,20,.05,7);
-      if(Math.abs(o.x-this.x)<112&&o.y>FLOOR-130&&!o.downT&&!o.inv){
+      if(Math.abs(o.x-this.x)<112&&o.y>FLOOR-130&&!o.downT&&!o.launched&&!o.inv){
         if(o.blocking)hit(this,o,{dmg:26,stun:20,kb:12,chip:.5,heavy:true,guard:70}),this.t=103;
         else{o.end();o.blocking=false;o.launched=false;o.str='';this.meal=o;this.t=72;SFX.chomp();SFX.gulp();shake=12;}
       }
@@ -1129,9 +1129,9 @@ class Fighter{
       if(this.atk===a&&a.reach&&!a.air){
         this.vx=this.lunge&&this.t<=(a.from||0)?this.facing*4.6:0;
         if(this.linked&&this.t>=a.from+3){             // the hit connected: flow straight into the next move
-          if(inp.special&&this.energy>=COST&&!this.rage&&!this.gun&&!this.fly){inp.use('special');this.special();if(!o.launched&&o.hitStun>0)o.hitStun=50;}
+          if(inp.special&&this.energy>=COST&&!this.rage&&!this.gun&&!this.fly&&!o.launched){inp.use('special');this.special();if(o.hitStun>0)o.hitStun=50;}
           else if(inp.sig&&!a.ender&&this.str==='PK'){inp.use('sig');this.ownCombo();}
-          else if(inp.sig&&!this.cd){inp.use('sig');this.sigMove();}
+          else if(inp.sig&&!this.cd&&!o.launched){inp.use('sig');this.sigMove();}
           else if(!a.ender&&inp.kick&&this.canChain('K')){inp.use('kick');this.strike('K');}
           else if(!a.ender&&inp.punch&&this.canChain('P')){inp.use('punch');this.strike('P');}
         }
@@ -2076,6 +2076,7 @@ function parry(a,v,ult,hx,hy){
 function hit(a,v,m){
   const ult=!!m.ult||!!(a.atk&&ULTS.includes(a.atk.kind));
   if(v.inv>0||v.downT||v.hp<=0)return false;
+  if(v.launched&&!(v.lby&&v.lby===a.atk))return false;        // no juggling: once somebody is sent flying, only the rest of that same move can touch them
   const hx=(a.x+v.x)/2+a.facing*12, hy=v.y-125;
   if(v.blocking){
     if(canParry(v))return parry(a,v,ult,hx,hy);
@@ -2084,7 +2085,7 @@ function hit(a,v,m){
     SFX.block();burst(hx,hy,10,'#9fe8ff',6,16);say(v.x,v.y-225,'BLOCKED','#9fe8ff',20);hitstop=3;return true;
   }
   if(v.dizzy){v.dizzy=false;v.guard=70;}
-  const cont=tick-a.lastHit<55;a.combo=cont?a.combo+1:1;if(a.combo===5)tallyUp(a,'c');if(!cont)a.comboDmg=0;a.lastHit=tick;v.str='';v.strT=0;
+  const cont=tick-a.lastHit<55;a.combo=cont?a.combo+1:1;if(a.combo===4)tallyUp(a,'c');if(!cont)a.comboDmg=0;a.lastHit=tick;v.str='';v.strT=0;
   const d=Math.max(1.5,towerHit(a)*PWR[a.real||a.ch]*((m.dmg-(a.ch==='m'&&!ult?1:0)+(a.grow||0)+a.mog*.8-(a.split&&!m.twin?1.5:0)+(a.ch==='s'&&!ult&&!(a.atk&&a.atk.sig)?(a.dog?.6:-1):0))*(a.rage?1.07:1)*(v.rage?.95:1)*Math.max(.4,Math.pow(.9,a.combo-1))));a.comboDmg+=d;
   if(v.rage&&!m.launch&&v.hp-d>0&&!m.ender){           // rage armour
     v.hp-=d;v.taken+=d;perkHurt(a,v,d);gain(a,d*.95);v.knock=a.facing*1.5;SFX.hit(1);burst(hx,hy,10,'#ff5a3a',7,18,.3);say(v.x,v.y-270,'-'+Math.round(d),'#ff9a7a',22);hitstop=3;return true;
@@ -2093,7 +2094,7 @@ function hit(a,v,m){
   if(raid&&v===F[1])raid.dmg+=d;v.hp=Math.max(prac||raid&&v===F[1]?1:0,v.hp-d);v.taken+=d;perkHurt(a,v,d);if(prac&&prac.d==='parry'&&v===F[0])pracHit(false);v.state='hit';const giant=raid&&v===F[1];v.hitStun=giant?Math.min(9,m.stun*.4|0):m.stun;v.knock=a.facing*m.kb*(giant?.12:1)*(a.rage?1.4:1)*(v.ch==='z'||v.ch==='s'&&v.dog?.75:1);if(v.ch==='z'||v.ch==='s')v.jig=1;if(a.rage&&m.heavy)ring(v.x,FLOOR+4,'#ff4a2a',120);
   if(!ult)gain(a,d*.95);gain(v,d*.55);                // ultimates never refill themselves
   const pop=giant?0:m.launch||(v.y<FLOOR-5?Math.min(-1,-8+v.jug++*1.8):0)||(a.combo>=7?-10:0)||(v.hp<=0?-11:0);
-  if(pop){v.vy=pop;v.y-=1;v.launched=true;}
+  if(pop){v.vy=pop;v.y-=1;v.launched=true;v.lby=a.atk;}
   m.launch?SFX.heavy():m.kind==='kick'?SFX.kick():SFX.hit(Math.min(a.combo,10));if(m.launch||a.combo===4)SFX.cheer(1.2,.2);if(a.combo===4)hype('combo');else if(a.combo===7)hype('unstoppable');shake=Math.max(shake,m.heavy?10:4);if(!a.ai||!v.ai)buzz(m.heavy?28:12);hitstop=m.heavy?8:4;
   burst(hx,hy,m.heavy?26:12,'#ffd34d',m.heavy?12:8,22,.3,7);burst(hx,hy,8,'#fff',6,12,.1);ring(hx,hy,'#fff',m.heavy?90:45);if(m.ender){slash(hx,hy,a.facing*(m.launch?-1.1:-.1),'#ffd34d',95);burst(hx,hy,20,'#ff8a2a',14,26,.2,8);}
   say(v.x+rnd(-14,14),v.y-228,'-'+Math.round(d),'#ffd34d',m.heavy?36:26);return true;
@@ -2324,12 +2325,13 @@ function aiInput(f,o){
     if(f.state==='attack')return n;
   }
   // follow up a hit with another one
-  if(f.state==='idle'&&o.hitStun>3&&dist<122+edge&&Math.random()<d.aggr*.35){n[Math.random()<.65?'punch':'kick']=true;return n;}
+  if(f.state==='idle'&&o.hitStun>3&&!o.launched&&dist<122+edge&&Math.random()<d.aggr*.35){n[Math.random()<.65?'punch':'kick']=true;return n;}
   if(--ai.timer<=0){
     ai.timer=d.react+Math.random()*d.react; const r=Math.random();
-    if(f.energy>=COST&&!f.rage&&!f.gun&&!f.fly&&!o.downT&&r<d.aggr*.35&&(f.ch==='b'?dist>90&&dist<240:f.ch==='c'?dist<260:f.ch==='r'?dist>120&&o.onG:f.ch==='j'?f.hp>12:f.ch==='l'?dist<330:f.ch==='g'?dist<430:f.ch==='m'?dist>70:f.ch==='t'||f.ch==='h'?true:f.ch==='d'?o.onG&&dist<400:f.ch==='k'||f.ch==='q'?true:f.ch==='f'?o.onG:f.ch==='e'?dist<300&&o.onG:f.ch==='z'?dist<430:f.ch==='s'?dist<520:f.ch==='n'?true:f.ch==='o'?o.onG&&!o.legless:f.ch==='x'?dist<320&&o.onG:dist>90)){n.special=true;ai.intent={};}
-    else if(!f.cd&&!o.downT&&r<d.aggr*(f.ch==='m'?.8:.4)&&({b:dist<215,a:dist<270,c:dist<115,r:dist>100&&dist<340,l:dist>90&&dist<230,g:dist>70&&dist<200,m:dist>190,t:dist>90&&dist<330,z:dist>60&&dist<190,s:dist>50&&dist<215,n:dist>110&&dist<360,o:dist>70&&dist<270,h:dist>40,d:dist>85&&dist<228,k:dist>95&&dist<295,e:dist<215,q:dist>110&&dist<270,f:dist>120&&dist<390,x:f.mog<5?dist>200||dist<150:dist<180,j:dist>100&&dist<330}[f.ch])){n.sig=true;ai.intent={};}
+    if(f.energy>=COST&&!f.rage&&!f.gun&&!f.fly&&!o.downT&&!o.launched&&r<d.aggr*.35&&(f.ch==='b'?dist>90&&dist<240:f.ch==='c'?dist<260:f.ch==='r'?dist>120&&o.onG:f.ch==='j'?f.hp>12:f.ch==='l'?dist<330:f.ch==='g'?dist<430:f.ch==='m'?dist>70:f.ch==='t'||f.ch==='h'?true:f.ch==='d'?o.onG&&dist<400:f.ch==='k'||f.ch==='q'?true:f.ch==='f'?o.onG:f.ch==='e'?dist<300&&o.onG:f.ch==='z'?dist<430:f.ch==='s'?dist<520:f.ch==='n'?true:f.ch==='o'?o.onG&&!o.legless:f.ch==='x'?dist<320&&o.onG:dist>90)){n.special=true;ai.intent={};}
+    else if(!f.cd&&!o.downT&&!o.launched&&r<d.aggr*(f.ch==='m'?.8:.4)&&({b:dist<215,a:dist<270,c:dist<115,r:dist>100&&dist<340,l:dist>90&&dist<230,g:dist>70&&dist<200,m:dist>190,t:dist>90&&dist<330,z:dist>60&&dist<190,s:dist>50&&dist<215,n:dist>110&&dist<360,o:dist>70&&dist<270,h:dist>40,d:dist>85&&dist<228,k:dist>95&&dist<295,e:dist<215,q:dist>110&&dist<270,f:dist>120&&dist<390,x:f.mog<5?dist>200||dist<150:dist<180,j:dist>100&&dist<330}[f.ch])){n.sig=true;ai.intent={};}
     else if(dist>128+edge)ai.intent=r>.9?{jump:1,move:to}:r>.82?{}:{move:to};
+    else if(o.launched)ai.intent={};
     else if(r<d.aggr*.55){n.punch=true;ai.intent={};}
     else if(r<d.aggr){n.kick=true;ai.intent={};}
     else if(r<.93)ai.intent={move:-to}; else ai.blockT=16;
@@ -3354,7 +3356,7 @@ function drawCombos(y,ch){
   L.forEach((c,i)=>{const yy=y+i*39;ctx.fillStyle=c.own?'rgba(60,44,6,.9)':'rgba(30,10,24,.85)';ctx.fillRect(100,yy,W-200,34);
     [...c.in].forEach((k,j)=>chip(114+j*68,yy+4,k));label(c.name,400,yy+25,c.name.length>14?18:22,c.own?'#8dff7a':'#ffd34d','left');label(c.text,614,yy+24,c.text.length>36?12.5:15.5,'#fff','left',3);});
   const T=['Press each button right as the last hit lands. If one misses, the combo ends.','After a punch or kick lands, go straight into your special or your ultimate.',
-    'After a launch, hit them again before they land to juggle them.','PARRY: tap block just before a hit lands. It takes no damage and leaves them wide open.'];
+    'Once somebody is sent flying, nothing can hit them until they are back up.','PARRY: tap block just before a hit lands. It takes no damage and leaves them wide open.'];
   T.forEach((t,i)=>label(t,W/2,y+256+i*25,16,i===3?'#ffd34d':'#ffe9d0',undefined,3));
 }
 const slant=(x,y,w,h,k=9)=>{ctx.beginPath();ctx.moveTo(x+k,y);ctx.lineTo(x+w+k,y);ctx.lineTo(x+w-k,y+h);ctx.lineTo(x-k,y+h);ctx.closePath();};
@@ -3832,7 +3834,7 @@ const questList=d=>{const w=Math.floor((d+3)/7)%3,a=d%5,h=d%7;return [
   {k:'play,win,ult,play,ult'.split(',')[a],n:[3,2,3,4,4][a],pay:150},{k:'as',n:1,pay:200,ch:'bjcralgmtzsnoxhdkeq'[d*7%19]},{k:'fin,perfect,win,hard,fin,combo,hard'.split(',')[h],n:[2,1,5,2,3,5,3][h],pay:300},
   {k:['win','play','ult'][w],n:[15,25,20][w],pay:1000},{k:['fin','combo','hard'][w],n:[8,20,6][w],pay:1000}];};
 const LOOPN=3,LOOPPAY=200;      // the endless one: starts over every time it is finished
-const questText=q=>{const s=q.n>1?q.n+' ':'a ',es=q.n>1?'es':'',p=q.n>1?'s':'';return q.k==='as'?'Win a match as '+CH[q.ch].name:({play:'Play '+s+'match'+es,win:'Win '+s+'match'+es,ult:'Use '+q.n+' ultimates',fin:'Do '+s+'finisher'+p,perfect:'Win a round without getting hit',hard:'Win '+s+'match'+es+' on HARD or online',combo:'Land '+s+'combo'+p+' of 5 hits or more'})[q.k];};
+const questText=q=>{const s=q.n>1?q.n+' ':'a ',es=q.n>1?'es':'',p=q.n>1?'s':'';return q.k==='as'?'Win a match as '+CH[q.ch].name:({play:'Play '+s+'match'+es,win:'Win '+s+'match'+es,ult:'Use '+q.n+' ultimates',fin:'Do '+s+'finisher'+p,perfect:'Win a round without getting hit',hard:'Win '+s+'match'+es+' on HARD or online',combo:'Land '+s+'combo'+p+' of 4 hits or more'})[q.k];};
 function questNow(){const d=dayNo(),w=Math.floor((d+3)/7),q=me_.q||{},p=Array.isArray(q.p)?q.p:[],g=i=>Math.max(0,Math.floor(+p[i])||0);return {d,w,p:[0,1,2].map(i=>q.d===d?g(i):0).concat([3,4].map(i=>q.w===w?g(i):0)),b:q.d===d&&q.b?1:0,fw:Math.floor(+q.fw)||0,r:clamp(Math.floor(+q.r)||0,0,LOOPN-1),rn:Math.max(0,Math.floor(+q.rn)||0)};}
 function questStep(won,hard,st){                       // guests: the same sums the server does for accounts
   const q=questNow(),done=[];let pay=0;if(won&&q.fw!==q.d){q.fw=q.d;pay+=DAY1;done.push('first');}
@@ -4526,6 +4528,8 @@ $n('mopen').onclick=moveCrate;$n('mvagain').onclick=moveCrate;$n('mvok').onclick
 $n('ttaunt').onclick=()=>{if(net.live)net.pend|=BIT.taunt;else buf[KEYS[0].taunt]=tick;};
 // ============================== patch notes. Newest first. A line is [who it is about, better '+' worse '-' or '', what changed]; a new top id lights up the NEW tag
 const PATCH=[
+ {id:'2026-12-31-5',t:'No more juggling',d:'December 31',L:[
+  ['','','Once somebody is sent flying, nothing can hit them until they are back on their feet. Only the move that launched them can finish.'],['','','The combo quest now asks for 4 hits, not 5.']]},
  {id:'2026-12-31-4',t:'Better hitboxes',d:'December 31',L:[
   ['','','What you see is what hits. Punches and kicks now count all the way to the fist or foot. Before, they could go into somebody and do nothing.'],['','','Everybody has a body of their own size. The Glazer and Gobert are wider, Noah and Fletch are skinnier.'],['','','Low attacks can be jumped over, like Leg Sweep.'],['','','Practice has a HITBOXES button, so you can see them.']]},
  {id:'2026-12-31-3',t:'New combos and easier parries',d:'December 31',L:[
