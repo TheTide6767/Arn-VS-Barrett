@@ -107,7 +107,7 @@
 <div id="quests"><div class="box"><h2>Quests</h2><h3>Today <small id="qdt"></small></h3><div id="qday"></div><h3>This week <small id="qwt"></small></h3><div id="qweek"></div><p id="qpay"></p><button id="qx">Close</button></div></div>
 <button id="wb" style="display:none" aria-label="Watch a live match"><i></i><span>WATCH LIVE</span><span id="wbn"></span></button>
 <div id="soc"><div class="box"><div class="row" id="soct"><button id="stf">Friends</button><button id="stt">Trades</button><button id="socx" aria-label="Close">Close</button></div><small id="socm" aria-live="polite"></small><div id="socb"></div></div></div>
-<div id="tow"><div class="box"><h2>The Tower</h2><p>One life. Your health carries over and heals a little each floor. Enemies get tougher, and <b>Arn</b> is the boss of every 10th floor. 25 coins a floor, 250 for beating Arn.</p><div id="towbest"></div><div class="row"><button id="tww">This week</button><button id="twe">All time</button></div><div id="towlist"></div><small id="towguest">Log in to get your name on the board. Guests can still climb and earn coins.</small><div class="row"><button id="towx">Back</button><button id="towgo" class="go">Start climbing</button></div></div></div>
+<div id="tow"><div class="box"><h2>The Tower</h2><p>One life. Your health carries over and heals a little each floor. Enemies get tougher fast. Floors 5, 15 and 25 are <b>elites</b>, and <b>Arn</b> is the boss of every 10th floor, with his ultimate ready. 40 coins a floor, 100 for an elite, 400 for Arn.</p><div id="towbest"></div><div class="row"><button id="tww">This week</button><button id="twe">All time</button></div><div id="towlist"></div><small id="towguest">Log in to get your name on the board. Guests can still climb and earn coins.</small><div class="row"><button id="towx">Back</button><button id="towgo" class="go">Start climbing</button></div></div></div>
 <div id="inv" role="alert"><div><b id="invt"></b><small id="invs"></small></div><button id="invy">Fight!</button><button id="invn">No</button></div>
 <button id="toast" aria-live="polite"></button><div id="ping" role="status"></div>
 <div id="shop"><div class="in"><div class="top"><h2>Shop</h2><span><span class="coin"></span><span id="scoins"></span></span><button id="sx">Back</button></div><h3>Mystic skins</h3><div id="smyst"></div>
@@ -3261,9 +3261,9 @@ function drawScene(){
   if(flash>0){ctx.fillStyle='rgba(255,255,255,'+flash*.7+')';ctx.fillRect(0,0,W,H);}
   if(mode==='finisher'){const k=fin.t-fin.end,X=W/2+(fin.vx0-cx)*cam.z,Y=H+(FLOOR-90-H)*cam.z;if(k<0)fin.vx0=fin.vic.x;post(.26,k>=0&&k<16?(1-k/16)*2.6:fin.t<12?(1-fin.t/12)*1.4:0,k<0?W/2:X,k<0?H*.55:Y);if(k>=0)shock(X,Y,k*1.3,fin.att.c,2);}
   if(mode==='finisher'||mode==='ko'||mode==='judge'){ctx.fillStyle='#000';ctx.fillRect(0,H-26,W,26);}
-  drawHUD();for(const f of F)if(f.quiz&&mode!=='paused')drawQuiz(f);if(tower)label('FLOOR '+tower.floor+(me_.tb?'   BEST '+me_.tb:''),W/2,92,19,isBoss(tower.floor)?'#ff6a5a':'#ffd34d');
+  drawHUD();for(const f of F)if(f.quiz&&mode!=='paused')drawQuiz(f);if(tower)label('FLOOR '+tower.floor+(me_.tb?'   BEST '+me_.tb:''),W/2,92,19,isBoss(tower.floor)?'#ff6a5a':isElite(tower.floor)?'#d08aff':'#ffd34d');
   if(mode==='finisher'&&fin.att.ch==='n')chatPanel(fin.att===F[0]?14:W-244,206,230,250,fin.t,4);
-  if(mode==='intro')introT>40?label(tower?isBoss(tower.floor)?'BOSS: ARN':'FLOOR '+tower.floor:'ROUND '+round,W/2,270,90+Math.max(0,introT-130)*8,'#fff'):label('FIGHT!',W/2,275,110+Math.max(0,introT-30)*8,'#ffd34d');
+  if(mode==='intro')introT>40?label(tower?isBoss(tower.floor)?'BOSS: ARN':isElite(tower.floor)?'ELITE FLOOR '+tower.floor:'FLOOR '+tower.floor:'ROUND '+round,W/2,270,90+Math.max(0,introT-130)*8,'#fff'):label('FIGHT!',W/2,275,110+Math.max(0,introT-30)*8,'#ffd34d');
   else if(mode==='finisher'&&fin.t<fin.end)label(fin.att.c.fin,W/2,160,66+Math.max(0,8-fin.t)*8,fin.att.tint);
   else if(mode==='judge'){if(judge.t<judge.hit)fit('"You DARE speak such filth? PERISH!"',W/2,H-34,30,'#ff6a5a',W-60);else label('STRUCK DOWN!',W/2,230,100,'#ff2a2a');}
   else if(mode==='ko')label('K.O.',W/2,230,130,'#ff3b3b');
@@ -3274,7 +3274,7 @@ function drawScene(){
 // ---------- online play ----------
 // Both players run the same match and only exchange button presses (lockstep), plus usernames and chat lines.
 // PeerJS introduces the two devices to each other; after that they talk directly.
-const BUILD='c231da45', ROOM='arnvsbarrett-room-', QUICK='arnvsbarrett-quick-'+BUILD+'-', SLOTS=6;
+const BUILD='ea7fc365', ROOM='arnvsbarrett-room-', QUICK='arnvsbarrett-quick-'+BUILD+'-', SLOTS=6;
 const BIT={left:1,right:2,down:4,up:8,punch:16,kick:32,special:64,sig:128,start:256,sin:512};
 const net={on:false,live:false,me:0,peer:null,conn:null,token:0,pend:0,rtt:80,delay:3,game:0,heard:0,stall:0,again:[false,false],leaveAt:-9e9};
 const $n=id=>document.getElementById(id), nowMs=()=>performance.now(), local=()=>net.on&&!net.watch?net.me:0;
@@ -4126,7 +4126,7 @@ function newsGot(p){
   const b=$n('toast');b.textContent=NEWS[p.t](n);b.onclick=()=>{b.classList.remove('go');if(mode==='menu'){if(shop.on)shopClose();socOpen(p.t==='trade'||p.t==='traded'?'trades':'friends');if(p.t==='dm')dmOpen(n);}};b.classList.remove('go');void b.offsetWidth;b.classList.add('go');SFX.blip();
 }
 // ============================== the Tower: one life, endless floors, and Arn waiting on every tenth. Your health follows you up
-let tower=null;const TOW={on:false,tab:'week',top:null},TOWHEAL=45,isBoss=n=>n%10===0;
+let tower=null;const TOW={on:false,tab:'week',top:null},TOWHEAL=42,isBoss=n=>n%10===0,isElite=n=>n%10===5,towPay=n=>isBoss(n)?400:isElite(n)?100:40;
 function towerOpen(){initAudio();TOW.on=true;$n('tow').style.display='flex';towerDraw();towerLoad();}
 function towerClose(){TOW.on=false;$n('tow').style.display='none';SFX.back();cv.focus();}
 async function towerLoad(){const r=await srv('/rest/v1/rpc/tower_top');if(r.ok&&r.j){TOW.top=r.j;if(TOW.on)towerDraw();}}
@@ -4138,15 +4138,16 @@ function towerDraw(){
 }
 function towerStart(){initAudio();TOW.on=false;$n('tow').style.display='none';SFX.pick();tower={floor:0,hp:MAXHP,en:0,pay:0,old:me_.tb||0,q:Promise.resolve(),bad:false,said:''};vsAI=true;openSelect();cv.focus();}
 function towerFloor(n){
-  const boss=isBoss(n),k=Math.min(1,(n-1)/18),L=ROSTER.filter(c=>c!=='a'&&c!==pick[0]&&c!==tower.last);if(n===1){tower.ch=pick[0];if(acct.on)tower.q=rpc('tower_go',{p_ch:pick[0]}).then(r=>{if(!r.ok)tower&&(tower.bad=true);});}
-  tower.floor=n;tower.said='';pick[1]=tower.last=boss?'a':L[freeRandom()*L.length|0];tower.d={react:Math.round(lerp(28,5,k)),block:lerp(.12,.8,k),aggr:lerp(.38,.95,k)};tower.foe=Math.round(MAXHP*Math.min(1,.5+.055*(n-1)));setArena(boss?2:freeRandom()*ARENAS.length|0);startMatch(true);
+  const boss=isBoss(n),k=Math.min(1,(n-1)/15),L=ROSTER.filter(c=>c!=='a'&&c!==pick[0]&&c!==tower.last);if(n===1){tower.ch=pick[0];if(acct.on)tower.q=rpc('tower_go',{p_ch:pick[0]}).then(r=>{if(!r.ok)tower&&(tower.bad=true);});}
+  tower.floor=n;tower.said='';pick[1]=tower.last=boss?'a':L[freeRandom()*L.length|0];tower.d={react:Math.max(3,Math.round(lerp(24,5,k)-Math.max(0,n-14)*.25)),block:Math.min(.9,lerp(.18,.82,k)+Math.max(0,n-14)*.01),aggr:lerp(.45,.97,k)};tower.foe=Math.round(MAXHP*Math.min(1,.6+.055*(n-1)));setArena(boss?2:freeRandom()*ARENAS.length|0);startMatch(true);
 }
-const towerHit=a=>tower&&a===F[1]?1+Math.max(0,tower.floor-10)*.03:1;      // past floor 10 they also hit harder
-function towerSet(){const f=F[0],o=F[1];f.hp=f.ghost=tower.hp;f.energy=tower.en;o.hp=o.ghost=isBoss(tower.floor)?MAXHP:tower.foe;}
+// special floors hit harder and shrug off more, and past floor 10 everybody does, a little more each time
+const towerUp=()=>(isBoss(tower.floor)?.15:isElite(tower.floor)?.08:0)+Math.max(0,tower.floor-10)*.03,towerHit=a=>!tower?1:a===F[1]?1+towerUp():1/(1+towerUp());
+function towerSet(){const f=F[0],o=F[1];f.hp=f.ghost=tower.hp;f.energy=tower.en;o.hp=o.ghost=isBoss(tower.floor)?MAXHP:tower.foe;if(isBoss(tower.floor))o.energy=100;else if(isElite(tower.floor))o.energy=60;}
 function towerEnd(w){
   const n=tower.floor;net.gain=net.quest='';w.won_=true;SFX.win();SFX.cheer(2.2,.3);if(w!==F[0]){mode='matchover';msg=n>1?'YOU CLEARED '+(n-1)+' FLOOR'+(n>2?'S':''):'THE TOWER WINS';msgSub=n-1>tower.old&&!tower.bad?'NEW PERSONAL BEST!':tower.old?'Your best is floor '+tower.old:'Get back in there!';net.gain=tower.pay?'+'+tower.pay+' COINS IN TOTAL':'';if(tower.bad)net.quest='Lost the server, so this climb was not saved';if(n-1>tower.old&&!tower.bad)SFX.holy();return;}
   const boss=isBoss(n);tower.hp=boss?MAXHP:Math.min(MAXHP,Math.round(F[0].hp)+TOWHEAL);tower.en=F[0].energy;mode='roundover';msg=boss?'ARN IS DOWN!':'FLOOR '+n+' CLEARED!';msgSub=boss?'Full health! The tower keeps going...':'You heal a little on the way up';if(boss){SFX.stinger();announce('champion','queue');flash=.8;}
-  if(!acct.on){const c=boss?250:25;tower.pay+=c;me_.c=clamp((me_.c||0)+c,0,1e7);me_.tb=Math.max(me_.tb||0,n);tower.said='+'+c+' COINS';profSave();return;}
+  if(!acct.on){const c=towPay(n);tower.pay+=c;me_.c=clamp((me_.c||0)+c,0,1e7);me_.tb=Math.max(me_.tb||0,n);tower.said='+'+c+' COINS';profSave();return;}
   const t=tower;t.said=t.bad?'Not saved':'Saving...';t.q=t.q.then(async()=>{if(t.bad)return;let r;for(let i=0;i<3;i++){r=await rpc('tower_up',{p_floor:n});if(r.ok||(r.s&&r.s<500))break;await new Promise(k=>setTimeout(k,1500));}if(!r.ok||!r.j||r.j.why){t.bad=true;if(t.floor===n)t.said='Not saved';return;}t.pay+=r.j.pay;accApply(r.j.me);if(t.floor===n)t.said=r.j.pay?'+'+r.j.pay+' COINS':'';if(mode==='matchover'&&tower===t)net.gain='+'+t.pay+' COINS IN TOTAL';});
 }
 function towerNext(){if(mode==='roundover')return towerFloor(tower.floor+1);tower=null;mode='menu';TOW.tab='week';towerOpen();}
