@@ -1,4 +1,4 @@
-// Sign-up and password recovery for Arn vs Barrett. It is public on purpose: people use it before they have an account.
+// Sign-up, password recovery and password changes for Arn vs Barrett. It is public on purpose: people use it before they have an account.
 // Logging in goes straight to Supabase Auth, which stores the passwords.
 const LIST = "https://raw.githubusercontent.com/TheTide6767/Arn-VS-Barrett/main/src/blocked-words.json";
 let words: string[] | null = null;
@@ -35,6 +35,19 @@ Deno.serve(async (req) => {
     const text = await req.text(); if (text.length > 2000) return say({ error: "Too long." }, 400);
     const b = JSON.parse(text), name = String(b.username ?? "").trim(), pass = String(b.password ?? "");
     const ip = "ip:" + (await hash((req.headers.get("x-forwarded-for") ?? "?").split(",")[0].trim() + KEY.slice(-12))).slice(0, 24);
+    // Somebody who is logged in picks a new password. Who they are comes from their login, never from what they typed
+    if (b.action === "change") {
+      const t = /^Bearer (.+)$/.exec(req.headers.get("authorization") ?? "")?.[1]; if (!t) return say({ error: "Please log in again." }, 401);
+      const w = await fetch(BASE + "/auth/v1/user", { headers: { apikey: KEY, Authorization: "Bearer " + t } }); if (!w.ok) return say({ error: "Please log in again." }, 401);
+      const me = await w.json(); if (!me?.id || !me?.email) return say({ error: "Please log in again." }, 401);
+      if (pass.length < 8 || pass.length > 72) return say({ error: "Passwords need 8 to 72 characters." }, 400);
+      const no = weak(String(me.email).split("@")[0], pass); if (no) return say({ error: no }, 400);
+      if (!(await rpc("svc_limit", { p_key: "chg:" + me.id, p_max: 6, p_secs: 3600 }))) return say({ error: "Too many changes. Wait an hour." }, 429);
+      const r = await call("/auth/v1/admin/users/" + me.id, { password: pass }, "PUT");
+      if (!r.ok) { console.error("change", r.status); return say({ error: "That password can't be used. Try a different one." }, 400); }
+      const c = code(); let ok = false; try { ok = await rpc("svc_new_code", { p_id: me.id, p_new: await hash(c) }); } catch (e) { console.error(String(e)); }
+      return say(ok ? { ok: true, code: c } : { ok: true });
+    }
     if (!/^[A-Za-z0-9][A-Za-z0-9_-]{2,11}$/.test(name)) return say({ error: "Usernames are 3 to 12 letters, numbers, - or _." }, 400);
     if (pass.length < 8 || pass.length > 72) return say({ error: "Passwords need 8 to 72 characters." }, 400);
     const why = weak(name, pass); if (why) return say({ error: why }, 400);

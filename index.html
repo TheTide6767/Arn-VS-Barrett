@@ -142,7 +142,7 @@
   <div id="ain"><input id="auser" maxlength="12" placeholder="Username" autocomplete="username" autocapitalize="off" spellcheck="false" aria-label="Username"><input id="arec" maxlength="24" placeholder="Recovery code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Recovery code"><input id="apass" type="password" maxlength="72" placeholder="Password" autocomplete="current-password" aria-label="Password">
     <small id="anote">Do not use your real name, or a password you use anywhere else. We never ask for your email.</small><button id="ago" class="go">Log in</button><div class="row"><button id="asw">I need an account</button><button id="afo">Forgot password</button></div></div>
   <div id="acode"><small>Your recovery code. It is the ONLY way back in if you forget your password, and it is shown once.</small><div id="acodet"></div><div class="row"><button id="acopy">Copy</button><button id="aok" class="go">I saved it</button></div></div>
-  <div id="aon"><div id="awho"></div><small>Your coins and skins are saved to your account, so you can log in on any device.</small><div class="row"><button id="aout">Log out</button><button id="adel">Delete account</button></div></div>
+  <div id="aon"><div id="awho"></div><small>Your coins and skins are saved to your account, so you can log in on any device.</small><button id="achb">Change password</button><div id="achg" style="display:none"><input id="acp1" type="password" maxlength="72" placeholder="New password (8 or more)" autocomplete="new-password" aria-label="New password"><input id="acp2" type="password" maxlength="72" placeholder="Type it again" autocomplete="new-password" aria-label="New password again"><button id="acgo" class="go">Save new password</button></div><div class="row"><button id="aout">Log out</button><button id="adel">Delete account</button></div></div>
   <small id="amsg" aria-live="polite"></small><button id="ax">Close</button></div></div>
 <div id="net"><div class="box"><h2>Online</h2><div id="lobn">Finding other players...</div><p id="netmsg" aria-live="polite"></p><div id="duel" role="alert"></div>
   <div id="netmenu"><div id="livebox"></div><input id="nname" style="width:100%;text-transform:none" maxlength="12" placeholder="Your username" autocomplete="off" spellcheck="false" aria-label="Your username"><button id="nq">Quick match</button><button id="nh">Make a room</button>
@@ -3443,7 +3443,7 @@ function drawScene(){
 // ---------- online play ----------
 // Both players run the same match and only exchange button presses (lockstep), plus usernames and chat lines.
 // PeerJS introduces the two devices to each other; after that they talk directly.
-const BUILD='b4a84aa3', ROOM='arnvsbarrett-room-', QUICK='arnvsbarrett-quick-'+BUILD+'-', SLOTS=6;
+const BUILD='0718d600', ROOM='arnvsbarrett-room-', QUICK='arnvsbarrett-quick-'+BUILD+'-', SLOTS=6;
 const BIT={left:1,right:2,down:4,up:8,punch:16,kick:32,special:64,sig:128,start:256,sin:512,taunt:1024};
 const net={on:false,live:false,me:0,peer:null,conn:null,token:0,pend:0,rtt:80,delay:3,game:0,heard:0,stall:0,again:[false,false],leaveAt:-9e9};
 const $n=id=>document.getElementById(id), nowMs=()=>performance.now(), local=()=>net.on&&!net.watch?net.me:0;
@@ -4229,7 +4229,15 @@ function accShow(){
   const m=acct.mode;$n('arec').style.display=m==='rec'?'':'none';$n('ah').textContent=on?'Your account':m==='in'?'Log in':m==='up'?'Create an account':'Forgot your password?';$n('ago').textContent=m==='in'?'Log in':m==='up'?'Create account':'Set new password';$n('apass').placeholder=m==='in'?'Password':'New password (8 or more)';$n('apass').autocomplete=m==='in'?'current-password':'new-password';$n('asw').textContent=m==='in'?'I need an account':'I have an account';$n('afo').style.display=m==='rec'?'none':'';
   $n('anote').style.display=m==='up'&&!on?'':'none';
 }
-function accOpen(m){initAudio();acct.mode=m||'in';acct.del=false;$n('adel').textContent='Delete account';$n('apass').value=$n('arec').value='';if(!$n('auser').value)$n('auser').value=me_.n;accSay('');$n('acc').style.display='flex';accShow();}
+function accOpen(m){initAudio();acct.mode=m||'in';acct.del=false;$n('adel').textContent='Delete account';chgShow(false);$n('apass').value=$n('arec').value='';if(!$n('auser').value)$n('auser').value=me_.n;accSay('');$n('acc').style.display='flex';accShow();}
+function chgShow(on){$n('achg').style.display=on?'':'none';$n('achb').style.display=on?'none':'';$n('acp1').value=$n('acp2').value='';}
+async function chgGo(){                               // being logged in is enough, so this also helps when the old one is forgotten
+  const p=$n('acp1').value,n=me_.n;if(acct.busy||!acct.on)return;if(p.length<8)return accSay('Passwords have at least 8 characters.',1);if(p!==$n('acp2').value)return accSay('Those two do not match.',1);
+  acct.busy=true;$n('acgo').disabled=true;accSay('One moment...');const done=(t,bad)=>{acct.busy=false;$n('acgo').disabled=false;accSay(t,bad);if(bad)SFX.block();else SFX.ready();};
+  if(acct.on.exp<Date.now()+60000&&!await accFresh())return done('Could not reach the server. Try again.',1);const r=await srv('/functions/v1/account',{action:'change',password:p},acct.on.at);if(!r.ok||!r.j||!r.j.ok)return done(r.j&&r.j.error||'Could not reach the server. Try again.',1);
+  chgShow(false);if(r.j.code)acct.code=r.j.code;const q=await srv('/auth/v1/token?grant_type=password',{email:n.toLowerCase()+'@players.invalid',password:p});if(q.ok&&q.j&&q.j.access_token){accKeep(q.j);srv('/auth/v1/logout?scope=others',{},q.j.access_token);}
+  accShow();done(r.j.code?'Password changed! Your old recovery code no longer works. Save this new one.':'Password changed! Your recovery code is still the same.');
+}
 async function accGo(){
   const n=$n('auser').value.trim(),p=$n('apass').value,m=acct.mode;if(acct.busy)return;if(!/^[A-Za-z0-9][A-Za-z0-9_-]{2,11}$/.test(n))return accSay('Usernames are 3 to 12 letters, numbers, - or _.',1);if(p.length<8)return accSay('Passwords have at least 8 characters.',1);
   acct.busy=true;$n('ago').disabled=true;accSay('One moment...');const done=(t,bad)=>{acct.busy=false;$n('ago').disabled=false;accSay(t,bad);if(bad)SFX.block();};
@@ -4244,6 +4252,7 @@ $n('pacc').onclick=()=>accOpen('up');$n('ax').onclick=()=>{if(acct.code)return a
 $n('ago').onclick=accGo;$n('asw').onclick=()=>{acct.mode=acct.mode==='in'?'up':'in';accSay('');accShow();};$n('afo').onclick=()=>{acct.mode='rec';accSay('Type your username, your recovery code and a new password.');accShow();};for(const i of ['auser','arec','apass'])$n(i).addEventListener('keydown',e=>{if(e.key==='Enter')accGo();});
 $n('acopy').onclick=async()=>{try{await navigator.clipboard.writeText(acct.code);accSay('Copied! Paste it somewhere safe.');}catch(e){accSay('Write it down or take a screenshot.');}};$n('aok').onclick=()=>{acct.code='';accSay(acct.on?'You are all set, '+me_.n+'!':'Now log in with your new password.');accShow();};
 $n('acc').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')$n('ax').click();});
+$n('achb').onclick=()=>{chgShow(true);accSay('');$n('acp1').focus();};$n('acgo').onclick=chgGo;for(const i of ['acp1','acp2'])$n(i).addEventListener('keydown',e=>{if(e.key==='Enter')chgGo();});
 $n('aout').onclick=()=>{const t=acct.on&&acct.on.at;if(t)srv('/auth/v1/logout?scope=local',{},t);accOut();acct.mode='in';accShow();accSay('Logged out. You are playing as a guest.');};
 $n('adel').onclick=async()=>{if(!acct.del){acct.del=true;$n('adel').textContent='Yes, delete it forever';return accSay('This erases your username, coins and skins for good.',1);}const r=await rpc('delete_my_account');if(!r.ok)return accSay('Could not delete it. Try again.',1);accOut();acct.mode='in';accShow();accSay('Your account is gone. You are playing as a guest.');};
 function pullsOpen(){                                 // the server announces big pulls to every open game, whatever lobby it is in
