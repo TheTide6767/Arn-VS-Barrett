@@ -4468,7 +4468,7 @@ function rankOpen(){initAudio();SFX.pick();RANK.on=true;$n('rank').style.display
 function rankClose(){RANK.on=false;$n('rank').style.display='none';SFX.back();cv.focus();}
 function rankDraw(){
   const d=RANK.d;if(!d){$n('rankme').textContent='Loading...';return;}const [l,x,n]=lvlOf(me_.x);$n('rankme').textContent=acct.on&&d.me?'You are #'+d.me+' of '+d.all+'. '+(n-x)+' points to level '+(l+1)+'.':d.all+' players';$n('rankg').style.display=acct.on?'none':'';
-  $n('rankl').replaceChildren(...d.top.map((p,i)=>{const e=el_('div','tr'+(i<3?' g'+i:'')+(acct.on&&p.n===me_.n?' me':'')),T=TITLES[p.t]||TITLES.rookie,m=el_('b','nm',p.n),t=el_('span','ti',T[0]),v=el_('span','lv','LEVEL '+lvlOf(p.x)[0]);t.style.color=T[1];m.append(t);v.append(el_('small','',p.x.toLocaleString('en-US')+' points, '+p.w+'W '+p.l+'L'));e.append(el_('b','pl',['\u{1F947}','\u{1F948}','\u{1F949}'][i]||String(i+1)));if(ROSTER.includes(p.c))e.append(faceChip(p.c));e.append(m,v);return e;}));
+  $n('rankl').replaceChildren(...d.top.map((p,i)=>{const e=el_('div','tr'+(i<3?' g'+i:'')+(acct.on&&p.n===me_.n?' me':'')),T=TITLES[p.t]||TITLES.rookie,m=el_('b','nm',p.n),t=el_('span','ti',T[0]),v=el_('span','lv','LEVEL '+lvlOf(p.x)[0]);t.style.color=T[1];m.append(t);v.append(el_('small','',p.x.toLocaleString('en-US')+' points'));e.append(el_('b','pl',['\u{1F947}','\u{1F948}','\u{1F949}'][i]||String(i+1)));if(ROSTER.includes(p.c))e.append(faceChip(p.c));e.append(m,v);return e;}));
 }
 $n('rb').onclick=rankOpen;$n('rankx').onclick=rankClose;setTimeout(rankLoad,1500);
 // ============================== the daily boss: one giant for everybody. Each player gets three tries of a minute, and all the damage comes off one shared health bar

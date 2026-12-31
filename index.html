@@ -3443,7 +3443,7 @@ function drawScene(){
 // ---------- online play ----------
 // Both players run the same match and only exchange button presses (lockstep), plus usernames and chat lines.
 // PeerJS introduces the two devices to each other; after that they talk directly.
-const BUILD='f11799b3', ROOM='arnvsbarrett-room-', QUICK='arnvsbarrett-quick-'+BUILD+'-', SLOTS=6;
+const BUILD='b4a84aa3', ROOM='arnvsbarrett-room-', QUICK='arnvsbarrett-quick-'+BUILD+'-', SLOTS=6;
 const BIT={left:1,right:2,down:4,up:8,punch:16,kick:32,special:64,sig:128,start:256,sin:512,taunt:1024};
 const net={on:false,live:false,me:0,peer:null,conn:null,token:0,pend:0,rtt:80,delay:3,game:0,heard:0,stall:0,again:[false,false],leaveAt:-9e9};
 const $n=id=>document.getElementById(id), nowMs=()=>performance.now(), local=()=>net.on&&!net.watch?net.me:0;
@@ -4476,7 +4476,7 @@ function rankOpen(){initAudio();SFX.pick();RANK.on=true;$n('rank').style.display
 function rankClose(){RANK.on=false;$n('rank').style.display='none';SFX.back();cv.focus();}
 function rankDraw(){
   const d=RANK.d;if(!d){$n('rankme').textContent='Loading...';return;}const [l,x,n]=lvlOf(me_.x);$n('rankme').textContent=acct.on&&d.me?'You are #'+d.me+' of '+d.all+'. '+(n-x)+' points to level '+(l+1)+'.':d.all+' players';$n('rankg').style.display=acct.on?'none':'';
-  $n('rankl').replaceChildren(...d.top.map((p,i)=>{const e=el_('div','tr'+(i<3?' g'+i:'')+(acct.on&&p.n===me_.n?' me':'')),T=TITLES[p.t]||TITLES.rookie,m=el_('b','nm',p.n),t=el_('span','ti',T[0]),v=el_('span','lv','LEVEL '+lvlOf(p.x)[0]);t.style.color=T[1];m.append(t);v.append(el_('small','',p.x.toLocaleString('en-US')+' points, '+p.w+'W '+p.l+'L'));e.append(el_('b','pl',['\u{1F947}','\u{1F948}','\u{1F949}'][i]||String(i+1)));if(ROSTER.includes(p.c))e.append(faceChip(p.c));e.append(m,v);return e;}));
+  $n('rankl').replaceChildren(...d.top.map((p,i)=>{const e=el_('div','tr'+(i<3?' g'+i:'')+(acct.on&&p.n===me_.n?' me':'')),T=TITLES[p.t]||TITLES.rookie,m=el_('b','nm',p.n),t=el_('span','ti',T[0]),v=el_('span','lv','LEVEL '+lvlOf(p.x)[0]);t.style.color=T[1];m.append(t);v.append(el_('small','',p.x.toLocaleString('en-US')+' points'));e.append(el_('b','pl',['\u{1F947}','\u{1F948}','\u{1F949}'][i]||String(i+1)));if(ROSTER.includes(p.c))e.append(faceChip(p.c));e.append(m,v);return e;}));
 }
 $n('rb').onclick=rankOpen;$n('rankx').onclick=rankClose;setTimeout(rankLoad,1500);
 // ============================== the daily boss: one giant for everybody. Each player gets three tries of a minute, and all the damage comes off one shared health bar
