@@ -31,7 +31,7 @@ Your profile (name, picture, title and level, earned in online matches only) is 
 
 Every online match starts with a ban: both players secretly pick one fighter that nobody can use, with 20 seconds to choose.
 
-The Online menu has a lobby with a player count and a chat board. Messages are filtered for bad words and personal details, and swearing gets you struck down by Arn and kept off the board for a while. Tap a name to mute someone. The Tomo tab is a scripted chat robot that runs on the player's own device. It needs no server: the first player there holds it, everyone else connects to them, and someone else takes over when they leave.
+The Online menu has a lobby with a player count and a chat board. Messages are filtered for bad words and personal details, and swearing gets you struck down by Arn and kept off the board for a while. Tap a name to mute someone. Tomo is a scripted chat robot: he answers on the board only when someone speaks to him by name, and has a private tab too. It needs no server: the first player there holds it, everyone else connects to them, and someone else takes over when they leave.
 
 Usernames are optional. Players can send ready-made messages or type. Messages are filtered for bad words, links and contact info, and quick matches also block asking for personal details. You can mute your rival. If someone types something nasty, Arn strikes them down and they lose the match.
 
