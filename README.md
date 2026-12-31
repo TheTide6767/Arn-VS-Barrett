@@ -42,6 +42,10 @@ A climb for one player with one life. Health carries over between floors, enemie
 
 Five combos work for everybody, the newest being LEG SWEEP (kick, punch, kick). Every fighter also has one of their own: punch, kick, special.
 
+## Daily rewards and mastery
+
+There is a reward every day, and day 7 is a free crate. Every fighter has 10 mastery levels, earned by using them in matches. Level 10 unlocks a solid gold version.
+
 ## Daily boss
 
 One giant a day with a health bar shared by every player. Accounts get three tries of a minute each. When it falls, everyone who hit it gets coins.
