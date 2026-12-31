@@ -83,3 +83,7 @@ The voices are computer-generated and are not recordings of real people.
 ### Keeping online play in step
 
 Both devices run the whole fight themselves and only send button presses, so a match must come out exactly the same on both. In code that affects the fight, use `Math.random()` as normal (online it uses shared dice), and never use the clock, the sound or the screen size to decide anything.
+
+## Tier list maker
+
+https://thetide6767.github.io/Arn-VS-Barrett/tiers/ lets you rank the fighters by dragging them and save the list as a picture.
