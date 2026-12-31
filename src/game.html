@@ -35,7 +35,11 @@
   #acodet{margin:10px 0 4px;padding:10px;border:2px dashed #ffd34d;border-radius:8px;font:bold 21px monospace;letter-spacing:1px;color:#ffd34d;-webkit-user-select:all;user-select:all}#awho{font:italic 32px Impact,sans-serif}#prof #pacc{width:100%;margin-top:8px;position:static;box-shadow:none}
   #ptitle{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}#prof #ptitle button{min-height:34px;padding:2px 12px;font-size:15px;border:2px solid transparent;background:#2c1432}#prof #ptitle button.on{border-color:#ffd34d}#prof #ptitle button:disabled{opacity:.45;color:#cbb8c0!important;cursor:default}#prof #ptitle small{margin:0;font:11px Arial,sans-serif}
   #sb{display:none;position:fixed;left:calc(var(--l) + 8px);top:calc(var(--t) + 62px);z-index:3;align-items:center;gap:8px;padding:6px 14px;border:2px solid #ff4a7a;border-radius:26px;background:#2a0c24ee;color:#fff;font:italic 19px Impact,sans-serif;cursor:pointer;touch-action:manipulation}body.menus #sb{display:flex}.coin{display:inline-block;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc93a 45%,#b8700a);border:2px solid #7a4a06;box-sizing:border-box;vertical-align:-3px;margin-right:5px}
-  @media (max-width:760px) and (orientation:landscape){#sb{top:calc(var(--t) + 48px);padding:3px 11px;font-size:15px}}@media (orientation:portrait){#sb{top:auto;left:50%;transform:translateX(-50%);bottom:calc(var(--b) + 78px)}}
+  @media (max-width:760px) and (orientation:landscape){#sb{top:calc(var(--t) + 48px);padding:3px 11px;font-size:15px}}@media (orientation:portrait){#sb{top:auto;left:auto;right:calc(50% + 6px);bottom:calc(var(--b) + 92px)}}
+  #qb{display:none;position:fixed;left:calc(var(--l) + 8px);top:calc(var(--t) + 108px);z-index:3;align-items:center;gap:8px;padding:6px 14px;border:2px solid #8dff7a;border-radius:26px;background:#10240fee;color:#fff;font:italic 19px Impact,sans-serif;cursor:pointer;touch-action:manipulation}body.menus #qb{display:flex}
+  @media (max-width:760px) and (orientation:landscape){#qb{top:calc(var(--t) + 82px);padding:3px 11px;font-size:15px}}@media (orientation:portrait){#qb{top:auto;left:calc(50% + 6px);bottom:calc(var(--b) + 92px)}}
+  #quests{display:none;position:fixed;inset:0;align-items:center;justify-content:center;background:#07040acc;color:#fff;font:15px/1.35 Arial,sans-serif;z-index:7;touch-action:manipulation}#quests .box{box-sizing:border-box;width:min(94vw,560px);max-height:calc(var(--vh) - 12px);overflow:auto;background:#0f1c12;border:3px solid #8dff7a;border-radius:14px;padding:12px 18px}#quests h2{margin:0;font:italic 30px Impact,sans-serif;color:#8dff7a;text-align:center}#quests h3{margin:10px 0 6px;font:italic 21px Impact,sans-serif;color:#ffd34d}#quests small{color:#b8c8b8;font:13px Arial,sans-serif}
+  #quests .q{display:flex;align-items:center;gap:10px;margin-bottom:6px;padding:7px 12px;border-radius:10px;background:#1c3020}#quests .q>div{flex:1;min-width:0}#quests .q canvas{width:40px;height:40px;border-radius:50%}#quests .q.done{background:#2f6a34}#quests .bar{height:8px;margin:4px 0 2px;border-radius:5px;background:#0a120b;overflow:hidden}#quests .bar i{display:block;height:100%;background:linear-gradient(90deg,#4ac85a,#c8ff7a)}#quests .pay{font:italic 21px Impact,sans-serif;color:#ffd34d;white-space:nowrap}#quests .done .pay{opacity:.55;text-decoration:line-through}#qpay{margin:8px 0;font-size:13px;color:#b8c8b8}#qx{width:100%;min-height:42px;border:0;border-radius:8px;background:#8dff7a;color:#0c1a0c;font:italic 19px Impact,sans-serif;cursor:pointer;position:sticky;bottom:-2px}
   #shop{display:none;position:fixed;inset:0;z-index:8;overflow:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(circle at 50% 0,#4a1040,#1a0826 45%,#08030e);color:#fff;font:15px/1.35 Arial,sans-serif;padding:0 calc(var(--r) + 14px) calc(var(--b) + 24px) calc(var(--l) + 14px);touch-action:pan-y}#shop .in{max-width:1060px;margin:0 auto}#shop button{font:italic 18px Impact,sans-serif;color:#fff;background:#3a1c40;border:0;border-radius:10px;cursor:pointer;touch-action:manipulation}#shop button:focus-visible{outline:3px solid #6cc4ff}
   #shop .top{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:2;background:#1a0826;padding:calc(var(--t) + 8px) 10px 8px;border-radius:0 0 12px 12px;box-shadow:0 6px 14px #08030e}#shop h2{margin:0;font:italic 32px Impact,sans-serif;color:#ffd34d;flex:1}#shop h3{margin:18px 0 6px;font:italic 24px Impact,sans-serif;color:#ff7a9a;text-align:center}#scoins{font:italic 26px Impact,sans-serif;color:#ffd34d}#sx{min-width:64px;min-height:44px}#snote{min-height:22px;text-align:center;color:#8dff7a;font-weight:bold;margin:8px 0}
   #smyst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#shop #smyst button{padding:0 0 8px;background:linear-gradient(160deg,#5a1040,#1a0a3a);border:3px solid #ff4a7a;box-shadow:0 0 22px #ff4a7a88;overflow:hidden}#smyst canvas{display:block;position:static;width:100%;height:auto;aspect-ratio:330/360;max-width:none;max-height:none}#smyst .q{aspect-ratio:330/360;display:flex;align-items:center;justify-content:center;font:italic 120px Impact,sans-serif;color:#7a3a5a;background:#0b0614}#smyst b{display:block;font:italic clamp(15px,3vw,26px) Impact,sans-serif;color:#ffd34d;margin-top:6px}#shop small{display:block;font:bold 13px Arial,sans-serif;color:#cbb8c0}#smyst button:disabled{opacity:.75;cursor:default}
@@ -84,6 +88,8 @@
 <div id="talk"><button id="say">CHAT<span class="key"> (T)</span></button><button id="leave">LEAVE</button></div>
 <button id="me" aria-label="Your profile"><span id="mface"></span><span><span id="mname"></span><br><small id="mlvl"></small></span></button>
 <button id="sb" aria-label="Shop"><span class="coin"></span><span>SHOP</span><span id="sbc" style="color:#ffd34d"></span></button>
+<button id="qb" aria-label="Quests"><span>QUESTS</span><span id="qbc" style="color:#8dff7a"></span></button>
+<div id="quests"><div class="box"><h2>Quests</h2><h3>Today <small id="qdt"></small></h3><div id="qday"></div><h3>This week <small id="qwt"></small></h3><div id="qweek"></div><p id="qpay"></p><button id="qx">Close</button></div></div>
 <div id="ping" role="status"></div>
 <div id="shop"><div class="in"><div class="top"><h2>Shop</h2><span><span class="coin"></span><span id="scoins"></span></span><button id="sx">Back</button></div><h3>Mystic skins</h3><div id="smyst"></div>
   <div id="sbuy"><button id="sopen">Open a crate: 1,000</button><div id="sodds"></div></div><div id="snote" aria-live="polite"></div>
@@ -265,7 +271,7 @@ function press(code){
     if(mode==='paused')mode=prevMode; else if(mode==='fight'||mode==='intro'){prevMode=mode;mode='paused';}
   }
 }
-addEventListener('keydown',e=>{ if($n('prof').style.display==='flex'||$n('acc').style.display==='flex')return;if(mode==='crate'){if(/^(Enter|Space|Escape)$/.test(e.code)&&!e.repeat){e.preventDefault();crateTap();}return;}if(shop.on){if(e.code==='Escape')shopClose();return;}if(e.target.tagName==='INPUT'&&mode!=='online'){if(e.code==='Escape')chatOpen(false);return;} if(mode==='online'){if(e.code==='Escape')$n($n('netmenu').style.display==='none'?'nc':'nb').click();return;} if(/^Arrow|Space/.test(e.code)||net.on&&e.code==='KeyT')e.preventDefault(); if(!e.repeat)press(e.code); });
+addEventListener('keydown',e=>{ if($n('prof').style.display==='flex'||$n('acc').style.display==='flex')return;if($n('quests').style.display==='flex'){if(/^(Escape|Enter)$/.test(e.code)&&!e.repeat){e.preventDefault();questClose();}return;}if(mode==='crate'){if(/^(Enter|Space|Escape)$/.test(e.code)&&!e.repeat){e.preventDefault();crateTap();}return;}if(shop.on){if(e.code==='Escape')shopClose();return;}if(e.target.tagName==='INPUT'&&mode!=='online'){if(e.code==='Escape')chatOpen(false);return;} if(mode==='online'){if(e.code==='Escape')$n($n('netmenu').style.display==='none'?'nc':'nb').click();return;} if(/^Arrow|Space/.test(e.code)||net.on&&e.code==='KeyT')e.preventDefault(); if(!e.repeat)press(e.code); });
 addEventListener('keyup',e=>{held[e.code]=false;});
 addEventListener('blur',()=>{for(const k in held)held[k]=false;});
 cv.addEventListener('pointerdown',e=>{
@@ -313,7 +319,7 @@ function touchUi(){                                   // keeps the buttons in st
 }
 // phones: no zooming, no long-press menu, pause when you leave, and wake the sound up again afterwards
 for(const t of ['gesturestart','contextmenu','dblclick'])document.addEventListener(t,e=>{if(e.target.tagName!=='INPUT')e.preventDefault();});
-document.addEventListener('touchmove',e=>{if(!e.target.closest||!e.target.closest('#net,#chat,#prof,#shop,#acc'))e.preventDefault();},{passive:false});
+document.addEventListener('touchmove',e=>{if(!e.target.closest||!e.target.closest('#net,#chat,#prof,#shop,#acc,#quests'))e.preventDefault();},{passive:false});
 const wakeSound=()=>{if(AC&&AC.state!=='running')AC.resume().catch(()=>{});};addEventListener('pointerup',wakeSound);addEventListener('touchend',wakeSound,{passive:true});
 document.addEventListener('visibilitychange',()=>{for(const k in held)held[k]=false;if(touchOn.reset)touchOn.reset();if(document.hidden){if(!net.on&&(mode==='fight'||mode==='intro')){prevMode=mode;mode='paused';}if(AC&&!net.on)AC.suspend().catch(()=>{});}else wakeSound();});
 let sizeT=0;const layout=()=>{const b=cv.getBoundingClientRect();el('tpause').style.top=(innerHeight>innerWidth?b.bottom+8:b.top+b.height*.118)+'px';},resized=()=>{clearTimeout(sizeT);sizeT=setTimeout(()=>{scrollTo(0,0);setRes();layout();},120);};addEventListener('resize',resized);addEventListener('orientationchange',resized);
@@ -619,7 +625,7 @@ class Fighter{
   end(){this.gifts=null;this.sl=null;this.held=false;this.pig=null;this.marks=[];this.angel=0;if(this.meal){this.meal.alpha=1;this.meal=null;}if(!this.linked)this.str='';this.lunge=false;this.charge=0;this.state='idle';this.atk=null;this.alpha=1;}
   special(copy){
     this.energy=this.energyWas=0; this.attack({b:ATK.smash,a:ATK.shadow,j:ATK.sky,c:ATK.copter,r:ATK.laser,l:ATK.rage,g:ATK.neck,m:ATK.stampede,t:ATK.swing,z:ATK.world,s:ATK.pile,n:ATK.angel,o:ATK.heist,x:ATK.football,h:ATK.fly,d:ATK.morph,k:ATK.coin,e:ATK.arm,q:ATK.sleigh}[this.ch]);
-    flash=.7;SFX.stinger();texts=[];ultCine(this,copy);
+    flash=.7;SFX.stinger();texts=[];ultCine(this,copy);tallyUp(this,'u');
     if(this.isArn){SFX.shadow();smoke(this.x,this.y-100,14,'#2a0010');} else if(this.ch==='j')SFX.fuse(); else if(this.ch==='c')this.copN=0; else if(this.ch==='r')SFX.charge(.4); else if(this.ch==='l')SFX.roar(); else if(this.ch==='g')SFX.stretch(.6); else if(this.ch==='m')SFX.squeak(8); else if(this.ch==='t')SFX.reload(); else if(this.ch==='z')SFX.gong(); else if(this.ch==='s'){SFX.bark(1);SFX.bark(.5);} else if(this.ch==='n')SFX.choir(2.2); else if(this.ch==='o')giggle(); else if(this.ch==='x')SFX.ready(); else if(this.ch==='d'||this.ch==='k'||this.ch==='e'||this.ch==='q')SFX.ready(); else if(this.ch==='h'){this.unsplit();SFX.charge(.3);} else SFX.guitar();
   }
   // Blue Gigabart: his neck shoots up out of sight, then his giant head comes crashing down on you
@@ -1821,7 +1827,7 @@ function hit(a,v,m){
     SFX.block();burst(hx,hy,10,'#9fe8ff',6,16);say(v.x,v.y-225,'BLOCKED','#9fe8ff',20);hitstop=3;return true;
   }
   if(v.dizzy){v.dizzy=false;v.guard=70;}
-  const cont=tick-a.lastHit<55;a.combo=cont?a.combo+1:1;if(!cont)a.comboDmg=0;a.lastHit=tick;v.str='';v.strT=0;
+  const cont=tick-a.lastHit<55;a.combo=cont?a.combo+1:1;if(a.combo===5)tallyUp(a,'c');if(!cont)a.comboDmg=0;a.lastHit=tick;v.str='';v.strT=0;
   const d=Math.max(1.5,PWR[a.real||a.ch]*((m.dmg-(a.ch==='m'&&!ult?1:0)+(a.grow||0)+a.mog*.8-(a.split&&!m.twin?1.5:0)+(a.ch==='s'&&!ult&&!(a.atk&&a.atk.sig)?(a.dog?.6:-1):0))*(a.rage?1.07:1)*(v.rage?.95:1)*Math.max(.4,Math.pow(.9,a.combo-1))));a.comboDmg+=d;
   if(v.rage&&!m.launch&&v.hp-d>0&&!m.ender){           // rage armour
     v.hp-=d;v.taken+=d;gain(a,d*.95);v.knock=a.facing*1.5;SFX.hit(1);burst(hx,hy,10,'#ff5a3a',7,18,.3);say(v.x,v.y-270,'-'+Math.round(d),'#ff9a7a',22);hitstop=3;return true;
@@ -1839,7 +1845,7 @@ function hit(a,v,m){
 // ---------- finishers ----------
 const canFinish=(f,o)=>mode==='fight'&&!f.finUsed&&o.hp>0&&o.hp<=LOW&&Math.abs(o.x-f.x)<=140&&f.onG&&!f.hitStun&&!f.downT&&!o.downT&&!o.launched;
 function startFinisher(att,vic){
-  att.finUsed=true;att.end();vic.end();att.unmorph();vic.unmorph();vic.hitStun=0;vic.blocking=false;fin={att,vic,t:0,pose:null,end:att.c.finEnd,x0:att.x};mode='finisher';flash=1;SFX.stinger();announce('f_'+att.ch);
+  tallyUp(att,'f');  att.finUsed=true;att.end();vic.end();att.unmorph();vic.unmorph();vic.hitStun=0;vic.blocking=false;fin={att,vic,t:0,pose:null,end:att.c.finEnd,x0:att.x};mode='finisher';flash=1;SFX.stinger();announce('f_'+att.ch);
   att.isArn?SFX.shadow():att.ch==='j'?SFX.fuse():att.ch==='r'?SFX.charge(.65):SFX.guitar();
 }
 function finalBlow(){
@@ -2647,7 +2653,7 @@ function netQuit(stayed){                              // someone left mid-match
   if(!net.on||!net.live||mode==='matchover')return'';const me=F[net.me];profResult(vic?vic.f===me:stayed,me.ch);net.live=false;return ' '+net.gain;
 }
 function matchDone(w){                                 // one place that knows who won, for the profile
-  net.gain='';if(!net.on){if(vsAI&&w===F[0]&&acct.on)accWon(true,false,diff);else if(vsAI&&w===F[0]){const n=[30,37,44][diff]+(freeRandom()*7|0);coins(n);net.gain='+'+n+' COINS';}return;}      // points only come from online matches, coins from both
+  net.gain=net.quest='';if(!net.on){if(vsAI&&acct.on)accWon(w===F[0],false,diff);else if(vsAI){const n=questPay(w===F[0],false,diff);net.gain='+'+n+' COINS';profSave();}return;}      // points only come from online matches, coins from both
   const mine=F[local()];profResult(w===mine,mine.ch);
 }
 function endVictory(){
@@ -2685,7 +2691,7 @@ function drawVictory(){
 
 // ---------- match flow ----------
 function startMatch(ai){
-  vsAI=ai;for(const i of [0,1]){F[i]=new Fighter(pick[i]);F[i].ai=ai&&i?{}:null;}for(const i of [0,1])F[i].skin=net.on?(i===net.me?net.mySk||'':net.sk2||''):ai&&i?aiSkin(pick[1]):i&&pick[0]===pick[1]?'':eqOf(pick[i]);F[1].alt=pick[0]===pick[1]&&F[0].skin===F[1].skin;round=1;startCut();
+  tally={u:0,f:0,c:0,p:0};net.quest='';  vsAI=ai;for(const i of [0,1]){F[i]=new Fighter(pick[i]);F[i].ai=ai&&i?{}:null;}for(const i of [0,1])F[i].skin=net.on?(i===net.me?net.mySk||'':net.sk2||''):ai&&i?aiSkin(pick[1]):i&&pick[0]===pick[1]?'':eqOf(pick[i]);F[1].alt=pick[0]===pick[1]&&F[0].skin===F[1].skin;round=1;startCut();
 }
 function startRound(){
   F[0].reset(290,1);F[1].reset(670,-1);parts=[];texts=[];fx=[];bombs=[];herd=[];bones=[];msgs=[];shots=[];fin=judge=null;hitstop=shake=dark=ultT=0;timeLeft=ROUND;introT=145;mode='intro';SFX.gong();announce('round'+Math.min(3,round),'queue');for(const k in buf)delete buf[k];
@@ -2694,7 +2700,7 @@ function endRound(){
   F.forEach(f=>{f.end();f.unmorph();f.blocking=false;if(f.y<0)f.y=FLOOR;});
   const w=F[0].hp>F[1].hp?F[0]:F[1].hp>F[0].hp?F[1]:null;
   if(!w){announce('draw','queue');msg='DRAW';msgSub='Round replays';mode='roundover';return;}
-  w.won++;w.won_=true;round++;SFX.win();SFX.cheer(2.2,.3);if(w.won>=2)return startVictory(w);announce('w_'+w.ch,'queue');if(w.taken===0)announce('flawless','queue');msgSub=w.taken===0?'FLAWLESS!':'';
+  w.won++;w.won_=true;if(w.taken===0)tallyUp(w,'p');round++;SFX.win();SFX.cheer(2.2,.3);if(w.won>=2)return startVictory(w);announce('w_'+w.ch,'queue');if(w.taken===0)announce('flawless','queue');msgSub=w.taken===0?'FLAWLESS!':'';
   mode='roundover';msg=w.name+(w.c.plural?' WIN':' WINS')+' THE ROUND';
 }
 // Say something nasty online and Arn himself comes down: the match is over and you lose.
@@ -3112,7 +3118,7 @@ function drawScene(){
   else if(mode==='judge'){if(judge.t<judge.hit)fit('"You DARE speak such filth? PERISH!"',W/2,H-34,30,'#ff6a5a',W-60);else label('STRUCK DOWN!',W/2,230,100,'#ff2a2a');}
   else if(mode==='ko')label('K.O.',W/2,230,130,'#ff3b3b');
   else if(mode==='paused'){ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(0,0,W,H);label('PAUSED',W/2,62,54,'#fff');drawCombos(104);label('‹ MENU',84,44,26,'#ffb0a4');label(TOUCH?'Tap anywhere to keep fighting':'P to resume     Esc for menu     M for sound: '+SOUND[soundMode],W/2,520,20,'#ccc');}
-  else if(mode==='roundover'||mode==='matchover'){if(mode==='matchover'&&net.gain)label(net.gain,W/2,356,24,'#8dff7a');fit(msg,W/2,200,62,'#ffd34d',W-80);if(msgSub)label(msgSub,W/2,240,28,'#fff');label(mode==='matchover'?(net.on?(TOUCH?'Tap for a rematch':'ENTER or tap for a rematch'):TOUCH?'Tap to choose fighters':'ENTER or tap to choose fighters'):net.on?'Next round coming up...':TOUCH?'Tap for next round':'ENTER or tap for next round',W/2,280,22,'#ddd');}
+  else if(mode==='roundover'||mode==='matchover'){if(mode==='matchover'&&net.gain)label(net.gain,W/2,356,24,'#8dff7a');if(mode==='matchover'&&net.quest)fit(net.quest,W/2,392,30,'#ffd34d',W-80);fit(msg,W/2,200,62,'#ffd34d',W-80);if(msgSub)label(msgSub,W/2,240,28,'#fff');label(mode==='matchover'?(net.on?(TOUCH?'Tap for a rematch':'ENTER or tap for a rematch'):TOUCH?'Tap to choose fighters':'ENTER or tap to choose fighters'):net.on?'Next round coming up...':TOUCH?'Tap for next round':'ENTER or tap for next round',W/2,280,22,'#ddd');}
 }
 
 // ---------- online play ----------
@@ -3392,6 +3398,35 @@ setInterval(()=>{
 },5000);
 let lobHid=0;document.addEventListener('visibilitychange',()=>{clearTimeout(lobHid);if(document.hidden){if(lob.on)lobHid=setTimeout(()=>{lobClose();lob.back=true;},8000);}else if(lob.back){lob.back=false;lobOpen();}});
 addEventListener('pagehide',()=>{if(lob.on){lobClose();lob.back=true;}});addEventListener('pageshow',e=>{if(e.persisted&&lob.back){lob.back=false;lobOpen();}});
+// ============================== quests: three a day and two a week, the same for everybody. The server holds the same list for accounts, so change both together
+const MATCHPAY={ai:[60,75,90],aiLose:15,net:200,netLose:50},DAY1=250,ALL3=350,dayNo=()=>Math.floor(Date.now()/864e5);
+const questList=d=>{const w=Math.floor((d+3)/7)%3,a=d%5,h=d%7;return [
+  {k:'play,win,ult,play,ult'.split(',')[a],n:[3,2,3,4,4][a],pay:150},{k:'as',n:1,pay:200,ch:'bjcralgmtzsnoxhdkeq'[d*7%19]},{k:'fin,perfect,win,hard,fin,combo,hard'.split(',')[h],n:[2,1,5,2,3,5,3][h],pay:300},
+  {k:['win','play','ult'][w],n:[15,25,20][w],pay:1000},{k:['fin','combo','hard'][w],n:[8,20,6][w],pay:1000}];};
+const questText=q=>{const s=q.n>1?q.n+' ':'a ',es=q.n>1?'es':'',p=q.n>1?'s':'';return q.k==='as'?'Win a match as '+CH[q.ch].name:({play:'Play '+s+'match'+es,win:'Win '+s+'match'+es,ult:'Use '+q.n+' ultimates',fin:'Do '+s+'finisher'+p,perfect:'Win a round without getting hit',hard:'Win '+s+'match'+es+' on HARD or online',combo:'Land '+s+'combo'+p+' of 5 hits or more'})[q.k];};
+function questNow(){const d=dayNo(),w=Math.floor((d+3)/7),q=me_.q||{},p=Array.isArray(q.p)?q.p:[],g=i=>Math.max(0,Math.floor(+p[i])||0);return {d,w,p:[0,1,2].map(i=>q.d===d?g(i):0).concat([3,4].map(i=>q.w===w?g(i):0)),b:q.d===d&&q.b?1:0,fw:Math.floor(+q.fw)||0};}
+function questStep(won,hard,st){                       // guests: the same sums the server does for accounts
+  const q=questNow(),done=[];let pay=0;if(won&&q.fw!==q.d){q.fw=q.d;pay+=DAY1;done.push('first');}
+  const L=questList(q.d);L.forEach((r,i)=>{const was=Math.min(q.p[i],r.n),add={play:1,win:+won,hard:+(won&&hard),as:+(won&&st.ch===r.ch),fin:won?Math.min(1,st.f):0,ult:Math.min(6,st.u),combo:Math.min(6,st.c),perfect:Math.min(2,st.p)}[r.k];q.p[i]=Math.min(r.n,was+add);if(was<r.n&&q.p[i]>=r.n){pay+=r.pay;done.push(i);}});
+  if(!q.b&&[0,1,2].every(i=>q.p[i]>=L[i].n)){q.b=1;pay+=ALL3;done.push('all');}me_.q=q;return {pay,done};
+}
+// what the player on this device did in the match. Only counted, never read by the fight itself
+let tally={u:0,f:0,c:0,p:0};const tallyUp=(f,k)=>{if(f===F[net.on?net.me:0])tally[k]++;};
+const tallyOf=()=>({...tally,ch:pick[net.on?net.me:0]});
+const questNote=(done,qpay)=>{if(!done.length)return '';const L=questList(dayNo()),n=done.filter(x=>typeof x==='number'||x==='all').length;setTimeout(()=>{SFX.ready();SFX.cheer(1.2,.3);},700);return (done.includes('first')?'FIRST WIN TODAY! ':'')+(n?done.includes('all')?'ALL DAILY QUESTS DONE! ':n>1?'QUESTS DONE! ':'QUEST DONE! ':'')+'+'+qpay.toLocaleString('en-US')+' COINS';};
+function questPay(won,online,d){                       // guests get paid here
+  const c=online?won?MATCHPAY.net+(freeRandom()*51|0):MATCHPAY.netLose:won?MATCHPAY.ai[d]+(freeRandom()*11|0):MATCHPAY.aiLose,s=questStep(won,online||d===2,tallyOf());net.quest=questNote(s.done,s.pay);me_.c=clamp((me_.c||0)+c+s.pay,0,1e7);return c;
+}
+function questBadge(){const q=questNow(),L=questList(q.d);$n('qbc').textContent=[0,1,2].filter(i=>q.p[i]>=L[i].n).length+'/3';}
+function questDraw(){
+  const q=questNow(),L=questList(q.d),row=(name,have,need,pay,ch)=>{const e=document.createElement('div'),t=document.createElement('div'),b=document.createElement('b'),bar=document.createElement('div'),i=document.createElement('i'),n=document.createElement('small'),c=document.createElement('span');e.className='q'+(have>=need?' done':'');if(ch)e.append(faceChip(ch));b.textContent=name;i.style.width=100*have/need+'%';bar.className='bar';bar.append(i);n.textContent=have>=need?'Done!':have+' of '+need;t.append(b,bar,n);c.className='pay';const o=document.createElement('span');o.className='coin';c.append(o,pay.toLocaleString('en-US'));e.append(t,c);return e;};
+  $n('qday').replaceChildren(row('First win of the day',+(q.fw===q.d),1,DAY1),...[0,1,2].map(i=>row(questText(L[i]),Math.min(q.p[i],L[i].n),L[i].n,L[i].pay,L[i].ch)),row('Finish all 3 daily quests',[0,1,2].filter(i=>q.p[i]>=L[i].n).length,3,ALL3));
+  $n('qweek').replaceChildren(...[3,4].map(i=>row(questText(L[i]),Math.min(q.p[i],L[i].n),L[i].n,L[i].pay)));
+  const m=1440-Math.floor(Date.now()/6e4)%1440,left=m>=60?Math.floor(m/60)+'h '+m%60+'m':m+'m',wd=6-(q.d+3)%7;$n('qdt').textContent='new ones in '+left;$n('qwt').textContent=wd?'new ones in '+wd+(wd>1?' days':' day'):'new ones in '+left;
+  $n('qpay').textContent='Every match pays. Beat the computer: 60 to 70 on easy, 75 to 85 on normal, 90 to 100 on hard. Win online: 200 to 250. Even losing pays: 15, or 50 online. Quests need you to finish the match, against the computer or online.';
+}
+function questOpen(){initAudio();SFX.pick();questDraw();$n('quests').style.display='flex';if(acct.on)accLoad().then(()=>questDraw());}
+function questClose(){$n('quests').style.display='none';SFX.back();cv.focus();}
 // ============================== coins, crates and the shop. Coins are only earned by winning: there is nothing to buy with real money
 const CRATE=1000,ODDS={c:559,u:250,r:100,e:90,m:1},REFUND={c:100,u:150,r:300,e:500,m:2500},owned=id=>me_.own.includes(id),eqOf=c=>me_.eq[c]||'';
 function coins(n){me_.c=clamp((me_.c||0)+n,0,1e7);profSave();}
@@ -3455,7 +3490,7 @@ function shopOpen(){
   shop.on=true;$n('shop').style.display='block';lobOpen();if(!shop.built){shop.built=true;const m=$n('smyst');for(const id of ['zm','bm','em']){const d=document.createElement('button'),c=skinCanvas(id,330,360,true);c.paint();shop.draw.push(c);const n=document.createElement('b'),s=document.createElement('small');n.textContent=skName(id);d.append(c,n,s);d.dataset.id=id;d.onclick=()=>shopPick(id);m.append(d);}
     for(const [k,t] of [['','All'],...Object.keys(RAR).map(k=>[k,RAR[k][0]])]){const b=document.createElement('button');b.textContent=t;b.dataset.k=k;if(k)b.style.color=RAR[k][1];b.onclick=()=>{shop.rar=k;SFX.move();shopDraw();};$n('srar').append(b);}
     const w=$n('swho');w.append(new Option('Every fighter',''));for(const ch of ROSTER)w.append(new Option(CH[ch].name,ch));w.onchange=()=>{shop.who=w.value;shopDraw();};$n('sodds').textContent='Odds: '+Object.keys(ODDS).map(k=>RAR[k][0].toLowerCase()+' '+(ODDS[k]/10)+'%').join(', ')+'. Mystic is 1 in 1,000. A skin you already have gives coins back.';}
-  shopDraw();$n('snote').textContent=me_.c>=CRATE?'You can open a crate!':'Win against the computer for 30 to 50 coins, or online for 100 to 125.';
+  shopDraw();$n('snote').textContent=me_.c>=CRATE?'You can open a crate!':'Every match pays coins, and quests pay the most.';
 }
 function shopClose(){shop.on=false;$n('shop').style.display='none';SFX.back();cv.focus();}
 function shopPick(id){
@@ -3681,9 +3716,9 @@ async function redeem(code){
   return null;
 }
 async function secretLoad(){for(const v of SECRETS){let pk=null;try{pk=localStorage.getItem('avb-key-'+v.t);}catch(e){}if(pk)await secretUse(v.t,pk);}profShow();}
-const PROF={n:'',f:'b',w:0,l:0,s:0,b:0,x:0,u:{},v:2,t:'rookie',c:0,own:[],eq:{}};let me_={...PROF,u:{},own:[],eq:{}};
+const PROF={n:'',f:'b',w:0,l:0,s:0,b:0,x:0,u:{},v:2,t:'rookie',c:0,own:[],eq:{},q:{}};let me_={...PROF,u:{},own:[],eq:{}};
 const lvlNeed=l=>60+l*40,lvlOf=x=>{let l=1;while(x>=lvlNeed(l)&&l<99){x-=lvlNeed(l);l++;}return [l,x,lvlNeed(l)];};
-function profClean(o){const n=(v,m=1e6)=>Math.min(m,Math.max(0,Math.floor(+v)||0)),p={n:o.n?cleanName(o.n):'',f:ROSTER.includes(o.f)?o.f:'b',w:n(o.w),l:n(o.l),s:n(o.s),b:n(o.b),x:n(o.x),u:{},v:2,t:Object.hasOwn(TITLES,o.t)?o.t:'rookie',c:n(o.c,1e7),own:Array.isArray(o.own)?[...new Set(o.own.filter(isSkin))]:[],eq:{}};if(o.eq&&typeof o.eq==='object')for(const c of ROSTER)if(p.own.includes(o.eq[c])&&o.eq[c][0]===c)p.eq[c]=o.eq[c];if(o.v!==2){const w=n(o.ow);return {...p,n:p.n==='Player'?'':p.n,w,l:0,s:0,b:0,x:w*50};}      // older profiles mixed in computer matches: only the online wins carry over
+function profClean(o){const n=(v,m=1e6)=>Math.min(m,Math.max(0,Math.floor(+v)||0)),p={n:o.n?cleanName(o.n):'',f:ROSTER.includes(o.f)?o.f:'b',w:n(o.w),l:n(o.l),s:n(o.s),b:n(o.b),x:n(o.x),u:{},v:2,t:Object.hasOwn(TITLES,o.t)?o.t:'rookie',c:n(o.c,1e7),own:Array.isArray(o.own)?[...new Set(o.own.filter(isSkin))]:[],eq:{},q:{}};if(o.q&&typeof o.q==='object')p.q={d:n(o.q.d),w:n(o.q.w),b:n(o.q.b,1),fw:n(o.q.fw),p:[0,1,2,3,4].map(i=>n((Array.isArray(o.q.p)?o.q.p:[])[i],99))};if(o.eq&&typeof o.eq==='object')for(const c of ROSTER)if(p.own.includes(o.eq[c])&&o.eq[c][0]===c)p.eq[c]=o.eq[c];if(o.v!==2){const w=n(o.ow);return {...p,n:p.n==='Player'?'':p.n,w,l:0,s:0,b:0,x:w*50};}      // older profiles mixed in computer matches: only the online wins carry over
   if(p.n==='Player')p.n='';if(o.u&&typeof o.u==='object')for(const c of ROSTER)if(o.u[c])p.u[c]=n(o.u[c]);return p;}
 function profSave(){lsSet(acct.on?'avb-me-acc':'avb-me',me_);if(acct.on)accLook();profShow();}
 const sum_=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36);};
@@ -3691,7 +3726,7 @@ const profCode=()=>{const t=btoa(JSON.stringify(me_));return 'AVB-'+t+'-'+sum_(t
 function profRead(c){const m=/^AVB-([A-Za-z0-9+/=]+)-([a-z0-9]+)$/.exec(String(c).replace(/\s+/g,''));if(!m||sum_(m[1])!==m[2])return null;try{return profClean(JSON.parse(atob(m[1])));}catch(e){return null;}}
 function faceChip(c,mood='idle'){const k=c==='s'?'sj':c,v=document.createElement('canvas');v.width=v.height=96;const g=v.getContext('2d'),im=IMG[k+'_'+mood],go=()=>{const z=Math.min(92/im.naturalHeight,92/im.naturalWidth);g.fillStyle=CH[c].bg;g.fillRect(0,0,96,96);g.drawImage(im,48-im.naturalWidth*z/2,50-im.naturalHeight*z/2,im.naturalWidth*z,im.naturalHeight*z);};if(im.complete&&im.naturalWidth)go();else im.addEventListener('load',go,{once:true});return v;}
 function profShow(){
-  $n('sbc').textContent=(me_.c||0).toLocaleString('en-US');
+  $n('sbc').textContent=(me_.c||0).toLocaleString('en-US');questBadge();
   const [l,x,n]=lvlOf(me_.x);$n('mface').replaceChildren(faceChip(me_.f));$n('mname').textContent=me_.n||'Make your profile';{const T=TITLES[myTitle()],b=document.createElement('span');b.textContent=T[0];b.style.color=T[1];$n('mlvl').replaceChildren('LEVEL '+l+'  ',b);}
   if($n('prof').style.display!=='flex')return;$n('plv').textContent='Level '+l+'   ('+x+' of '+n+' points to the next one)';$n('pbar').firstChild.style.width=100*x/n+'%';const fav=Object.keys(me_.u).sort((a,b)=>me_.u[b]-me_.u[a])[0];
   $n('ptitle').replaceChildren(...Object.keys(TITLES).filter(t=>!isSecret(t)||hasTitle(t)).map(t=>{const T=TITLES[t],b=document.createElement('button'),ok=hasTitle(t);b.textContent=T[0];b.style.color=T[1];b.disabled=!ok;if(!ok){const s=document.createElement('small');s.textContent=T[2];b.append(s);}b.classList.toggle('on',t===myTitle());b.onclick=()=>{me_.t=t;SFX.move();profSave();};return b;}));
@@ -3700,7 +3735,7 @@ function profShow(){
 }
 function profOpen(){initAudio();$n('prof').style.display='flex';$n('pname').value=me_.n;$n('pcode').style.display='none';$n('psecret').value='';$n('psecret').placeholder='Enter a code';$n('pmsg').textContent=acct.on?'Only online matches earn points. Everything is saved to your account.':'Only online matches earn points. Saved on this device only: to move it to another phone or computer, copy the backup code and paste it there.';profShow();}
 function profResult(won,mineCh){                      // called once when a match ends
-  me_.u[mineCh]=(me_.u[mineCh]||0)+1;if(acct.on){accWon(won,true,0);return;}const was=lvlOf(me_.x)[0];if(won){me_.w++;me_.s++;me_.b=Math.max(me_.b,me_.s);}else{me_.l++;me_.s=0;}const pts=won?50+Math.min(20,me_.s*2):15,cash=won?100+(freeRandom()*26|0):0;me_.x+=pts;me_.c=Math.min(1e7,me_.c+cash);profSave();const now_=lvlOf(me_.x)[0];net.gain=(cash?'+'+cash+' COINS   ':'')+'+'+pts+' POINTS'+(now_>was?'   LEVEL UP! You are level '+now_:'');
+  me_.u[mineCh]=(me_.u[mineCh]||0)+1;if(acct.on){accWon(won,true,0);return;}const was=lvlOf(me_.x)[0];if(won){me_.w++;me_.s++;me_.b=Math.max(me_.b,me_.s);}else{me_.l++;me_.s=0;}const pts=won?50+Math.min(20,me_.s*2):15,cash=questPay(won,true,0);me_.x+=pts;profSave();const now_=lvlOf(me_.x)[0];net.gain=(cash?'+'+cash+' COINS   ':'')+'+'+pts+' POINTS'+(now_>was?'   LEVEL UP! You are level '+now_:'');
 }
 let nameNow='';const myName=()=>nameNow||'Player',rivalName=()=>net.muted?'Rival':net.rival||'Rival';
 try{nameNow=cleanName(localStorage.getItem('avb-name')||'');}catch(e){}
@@ -3734,8 +3769,8 @@ function accLook(){                                   // send clothes, title and
   if(lookOf()===acct.sent)return;clearTimeout(acct.look);const on=acct.on;acct.look=setTimeout(async()=>{const now_=lookOf(),r=await rpc('save_look',{p_fav:me_.f,p_title:me_.t,p_eq:me_.eq});if(acct.on===null||(!on))return;if(lookOf()===now_)acct.look=0;if(r.ok)accApply(r.j);},900);
 }
 async function accWon(won,online,d){                  // the server decides how much a match pays
-  const g=net.gain='Saving...';let r;for(let i=0;i<3;i++){r=await rpc('claim_result',{p_won:won,p_online:online,p_diff:d});if(r.ok||(r.s&&r.s<500))break;await new Promise(k=>setTimeout(k,1500));}
-  if(!r.ok){if(net.gain===g)net.gain='Could not reach the server, so this one did not count.';return;}const was=lvlOf(me_.x)[0];accApply(r.j.me);const now_=lvlOf(me_.x)[0],o=[];if(r.j.pay)o.push('+'+r.j.pay+' COINS');if(r.j.pts)o.push('+'+r.j.pts+' POINTS');if(now_>was)o.push('LEVEL UP! You are level '+now_);if(net.gain===g)net.gain=o.join('   ');
+  const g=net.gain='Saving...',st=tallyOf();let r;for(let i=0;i<3;i++){r=await rpc('claim_result',{p_won:won,p_online:online,p_diff:d,p_stats:st});if(r.ok||(r.s&&r.s<500))break;await new Promise(k=>setTimeout(k,1500));}
+  if(!r.ok){if(net.gain===g)net.gain='Could not reach the server, so this one did not count.';return;}const was=lvlOf(me_.x)[0];accApply(r.j.me);const now_=lvlOf(me_.x)[0],o=[];if(r.j.pay)o.push('+'+r.j.pay+' COINS');if(r.j.pts)o.push('+'+r.j.pts+' POINTS');if(now_>was)o.push('LEVEL UP! You are level '+now_);if(net.gain===g){net.gain=o.join('   ');net.quest=questNote(r.j.done||[],r.j.qpay||0);}
 }
 async function accCrate(){
   if(acct.busy)return;if(me_.c<CRATE)return shopNote('You need '+(CRATE-me_.c).toLocaleString('en-US')+' more coins. Win some fights!');acct.busy=true;$n('sopen').disabled=true;$n('snote').textContent='Getting your crate...';const r=await rpc('open_crate');acct.busy=false;
@@ -3780,7 +3815,7 @@ function pullsOpen(){                                 // the server announces bi
   w.onclose=again;
 }
 acct.on=lsGet('avb-acc');if(acct.on&&acct.on.rt){const o=lsGet('avb-me-acc');if(o){me_=profClean(o);me_.n=String(o.n||'');nameNow=me_.n;$n('nname').value=nameNow;}acct.sent=lookOf();accLoad();}else acct.on=null;accShow();pullsOpen();
-$n('sb').onclick=()=>{initAudio();SFX.pick();shopOpen();};$n('sx').onclick=shopClose;$n('sopen').onclick=()=>openCrate();$n('me').onclick=profOpen;$n('pdone').onclick=()=>{if(acct.on){$n('prof').style.display='none';cv.focus();return;}const v=$n('pname').value.trim(),n=cleanName(v);if(v&&n==='Player'&&v.toLowerCase()!=='player'){$n('pmsg').textContent='Please pick a different username.';return;}me_.n=v?n:'';if(me_.n==='Player')me_.n='';nameNow=me_.n;$n('nname').value=nameNow;$n('prof').style.display='none';profSave();cv.focus();};
+$n('qb').onclick=questOpen;$n('qx').onclick=questClose;$n('sb').onclick=()=>{initAudio();SFX.pick();shopOpen();};$n('sx').onclick=shopClose;$n('sopen').onclick=()=>openCrate();$n('me').onclick=profOpen;$n('pdone').onclick=()=>{if(acct.on){$n('prof').style.display='none';cv.focus();return;}const v=$n('pname').value.trim(),n=cleanName(v);if(v&&n==='Player'&&v.toLowerCase()!=='player'){$n('pmsg').textContent='Please pick a different username.';return;}me_.n=v?n:'';if(me_.n==='Player')me_.n='';nameNow=me_.n;$n('nname').value=nameNow;$n('prof').style.display='none';profSave();cv.focus();};
 $n('psave').onclick=async()=>{const c=profCode();try{await navigator.clipboard.writeText(c);$n('pmsg').textContent='Copied! Keep it somewhere safe, like your notes.';}catch(e){$n('pcode').style.display='block';$n('pcode').value=c;$n('pcode').select();$n('pmsg').textContent='Copy the code above and keep it somewhere safe.';}};
 $n('pload').onclick=()=>{const b=$n('pcode');if(b.style.display==='none'){b.style.display='block';b.value='';b.focus();$n('pmsg').textContent='Paste your code, then press "Use a backup code" again. It replaces the profile on this device.';return;}const p=profRead(b.value);if(!p){$n('pmsg').textContent='That code does not work. Make sure you copied all of it.';return;}me_=p;nameNow=me_.n;$n('nname').value=$n('pname').value=me_.n;b.style.display='none';profSave();$n('pmsg').textContent='Welcome back'+(me_.n?', '+me_.n:'')+'!';};
 $n('puse').onclick=async()=>{
