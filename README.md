@@ -21,6 +21,10 @@ On phones and tablets, slide your left thumb to move, flick up to jump and hold 
 
 P pauses and M changes the sound. The controls and combo list are under How to play on the title screen.
 
+## Skins
+
+Winning earns coins: 30 to 50 against the computer, 100 to 125 online. A crate costs 1,000 coins and holds one of 78 skins (common 55.9%, uncommon 25%, rare 10%, epic 9%, mystic 0.1%). Duplicates give coins back. Skins only change how a fighter looks, and nothing can be bought with real money. Epic pulls show on the chat board, and mystic pulls show to every connected player.
+
 ## Play online
 
 Pick **Online** on the main menu. **Quick match** finds anyone who is waiting. **Make a room** gives you a code to share with a friend, who types it in and presses **Join**. Online needs the game to be on a website, and both players need the same version, so refresh the page if it says they differ.
