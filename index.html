@@ -630,7 +630,7 @@ class Fighter{
   reset(x,facing){
     if(this.real){this.ch=this.real;this.real=null;this.isArn=false;}
     Object.assign(this,{x,facing,y:FLOOR,vx:0,vy:0,airVx:0,knock:0,hp:MAXHP,ghost:MAXHP,state:'idle',t:0,atk:null,hitDone:false,hitStun:0,
-      downT:0,launched:false,inv:0,blocking:false,anim:Math.random()*50,combo:0,lastHit:-999,taken:0,finUsed:false,alpha:1,tilt:0,arm:0,guard:100,guardWait:0,dizzy:false,copHits:0,copOn:false,spinT:0,rot:0,beam:null,aimA:0,charge:0,rage:0,big:0,cd:0,grow:0,pop:0,gun:0,ammo:0,wall:0,world:0,chew:0,dog:0,duo:0,aimP:0,angel:0,marks:[],meal:null,legless:0,sunk:0,loot:null,rolling:0,rollA:0,mog:0,pig:null,sq:1,sqv:0,wasAir:false,noSh:false,fell:0,pv:null,trail:[],fly:0,flyY:0,flyCd:0,split:0,tw:null,small:0,cape:false,jig:0,cutPose:null,cutMood:null,cutGuitar:false,stampN:0,stampAt:0,str:'',strT:0,comboName:'',comboAt:-99,linked:false,jug:0,comboDmg:0,aimX:0,won_:false});
+      downT:0,launched:false,inv:0,blocking:false,anim:Math.random()*50,combo:0,lastHit:-999,taken:0,finUsed:false,alpha:1,tilt:0,arm:0,guard:100,guardWait:0,dizzy:false,copHits:0,copOn:false,spinT:0,rot:0,beam:null,aimA:0,charge:0,rage:0,big:0,cd:0,grow:0,pop:0,gun:0,ammo:0,wall:0,world:0,chew:0,dog:0,duo:0,aimP:0,angel:0,marks:[],meal:null,legless:0,sunk:0,loot:null,rolling:0,rollA:0,mog:0,pig:null,sq:1,sqv:0,wasAir:false,noSh:false,fell:0,pv:null,trail:[],fly:0,flyY:0,flyCd:0,split:0,tw:null,small:0,cape:false,jig:0,cutPose:null,cutMood:null,cutGuitar:false,stampN:0,stampAt:0,str:'',strT:0,comboName:'',comboAt:-99,linked:false,jug:0,comboDmg:0,aimX:0,won_:false,dnT:0,dnOff:99,clean:false,parried:false});
     this.pose=null; if(this.ai)this.ai={timer:20,intent:{},blockT:0};
   }
   get onG(){return this.y>=FLOOR;}
@@ -1019,6 +1019,8 @@ class Fighter{
     if(this.real&&!this.atk&&!(this.rage>0||this.gun>0||this.fly>0)&&!this.launched)this.unmorph();
     const px=this.x;
     if(this.strT>0&&--this.strT===0)this.str='';
+    if(inp.down){if(!this.dnT)this.clean=this.dnOff>=24;this.dnT++;this.dnOff=0;}else{this.dnT=0;this.dnOff++;}      // how long block has been held, and whether it was a clean tap
+    if(this.parried){this.parried=false;if(!this.downT&&this.hp>0){this.end();this.str='';this.strT=0;this.state='hit';this.hitStun=36;this.launched=false;this.knock=-this.facing*5;}}
     this.anim++; if(this.inv>0)this.inv--; this.blocking=false;
     const was=this.energyWas;if(was<COST&&this.energy>=COST){SFX.ready();say(this.x,this.y-262,'ULTIMATE READY!','#ffd34d',28);if(!this.ai)announce('ready','extra');}this.energyWas=this.energy;
     if(this.cd>0&&--this.cd===0&&!this.ai)SFX.move();
@@ -1840,11 +1842,19 @@ function breakGuard(v,dir){
 }
 function gain(f,n){if(!f.rage&&!f.gun&&!f.fly)f.energy=Math.min(100,f.energy+n);}
 const ULTS=['sleigh','arm','coin','morph','fly','swoop','football','heist','smash','shadow','sky','copter','laser','rage','neck','stampede','swing','shoot','world','pile','angel'];
+// parry: block tapped at the last moment, PARRY frames or less before the hit lands. Holding or mashing block never counts
+const PARRY=4,canParry=v=>v.clean&&v.dnT>0&&v.dnT<=PARRY&&(!v.ai||Math.random()<(tower?clamp((tower.floor-6)*.012,0,.2):[0,.03,.1][diff]));
+function parry(a,v,ult,hx,hy){
+  const near=!ult&&a.state==='attack'&&Math.abs(a.x-v.x)<200;if(near)a.parried=true;v.guard=100;v.knock=0;gain(v,15);
+  hitstop=13;flash=Math.max(flash,.45);shake=Math.max(shake,9);SFX.crack();tone(1480,.5,'triangle',.3,.6);tone(2220,.35,'sine',.22,.7);SFX.cheer(1.3,.26);if(!v.ai)buzz(40);
+  ring(hx,hy,'#fff',150);ring(hx,hy,'#ffd34d',95);burst(hx,hy,26,'#ffd34d',13,26,.15,8);burst(hx,hy,16,'#fff',9,18,.1,6);slash(hx,hy,v.facing*.7,'#fff',110);say(v.x,v.y-245,'PARRY!','#ffd34d',46);return true;
+}
 function hit(a,v,m){
   const ult=!!m.ult||!!(a.atk&&ULTS.includes(a.atk.kind));
   if(v.inv>0||v.downT||v.hp<=0)return false;
   const hx=(a.x+v.x)/2+a.facing*12, hy=v.y-125;
   if(v.blocking){
+    if(canParry(v))return parry(a,v,ult,hx,hy);
     const d=Math.max(1,Math.round(m.dmg*(m.chip||.2)));v.hp=Math.max(1,v.hp-d);v.knock=a.facing*(m.launch?9:4.5);gain(v,2);if(!ult)gain(a,m.dmg*.35);
     v.guard-=m.guard||m.dmg*1.7;v.guardWait=45;if(v.guard<=0){breakGuard(v,a.facing);return true;}
     SFX.block();burst(hx,hy,10,'#9fe8ff',6,16);say(v.x,v.y-225,'BLOCKED','#9fe8ff',20);hitstop=3;return true;
@@ -3018,8 +3028,8 @@ function drawCombos(y){
   COMBOS.forEach((c,i)=>{const yy=y+i*52;ctx.fillStyle='rgba(30,10,24,.85)';ctx.fillRect(100,yy,W-200,44);
     [...c.in].forEach((k,j)=>chip(114+j*68,yy+7,k));label(c.name,400,yy+30,25,'#ffd34d','left');label(c.text,614,yy+29,17,'#fff','left',3);});
   const T=['Press each button right as the last hit lands. If one misses, the combo ends.','After a punch or kick lands, go straight into your special or your ultimate.',
-    'After a launch, hit them again before they land to juggle them.'];
-  T.forEach((t,i)=>label(t,W/2,y+232+i*28,17,'#ffe9d0',undefined,3));
+    'After a launch, hit them again before they land to juggle them.','PARRY: tap block at the very last moment. It takes no damage and leaves them wide open.'];
+  T.forEach((t,i)=>label(t,W/2,y+230+i*27,17,i===3?'#ffd34d':'#ffe9d0',undefined,3));
 }
 const slant=(x,y,w,h,k=9)=>{ctx.beginPath();ctx.moveTo(x+k,y);ctx.lineTo(x+w+k,y);ctx.lineTo(x+w-k,y+h);ctx.lineTo(x-k,y+h);ctx.closePath();};
 const BOLT=[[520,-10],[476,96],[506,118],[454,250],[492,268],[438,420],[470,436],[430,H+10]],titleArt={};
@@ -3148,7 +3158,7 @@ function drawScene(){
 // ---------- online play ----------
 // Both players run the same match and only exchange button presses (lockstep), plus usernames and chat lines.
 // PeerJS introduces the two devices to each other; after that they talk directly.
-const BUILD='b4473ea1', ROOM='arnvsbarrett-room-', QUICK='arnvsbarrett-quick-'+BUILD+'-', SLOTS=6;
+const BUILD='12783766', ROOM='arnvsbarrett-room-', QUICK='arnvsbarrett-quick-'+BUILD+'-', SLOTS=6;
 const BIT={left:1,right:2,down:4,up:8,punch:16,kick:32,special:64,sig:128,start:256,sin:512};
 const net={on:false,live:false,me:0,peer:null,conn:null,token:0,pend:0,rtt:80,delay:3,game:0,heard:0,stall:0,again:[false,false],leaveAt:-9e9};
 const $n=id=>document.getElementById(id), nowMs=()=>performance.now(), local=()=>net.on?net.me:0;
@@ -3603,6 +3613,7 @@ function tomoThink(raw,ctx){                          // ctx is set on the main 
   if(has(/\b(who|which|what)\b.*\b(pick|play|use|choose|main|be)\b|\brandom (fighter|character)\b/)){const p=ROSTER[freeRandom()*ROSTER.length|0];return 'The gears say... '+CH[p].name+'! Special: '+CH[p].sig.toLowerCase()+'. Ultimate: '+CH[p].move.toLowerCase()+'.';}
   if(has(/\b(best|strongest|op|broken|favou?rite|goat)\b/))return tomoOne('best',['Me, obviously. But the fights are close to even, so the best fighter is the one you practice.','I am made of chrome, so I am biased. Try everyone and see who fits you!']);
   if(has(/\b(how|what)\b.*\b(play|controls?|buttons?|keys|punch|kick|block|jump|finisher|ultimate|ult|special|fight)\b|\bcontrols\b/)&&!c)return ctx?'On a phone: left thumb moves, right thumb hits. On a keyboard: WASD moves, J punches, K kicks, H is your special, L is your ultimate.':TOUCH?'Left thumb: slide to move, flick up to jump, hold down to block. Right thumb: PUNCH, KICK, SPECIAL and ULT. FINISH pops up when your rival is almost beaten.':'A and D move, W jumps, S blocks. J punches, K kicks, H is your special, L is your ultimate when the bar is full. S and L together is the finisher, when they are nearly beaten.';
+  if(has(/\bparr(y|ies|ying)\b/))return 'Ah, the parry! Tap block a blink before the hit lands. No damage, and they are wide open. Mashing does not work!';
   if(has(/\b(combo|combos)\b/))return 'Punch, punch, kick! Then try punch, kick, punch. The full list is under HOW TO PLAY.';
   if(has(/\b(win|better|good|tips?|help|losing|lose|hard)\b/)&&!c)return tomoOne('tip',['Block more! Then hit back while they recover.','Save your ultimate. Use it right after they miss something big.','Do not hold block forever, or your guard breaks and you get dizzy.','Your special has no cost, just a short wait. Use it a lot!','Learn one fighter really well before you try them all.']);
   if(has(/\b(titles?|levels?|points|rookie|legend|champion)\b/))return 'Titles come from online wins and levels, and you wear them from your profile.'+(ctx?' Win some matches!':' You are '+TITLES[myTitle()][0]+' right now, level '+lvlOf(me_.x)[0]+'. Splendid!');
