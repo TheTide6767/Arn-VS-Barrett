@@ -29,6 +29,10 @@ Every finished match earns coins: 60 to 100 for beating the computer, 200 to 250
 
 Accounts are optional. Guests save on their own device; players with an account can log in anywhere. An account is a username and a password, with no email or real name, and it can be deleted from the profile window. Supabase stores the passwords and player data. The server counts coins and rolls the crates for accounts, and `supabase/` holds a copy of the server code. The address and key inside the game are the public ones.
 
+## Friends, messages and trades
+
+Accounts can add each other as friends, and only friends who both agreed can message. Messages are erased after 30 days, links and phone numbers are refused, and anyone can block or report. The owner of the game can read messages. Accounts with 10 finished matches can trade skins. The server makes the swap, and both sides have to agree. The shop shows how many of each skin exist across all accounts.
+
 ## Play online
 
 Pick **Online** on the main menu. **Quick match** finds anyone who is waiting. **Make a room** gives you a code to share with a friend, who types it in and presses **Join**. Online needs the game to be on a website, and both players need the same version, so refresh the page if it says they differ.
