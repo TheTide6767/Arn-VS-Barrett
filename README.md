@@ -41,6 +41,10 @@ A climb for one player with one life. Health carries over between floors, enemie
 
 One giant a day with a health bar shared by every player. Accounts get three tries of a minute each. When it falls, everyone who hit it gets coins.
 
+## Taunts and win dances
+
+Press G to taunt (the face button on phones). Finish it without getting hit and your ultimate charges a little. Win dances play when you win a match. Both are bought with coins in the shop.
+
 ## Play online
 
 Pick **Online** on the main menu. **Quick match** finds anyone who is waiting. **Make a room** gives you a code to share with a friend, who types it in and presses **Join**. Online needs the game to be on a website, and both players need the same version, so refresh the page if it says they differ.
