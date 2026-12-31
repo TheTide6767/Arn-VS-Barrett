@@ -19,6 +19,13 @@ async function rude(name: string) {
   const n = name.toLowerCase().replace(/4/g, "a").replace(/3/g, "e").replace(/1/g, "i").replace(/0/g, "o").replace(/5/g, "s").replace(/7/g, "t"), parts = n.split(/[_-]+/).filter(Boolean), all = [...parts, parts.join("")];
   return all.some((w) => { const one = w.replace(/(.)\1+/g, "$1"); return [w, one, w.replace(/s$/, ""), w.replace(/ing$/, ""), w.replace(/er?s?$/, "")].some((v) => exact.has(v)) || core.some((b) => w.includes(b) || one.includes(b)); });
 }
+// Only turns away the passwords people try first, and says why
+function weak(name: string, pass: string) {
+  const p = pass.toLowerCase(), n = name.toLowerCase();
+  if (p.includes(n) && p.split(n).join("").length < 5) return "That is too close to your username. Add another word to it.";
+  if (/^(.)\1+$/.test(p) || /^(password|passw0rd|1234567890?|123456789|12345678|qwertyuiop|qwertyui|iloveyou|arnvsbarrett)[0-9!.?]{0,4}$/.test(p)) return "That is one of the first passwords people guess. Try two random words and a number.";
+  return "";
+}
 const RESERVED = /^(tomo|owner|admin|administrator|moderator|mod|player|someone|system|server|support|you|rival|cpu|ai|claude|supabase)$/i;
 
 Deno.serve(async (req) => {
@@ -30,7 +37,7 @@ Deno.serve(async (req) => {
     const ip = "ip:" + (await hash((req.headers.get("x-forwarded-for") ?? "?").split(",")[0].trim() + KEY.slice(-12))).slice(0, 24);
     if (!/^[A-Za-z0-9][A-Za-z0-9_-]{2,11}$/.test(name)) return say({ error: "Usernames are 3 to 12 letters, numbers, - or _." }, 400);
     if (pass.length < 8 || pass.length > 72) return say({ error: "Passwords need 8 to 72 characters." }, 400);
-    if (pass.toLowerCase().includes(name.toLowerCase()) || /^(.)\1+$/.test(pass) || /^(password|12345678|qwertyui|iloveyou|arnvsbar)/i.test(pass)) return say({ error: "That password is too easy to guess." }, 400);
+    const why = weak(name, pass); if (why) return say({ error: why }, 400);
     if (b.action === "signup") {
       if (RESERVED.test(name) || await rude(name)) return say({ error: "Please pick a different username." }, 400);
       if (await rpc("svc_taken", { p_name: name })) return say({ error: "That username is taken." }, 409);
