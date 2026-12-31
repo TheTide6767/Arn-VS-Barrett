@@ -37,6 +37,10 @@ Accounts can add each other as friends, and only friends who both agreed can mes
 
 A climb for one player with one life. Health carries over between floors, enemies get tougher, and Arn is the boss of every 10th floor. Accounts get a place on the weekly and all-time boards.
 
+## Combos
+
+Five combos work for everybody, the newest being LEG SWEEP (kick, punch, kick). Every fighter also has one of their own: punch, kick, special.
+
 ## Daily boss
 
 One giant a day with a health bar shared by every player. Accounts get three tries of a minute each. When it falls, everyone who hit it gets coins.
