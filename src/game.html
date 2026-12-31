@@ -676,8 +676,8 @@ class Fighter{
     if(Q.done&&t>Q.done+(Q.bad?14:34)){const p=!Q.bad;o.hitStun=0;o.state='idle';this.end();if(p)this.parried=true;}
   }
   quizBad(o){
-    const Q=this.quiz,k=1+Q.bad%4;Q.bad++;Q.i++;Q.res.push(0);Q.mood=26;this.combo=0;o.inv=0;o.downT=0;announce('fy'+k);SFX.crack();tone(110,.4,'sawtooth',.3,.7);tone(116,.4,'square',.14,.7);shake=Math.max(shake,14);flash=Math.max(flash,.22);
-    say(this.x+this.facing*20,this.y-262,['WRONG!','AGAIN!','MY EARS!','AWFUL!'][k-1],'#ff5a4a',44);for(let i=0;i<4;i++)fx.push({k:'wave',x:this.x+this.facing*46,y:this.y-150,dir:this.facing,color:i%2?'#fff':'#ff5a4a',r:240,off:i*3,life:18+i*3,max:18+i*3});
+    const Q=this.quiz,k=1+Q.bad%4;Q.bad++;Q.i++;Q.res.push(0);Q.mood=26;this.combo=0;o.inv=0;o.downT=0;announce(k===1&&Q.bad===1?'fy0':'fy'+k,Q.bad===1?'cut':'extra');SFX.crack();tone(110,.4,'sawtooth',.3,.7);tone(116,.4,'square',.14,.7);shake=Math.max(shake,14);flash=Math.max(flash,.22);
+    say(Q.bad===1?clamp(this.x,196,W-196):this.x+this.facing*20,this.y-(Q.bad===1?292:262),Q.bad===1?'NOT QUITE MY TEMPO.':['WRONG!','AGAIN!','MY EARS!','AWFUL!'][k-1],'#ff5a4a',Q.bad===1?34:44);for(let i=0;i<4;i++)fx.push({k:'wave',x:this.x+this.facing*46,y:this.y-150,dir:this.facing,color:i%2?'#fff':'#ff5a4a',r:240,off:i*3,life:18+i*3,max:18+i*3});
     hit(this,o,{dmg:QUIZDMG,stun:5,kb:0});if(o.hp>0){o.launched=false;o.vy=0;o.y=FLOOR;o.hitStun=5;o.knock=0;}hitstop=2;
   }
   // Black Santa: the sleigh flies in, follows the opponent and drops presents. Keep moving or block
