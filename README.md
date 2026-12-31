@@ -43,7 +43,9 @@ One giant a day with a health bar shared by every player. Accounts get three tri
 
 ## Taunts and win dances
 
-Press G to taunt (the face button on phones). Finish it without getting hit and your ultimate charges a little. Win dances play when you win a match. Both are bought with coins in the shop.
+Press G to taunt (the face button on phones). Finish it without getting hit and your ultimate charges a little. Win dances play when you win a match. There are 40 taunts and 10 win dances. Buy the one you want in the shop, or open a 600 coin crate for a random one you do not own yet.
+
+Epic and mystic skins have their own walk-in films before a match.
 
 ## Play online
 
