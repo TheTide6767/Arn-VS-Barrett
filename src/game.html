@@ -25,7 +25,7 @@
   #net button{width:100%;min-height:44px;margin:4px 0;border:0;border-radius:8px;background:#ffb020;color:#1a0a12;font:italic 20px Impact,sans-serif;cursor:pointer}
   #net button.b{background:#4a2f45;color:#fff}#net .row{display:flex;gap:8px}#net .row button{flex:0 0 96px}
   #net input{box-sizing:border-box;flex:1;min-width:0;min-height:44px;margin:4px 0;border:2px solid #6b4a63;border-radius:8px;background:#0f0711;color:#fff;font:bold 18px Arial,sans-serif;text-align:center;text-transform:uppercase;-webkit-user-select:text;user-select:text}
-  #lob{margin-top:8px;border-top:2px solid #4a2f45;padding-top:6px}#lobn{color:#8dff7a;font:italic 18px Impact,sans-serif}#lobf{height:92px;overflow:auto;background:#0f0711;border-radius:8px;margin:5px 0;padding:5px 9px;text-align:left;font-size:14px;line-height:1.35;overflow-wrap:anywhere}#lobf b{color:#9fe8ff;margin-right:5px}#lobf .me b{color:#ffd34d}#net #lobin{text-transform:none;font:15px Arial,sans-serif;text-align:left;padding:0 10px}#lobf b{cursor:pointer}#lobf .arn{color:#ff6a5a;font-weight:bold}#lobf .arn canvas{display:inline-block;position:static;width:22px;height:22px;border-radius:50%;vertical-align:-5px;margin-right:5px}#lobs{display:flex;flex-wrap:wrap;gap:5px}#net #lobs button{width:auto;flex:1 1 auto;min-height:38px;margin:0;padding:2px 9px;font:bold 13px Arial,sans-serif;background:#4a2f45;color:#fff}#net #lobs button:disabled{opacity:.45}
+  #lob{margin-top:8px;border-top:2px solid #4a2f45;padding-top:6px}#lobn{color:#8dff7a;font:italic 18px Impact,sans-serif}#lobf{height:92px;overflow:auto;background:#0f0711;border-radius:8px;margin:5px 0;padding:5px 9px;text-align:left;font-size:14px;line-height:1.35;overflow-wrap:anywhere}#lobf b{color:#9fe8ff;margin-right:5px}#lobf .me b{color:#ffd34d}#net #lobin{text-transform:none;font:15px Arial,sans-serif;text-align:left;padding:0 10px}#net #lobtabs button{flex:1;min-height:36px;font-size:17px;background:#2c1432;color:#cbb8c0}#net #lobtabs button.on{background:#ffb020;color:#1a0a12}#lobf i{font-size:11px;font-weight:bold;margin-right:5px}#lobf .tomo b{color:#6ff0e0}#lobf .tomo canvas{display:inline-block;position:static;width:22px;height:22px;border-radius:50%;vertical-align:-5px;margin-right:5px}#lobf b{cursor:pointer}#lobf .arn{color:#ff6a5a;font-weight:bold}#lobf .arn canvas{display:inline-block;position:static;width:22px;height:22px;border-radius:50%;vertical-align:-5px;margin-right:5px}#lobs{display:flex;flex-wrap:wrap;gap:5px}#net #lobs button{width:auto;flex:1 1 auto;min-height:38px;margin:0;padding:2px 9px;font:bold 13px Arial,sans-serif;background:#4a2f45;color:#fff}#net #lobs button:disabled{opacity:.45}
   #net button:focus-visible,#net input:focus-visible{outline:3px solid #6cc4ff}
   @media (max-height:480px){#net .box{width:min(94vw,560px);padding:8px 16px 10px}#net h2{font-size:22px}#net p{margin:2px 0 6px}#netmenu:not([style*=none]){display:grid!important;grid-template-columns:1fr 1fr;gap:0 8px}#nname,#netmenu small{grid-column:1/3}#net button,#net input{min-height:42px;margin:3px 0}#net small{margin:3px 0 0;font-size:11px;line-height:1.25;text-align:left}#net .row button{flex-basis:80px}}
   #me{display:none;position:fixed;left:calc(var(--l) + 8px);top:calc(var(--t) + 8px);z-index:3;align-items:center;gap:8px;padding:4px 14px 4px 5px;border:2px solid #ffb020;border-radius:26px;background:#1c0e1dee;color:#fff;font:italic 17px Impact,sans-serif;cursor:pointer;touch-action:manipulation}body.menus #me{display:flex}@media (max-width:760px) and (orientation:landscape){#me{padding:3px 10px 3px 4px;font-size:14px;gap:6px}#me canvas{width:30px!important;height:30px!important}}@media (orientation:portrait){#me{top:auto;bottom:calc(var(--b) + 18px);left:50%;transform:translateX(-50%)}}#me canvas,#pface canvas{width:38px;height:38px;border-radius:50%;background:#3a1c40}#me small{color:#ffd34d;font-size:13px}
@@ -77,7 +77,7 @@
     <div class="row"><input id="netin" placeholder="Room code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Room code"><button id="nj">Join</button></div>
     <button id="nt" class="b">Test connection</button><button id="nl" class="b">Chat board</button><button id="nb" class="b">Back</button><small>The lobby and quick match connect you with anyone. Never share your real name, age, address or accounts. Your device connects straight to theirs. Use bad words in chat and Arn will strike you down: you lose the match.</small></div>
   <div id="netwait"><div id="netcode"></div><button id="nc" class="b">Cancel</button></div>
-  <div id="lob"><div id="lobf" aria-live="polite" aria-label="Lobby chat"></div><div class="row"><input id="lobin" maxlength="60" placeholder="Say something to everyone" autocomplete="off" aria-label="Message to everyone"><button id="lobgo">Send</button></div><div id="lobs"></div><small>Everyone in the lobby can read this, and you might not know them. Never share personal info. Tap a name to mute them. Arn is watching.</small></div></div></div>
+  <div id="lob"><div class="row" id="lobtabs"><button id="lta" class="on">Everyone</button><button id="ltt">Talk to Tomo</button></div><div id="lobf" aria-live="polite" aria-label="Lobby chat"></div><div class="row"><input id="lobin" maxlength="60" placeholder="Say something to everyone" autocomplete="off" aria-label="Message to everyone"><button id="lobgo">Send</button></div><div id="lobs"></div><small id="lobnote">Everyone in the lobby can read this, and you might not know them. Never share personal info. Tap a name to mute them. Arn is watching.</small></div></div></div>
 <script>/*PEERJS*/</script>
 <div id="turn">Turn your phone sideways for a bigger picture</div>
 <script>
@@ -2849,11 +2849,19 @@ async function testNet(){
 const LOBBY='arnvsbarrett-lobby-2',LSAY=['Who wants to play?','I am in quick match!','GG','Good luck!','LOL'];
 const lob={on:false,tok:0,peer:null,host:false,conns:new Map(),up:null,n:0,heard:0,log:[],sentAt:-9e9,state:'',muted:new Set(),mine:[]};
 const lobSend=(c,m)=>{try{if(c&&c.open)c.send(m);}catch(e){}};
+let lobNote='';
+const tomo={log:[],busy:false,used:{},last:''};
+function lobTab(t){
+  lob.tab=t;$n('lta').classList.toggle('on',!t);$n('ltt').classList.toggle('on',!!t);if(!lobNote)lobNote=$n('lobnote').textContent;$n('lobnote').textContent=t?'Tomo is a chatty robot who lives inside this game. He is not a real person or a smart AI, and only you can see this chat.':lobNote;
+  $n('lobs').replaceChildren(...(t?['Tell me a joke','How do I play?','Who should I pick?','How do I beat Arn?','Flip a coin']:LSAY).map(q=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>t?tomoAsk(q):lobSay(q);return b;}));
+  if(t&&!tomo.log.length){tomo.log.push({x:'Gadzooks! A visitor! I am Tomo. Ask me about any fighter, how to win, or for a joke.'});initAudio();announce('v_d_i2');}lobShow();
+}
 function lobShow(){
+  if(lob.tab)return tomoShow();
   $n('lobn').textContent=lob.n?'\u25cf '+lob.n+(lob.n===1?' player online: just you':' players online'):lob.state||'Finding other players...';
   const f=$n('lobf');f.replaceChildren(...lob.log.filter(m=>!lob.muted.has(m.n)||m.me).map(m=>{
     const d=document.createElement('div'),b=document.createElement('b');if(m.arn){d.className='arn';d.append(faceChip('a'),m.me?'Arn struck you down! No chat for '+lobBarText()+'.':'Arn struck '+m.n+' down for bad language!');return d;}
-    b.textContent=m.n+':';if(!m.me)b.onclick=()=>{lob.muted.add(m.n);SFX.back();$n('netmsg').textContent=m.n+' is muted until you refresh.';lobShow();};d.append(b,m.x);if(m.me)d.className='me';return d;}));
+    b.textContent=m.n+':';if(m.show){const i=document.createElement('i');i.textContent=TITLES[m.show][0];i.style.color=TITLES[m.show][1];d.append(i);}if(!m.me)b.onclick=()=>{lob.muted.add(m.n);SFX.back();$n('netmsg').textContent=m.n+' is muted until you refresh.';lobShow();};d.append(b,m.x);if(m.me)d.className='me';return d;}));
   if(!f.children.length)f.textContent='No messages yet. Say hi!';f.scrollTop=f.scrollHeight;
   const wait=!lob.n||nowMs()-lob.sentAt<2000||lobBar()>0;for(const b of [...$n('lobs').children,$n('lobgo')])b.disabled=wait;$n('lobin').placeholder=lobBar()>0?'Arn says no chat for '+lobBarText():'Say something to everyone';
 }
@@ -2863,8 +2871,12 @@ function lobText(t){t=String(t||'').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\
 function lobPast(past,t){const bad=/\d/.test(t)&&lobDigits(t,past)>=7;past.push(t.replace(/\D/g,''));if(past.length>3)past.shift();return bad;}
 const lobBarGet=()=>{try{const o=JSON.parse(localStorage.getItem('avb-bar')||'{}');return {u:+o.u||0,c:+o.c||0};}catch(e){return {u:0,c:0};}},lobBar=()=>Math.max(0,Math.min(36e5,lobBarGet().u-Date.now())),lobBarText=()=>{const m=Math.ceil(lobBar()/60000);return m+(m===1?' minute':' minutes');};
 function lobStruck(){const c=lobBarGet().c+1;try{localStorage.setItem('avb-bar',JSON.stringify({u:Date.now()+[2,10,60][Math.min(c,3)-1]*60000,c}));}catch(e){}SFX.boom();SFX.shadow();}
+// Titles travel with each message. A secret title only shows once the message's own signature checks out, whoever passed it on
+const lobSig=(n,x,ts)=>'lobby|'+n+'|'+x+'|'+ts,lobTitle=m=>({tt:Object.hasOwn(TITLES,String(m.tt))?m.tt:'',...(typeof m.sg==='string'&&m.sg.length<200&&Number.isFinite(m.ts)?{ts:m.ts,sg:m.sg}:{})});
 function lobAdd(m,me){
-  if(!m)return;const n=cleanName(m.n);if(m.arn)lob.log.push({n,arn:true,me:!!me});else{const v=lobText(m.x);if(!v.x)return;lob.log.push({n,x:v.x,me:!!me});if(!me&&!lob.muted.has(n)&&mode==='online')SFX.blip();}
+  if(!m)return;const n=cleanName(m.n);if(m.arn)lob.log.push({n,arn:true,me:!!me});else{const v=lobText(m.x);if(!v.x)return;const T=lobTitle(m),q={n,x:v.x,me:!!me,...T,show:T.tt&&(me||!isSecret(T.tt))?T.tt:''};lob.log.push(q);
+    if(!me&&T.sg&&isSecret(T.tt)&&Math.abs(Date.now()-T.ts)<864e5)secretCheck(T.tt,lobSig(n,v.x,T.ts),T.sg).then(ok=>{if(ok){q.show=T.tt;lobShow();}});
+    if(!me&&!lob.muted.has(n)&&mode==='online')SFX.blip();}
   if(lob.log.length>40)lob.log.shift();lobShow();
 }
 function lobCount(){lob.n=1+[...lob.conns.values()].filter(v=>v.hi).length;for(const c of lob.conns.keys())lobSend(c,{t:'n',n:lob.n});lobShow();}
@@ -2873,7 +2885,8 @@ function lobSay(raw){
   if(!lob.n||nowMs()-lob.sentAt<2000||lobBar()>0||!String(raw).trim())return false;
   if(!nameNow){$n('netmsg').textContent='Pick a username first, then you can chat.';$n('nname').focus();return false;}
   lob.sentAt=nowMs();const v=lobText(raw),n=myName();if(!v.bad&&lobPast(lob.mine,v.x))v.x='(hidden: no personal info)';if(v.bad)lobStruck();else SFX.move();
-  const m=v.bad?{t:'m',n,arn:1}:{t:'m',n,x:v.x};lobAdd(m,true);if(lob.host)lobAll(m);else lobSend(lob.up,{...m,t:'s'});setTimeout(lobShow,2050);return true;
+  const m=v.bad?{t:'m',n,arn:1}:{t:'m',n,x:v.x,tt:myTitle()},go=()=>{if(lob.host)lobAll(m);else lobSend(lob.up,{...m,t:'s'});},key=secretKeys[m.tt];lobAdd(m,true);
+  if(!v.bad&&key){m.ts=Date.now();crypto.subtle.sign(SG,key,msgOf(m.tt,lobSig(n,m.x,m.ts))).then(b=>{m.sg=tob(b);const own=lob.log.findLast(q=>q.me&&q.x===m.x);if(own){own.ts=m.ts;own.sg=m.sg;}go();}).catch(go);}else go();setTimeout(lobShow,2050);return true;
 }
 function lobClose(){lob.tok++;lob.on=lob.host=false;lob.n=0;lob.up=null;const p=lob.peer;lob.peer=null;lob.conns.clear();if(p)try{p.destroy();}catch(e){}}
 function lobOpen(){if(lob.on||document.hidden)return lobShow();lob.on=true;lob.state='';lobShow();lobJoin(++lob.tok);}
@@ -2883,10 +2896,10 @@ function lobHost(p,tok){
     if(tok!==lob.tok||lob.conns.size>=80)return void setTimeout(()=>{try{c.close();}catch(e){}},100);const v={hi:false,at:nowMs(),said:-9e9,past:[],bar:0};lob.conns.set(c,v);
     const gone=()=>{if(lob.conns.delete(c)&&tok===lob.tok&&v.hi)lobCount();};c.on('close',gone);c.on('error',gone);
     c.on('data',m=>{if(tok!==lob.tok||!lob.conns.has(c)||!m)return;v.at=nowMs();
-      if(m.t==='hi'&&!v.hi){v.hi=true;lobSend(c,{t:'log',l:lob.log.slice(-15).map(q=>q.arn?{n:q.n,arn:1}:{n:q.n,x:q.x})});lobCount();}
+      if(m.t==='hi'&&!v.hi){v.hi=true;lobSend(c,{t:'log',l:lob.log.slice(-15).map(q=>q.arn?{n:q.n,arn:1}:{n:q.n,x:q.x,...lobTitle(q)})});lobCount();}
       else if(m.t==='s'&&v.hi&&nowMs()-v.said>1700&&nowMs()>v.bar){
         v.said=nowMs();const n=cleanName(m.n);if(n==='Player')return;const w=lobText(m.x),arn=!!m.arn||w.bad;if(arn)v.bar=nowMs()+110000;else if(!w.x)return;else if(lobPast(v.past,w.x))w.x='(hidden: no personal info)';
-        const q=arn?{t:'m',n,arn:1}:{t:'m',n,x:w.x};lobAdd(q);lobAll(q,c);
+        const q=arn?{t:'m',n,arn:1}:{t:'m',n,x:w.x,...lobTitle(m)};lobAdd(q);lobAll(q,c);
       }
     });
   });
@@ -2914,6 +2927,57 @@ setInterval(()=>{
 },5000);
 let lobHid=0;document.addEventListener('visibilitychange',()=>{clearTimeout(lobHid);if(document.hidden){if(lob.on)lobHid=setTimeout(()=>{lobClose();lob.back=true;},8000);}else if(lob.back){lob.back=false;lobOpen();}});
 addEventListener('pagehide',()=>{if(lob.on){lobClose();lob.back=true;}});addEventListener('pageshow',e=>{if(e.persisted&&lob.back){lob.back=false;lobOpen();}});
+// ============================== Tomo's chat: rules and lines written by hand, all on this device. Nothing typed here is sent anywhere
+function tomoShow(){
+  if(lob.n)$n('lobn').textContent='\u25cf '+lob.n+(lob.n===1?' player online: just you':' players online');
+  const f=$n('lobf');f.replaceChildren(...tomo.log.map(m=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=m.me?(nameNow||'You')+':':'Tomo:';d.className=m.me?'me':'tomo';if(!m.me)d.append(faceChip('d'));d.append(b,m.x);return d;}));if(tomo.busy){const d=document.createElement('div');d.className='tomo';d.append(faceChip('d'),'Tomo is whirring...');f.append(d);}f.scrollTop=f.scrollHeight;
+  for(const b of [...$n('lobs').children,$n('lobgo')])b.disabled=tomo.busy;$n('lobin').placeholder='Ask Tomo something';
+}
+function tomoAsk(t){
+  t=String(t).trim().slice(0,60);if(!t||tomo.busy)return false;tomo.log.push({me:true,x:nasty(t)?'***':t});tomo.busy=true;tomoShow();SFX.move();
+  setTimeout(()=>{tomo.busy=false;let x;try{x=tomoThink(t);}catch(e){x='Bzzt. I blew a fuse. Try that again?';}tomo.log.push({x});while(tomo.log.length>40)tomo.log.shift();if(lob.tab){tomoShow();SFX.blip();}},500+Math.min(900,t.length*25));return true;
+}
+const tomoOne=(k,L)=>{const u=tomo.used[k]=(tomo.used[k]||[]).filter(i=>i<L.length);if(u.length>=L.length)u.length=0;let i;do i=freeRandom()*L.length|0;while(u.includes(i));u.push(i);return L[i];};      // never repeats a line until all are used
+const TOMO_TIPS={b:'He has to leap in close for the guitar, so block it, then hit back.',j:'His big explosion needs you nearby. Keep away when he winds up.',c:'Block low and wait. When the spinning stops, it is your turn.',r:'Those lasers go straight ahead. Block, or be somewhere else.',a:'He vanishes and shows up BEHIND you. Hold block the moment he disappears.',l:'Back off until his rage runs out.',g:'That neck reaches far. Get out of the way when it goes up.',m:'Hold block until the stampede is over.',t:'Count his hotdogs! He runs out.',z:'He is slow. Hit first, then get out.',s:'There are two of them, so watch which one is fighting.',n:'Rush him before chat can help.',o:'Guard your legs. I mean it.',x:'Do not let him stand around building aura. Attack!',h:'He dives in a straight line, so move after he aims.',d:'Beat me? Impossible! Well... stay out of range of my spring fist.',k:'It is a coin flip. Block, and hope for tails.',e:'Stay back from the hiss, and jump over that arm.',q:'Keep running when you hear the sleigh bells.'};
+const TOMO_NICK={b:'barrett|barret|barry',j:'john|johnny',c:'coop|cooper',r:'brit|britt',a:'arn',l:'luke',g:'gigabart|blue gigabart|bart',m:'lemmings?',t:'carter',z:'glazer',s:'jimmy|big dog|dog',n:'cannon|canon|gorilla',o:'gobert|giggle',x:'ross',h:'noah',d:'tomo|you|yourself|u',k:'caleb|knight',e:'cat|armless',q:'santa'};
+const TOMO_JOKES=['Why did the robot go on vacation? To recharge!','What do you call a cat with no arms? Anything you like. He still bites.','Why did Barrett get locked out? He left his keys on the piano. He plays GUITAR!','What is a robot\'s favorite snack? Computer chips!','Why does Santa hate this game? Too many people on the naughty list.','How does a lemming answer the phone? It jumps right in.','I told my toaster a joke. It really popped.','Why did Caleb bring a coin to a fight? For a little change.','What do you get when you cross Tomo and a mirror? Two very handsome robots.','Why was the robot angry? Someone kept pushing his buttons!'];
+function tomoThink(raw){
+  const t=raw.toLowerCase().replace(/[\u2019']/g,'').replace(/[^a-z0-9+*\/. x-]/g,' ').replace(/\s+/g,' ').trim(),has=re=>re.test(t),you=nameNow?', '+nameNow:'';
+  const who=(skip)=>ROSTER.find(c=>c!==skip&&new RegExp('\\b('+TOMO_NICK[c]+')\\b').test(t));
+  if(has(/\b(you|u|tomo) (suck|stink|are bad|r bad|are trash|are dumb|are ugly)/))return tomoOne('mean',['Rude! And yet, still wearing a better hat than you.','I shall pretend my microphone was off for that one.']);
+  // the serious things come first
+  if(has(/\b(kill (myself|me)|kms|suicid\w*|want to die|wanna die|hurt(ing)? myself|cut(ting)? myself|end my life|self harm)\b/))return 'I am only a game robot, and this matters more than any game. Please tell an adult you trust right now. In the US you can call or text 988 any time, day or night. If you are in danger, call 911 or your local emergency number.';
+  if(has(/\b(someone|he|she|they|my \w+) (hits?|hurts?|touch\w*|threaten\w*) me\b|\b(being|getting) (bullied|threatened|abused)|\bbull(y|ied|ying)\b/))return 'I am sorry that is happening. It is not your fault. I am just a game robot, so please tell a parent, teacher or another adult you trust today.';
+  if(has(/\bi ?a?m (so |really |very |feeling )*(sad|lonely|depressed|scared|upset|crying)\b|\bfeel(ing)? (sad|lonely|bad|down)\b/))return 'I am sorry you feel that way'+you+'. I am only a game robot, but a friend or a grown-up you trust would want to know. I will be here if you want a joke.';
+  if(nasty(raw))return tomoOne('rude',['Gadzooks! Language! Arn is right over there, you know.','My ears! Well, my bolts. Keep it classy, please.']);
+  if(has(/\b(owner|secret|cheat|code|codes)\b/))return tomoOne('code',['A magician never reveals his secrets. I do not know the code, and I would not tell!','Codes go in your profile, under Enter a code. Which code? My lips are sealed.']);
+  if(has(/\b(are|r) (you|u) (a |an )?(real|human|person|ai|robot|bot|chatgpt|alive|claude)\b|\bwhat are you\b/))return 'I am a robot from a fighting game! Not a person, and not one of those clever AIs. Somebody wrote my lines, and I pick the best one. With style.';
+  if(has(/\b(joke|jokes|funny|make me laugh|another)\b/)&&(tomo.last==='joke'||!has(/^another$/))){tomo.last='joke';return tomoOne('joke',TOMO_JOKES);}
+  if(has(/\b(flip|coin|heads|tails)\b/)&&!has(/caleb/))return 'The coin spins... '+(freeRandom()<.5?'HEADS!':'TAILS!')+' Caleb taught me that one.';
+  if(has(/\b(roll|dice|random number)\b/))return 'I rolled a '+(1+freeRandom()*6|0)+'. Magnificent!';
+  {const m=/(-?\d{1,6}(?:\.\d+)?) ?([+*\/x-]|plus|minus|times|divided by) ?(-?\d{1,6}(?:\.\d+)?)/.exec(t);if(m){const a=+m[1],b=+m[3],o=m[2],v=/^(\+|plus)$/.test(o)?a+b:/^(-|minus)$/.test(o)?a-b:/^(\*|x|times)$/.test(o)?a*b:b?a/b:null;return v===null?'Divide by zero? Are you trying to make me explode?':'Beep boop... '+Math.round(v*1000)/1000+'! My calculator is built in.';}}
+  // fighters
+  const c=who();
+  if(has(/\b(beat|counter|against|stop|defeat|versus|vs|lose to|losing to|kill)\b/)&&c)return CH[c].name+'? '+TOMO_TIPS[c];
+  if(has(/\b(who|which|what)\b.*\b(pick|play|use|choose|main|be)\b|\brandom (fighter|character)\b/)){const p=ROSTER[freeRandom()*ROSTER.length|0];return 'The gears say... '+CH[p].name+'! Special: '+CH[p].sig.toLowerCase()+'. Ultimate: '+CH[p].move.toLowerCase()+'.';}
+  if(has(/\b(best|strongest|op|broken|favou?rite|goat)\b/))return tomoOne('best',['Me, obviously. But the fights are close to even, so the best fighter is the one you practice.','I am made of chrome, so I am biased. Try everyone and see who fits you!']);
+  if(has(/\b(how|what)\b.*\b(play|controls?|buttons?|keys|punch|kick|block|jump|finisher|ultimate|ult|special|fight)\b|\bcontrols\b/)&&!c)return TOUCH?'Left thumb: slide to move, flick up to jump, hold down to block. Right thumb: PUNCH, KICK, SPECIAL and ULT. FINISH pops up when your rival is almost beaten.':'A and D move, W jumps, S blocks. J punches, K kicks, H is your special, L is your ultimate when the bar is full. S and L together is the finisher, when they are nearly beaten.';
+  if(has(/\b(combo|combos)\b/))return 'Punch, punch, kick! Then try punch, kick, punch. The full list is under HOW TO PLAY.';
+  if(has(/\b(win|better|good|tips?|help|losing|lose|hard)\b/)&&!c)return tomoOne('tip',['Block more! Then hit back while they recover.','Save your ultimate. Use it right after they miss something big.','Do not hold block forever, or your guard breaks and you get dizzy.','Your special has no cost, just a short wait. Use it a lot!','Learn one fighter really well before you try them all.']);
+  if(has(/\b(titles?|levels?|points|rookie|legend|champion)\b/))return 'Titles come from online wins and levels, and you wear them from your profile. You are '+TITLES[myTitle()][0]+' right now, level '+lvlOf(me_.x)[0]+'. Splendid!';
+  if(has(/\b(ban|bans|banned)\b/))return 'Online matches start with a ban: each player secretly removes one fighter. Please do not ban me. I have feelings. Probably.';
+  if(has(/\b(online|quick match|room|friend|friends|lag|laggy|connect)\b/))return 'Quick match finds anyone. For a friend, press Make a room and send them the code. If it will not connect, press Test connection.';
+  if(c==='d'||c==='a'||c&&has(/\b(who|what|tell|about|is|does)\b/)||c&&t.split(' ').length<4){if(c==='d'){if(has(/\bhow (are|r)\b|\bhru\b/))return tomoOne('how',['Fully charged and fabulous! How are you?','Bow tie straight, batteries full. Yourself?']);if(has(/\b(love|like)\b/))return 'Gadzooks! I am blushing. That is just my warning light.';if(has(/\b(old|age)\b/))return 'I was built yesterday, practically. Still shiny!';if(has(/\b(who|what|tell|about|name)\b/)||t==='tomo')return 'Tomo! Robot, showman, and master of impressions. I turn into my rival and use their own ultimate on them.';}
+    else return CH[c].name+'! '+CH[c].info.join(' ')+'. Special: '+CH[c].sig.toLowerCase()+'. '+(c==='a'?'Between us, he scares me a little.':'Ask me how to beat them!');}
+  if(has(/\b(homework|essay|school)\b/))return 'I know punches, not paragraphs. Your teacher will be a much better help than me!';
+  if(has(/\b(made|created|built|invented) (you|this)\b/))return 'The owner of this game dreamed me up. Excellent taste, I must say.';
+  if(has(/^(hi+|hey+|hello+|yo+|sup|wassup|good (morning|evening|night)|howdy|hola)\b/))return tomoOne('hi',['Gadzooks! Hello'+you+'! What shall we talk about?','Good evening'+you+'! You look marvelous.','Well hello there'+you+'! Want a joke or a fighting tip?']);
+  if(has(/\b(bye|cya|goodnight|gtg|see (ya|you))\b/))return 'Farewell'+you+'! You have been a wonderful audience.';
+  if(has(/\b(thanks?|thx|ty)\b/))return 'My pleasure! *tips hat*';
+  if(has(/\b(gadzooks)\b/))return 'GADZOOKS! Finally, someone who speaks my language!';
+  if(has(/^(lol+|lmao|haha+|ha+|nice|cool|ok(ay)?|yes|yeah|no|nah|w|good|fine|great)$/))return tomoOne('ok',['Splendid! What next?','I shall take a bow. *bow*','Marvelous. Ask me about a fighter!']);
+  return tomoOne('huh',['Hmm, that one is not in my circuits. Try asking about a fighter, or how to win!','My gears are turning, but nothing is coming out. Want a joke instead?','I only know about this game, I am afraid. Ask me how to beat somebody!','Bzzt! Could you say that another way? I am good at fighters, tips and jokes.']);
+}
 async function goHost(){
   initAudio();netClose();const tok=net.token;net.quick=false;netView('wait','Making a room...');
   const W=['GORILLA','LEMMING','GUITAR','DONUT','COPTER','LASER','HOTDOG','BIGDOG','METEOR','NECK','HALO','BONES'];
@@ -3100,7 +3164,7 @@ $n('puse').onclick=async()=>{
 };
 $n('prof').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'&&e.target===$n('psecret'))$n('puse').click();if(e.key==='Enter'&&e.target===$n('pname'))$n('pdone').click();if(e.key==='Escape')$n('pdone').click();});
 $n('nname').addEventListener('change',e=>{const v=e.target.value.trim();nameNow=cleanName(v);if(v&&nameNow==='Player'&&v.toLowerCase()!=='player')$n('netmsg').textContent='Please pick a different username.';if(nameNow==='Player')nameNow='';e.target.value=nameNow;me_.n=nameNow;profSave();});
-function chatLine(me,text){const d=document.createElement('div'),b=document.createElement('b');d.className=me?'me':'them';b.textContent=(me?myName():rivalName())+':';d.append(b,text);const f=$n('feed');f.append(d);while(f.children.length>4)f.firstChild.remove();setTimeout(()=>d.remove(),7000);}
+function chatLine(me,text){const d=document.createElement('div'),b=document.createElement('b');d.className=me?'me':'them';b.textContent=(me?myName():rivalName())+':';const T=titleOf(me?net.me:1-net.me);if(T){const i=document.createElement('i');i.textContent=T[0]+' ';i.style.cssText='font-size:.8em;font-weight:bold;color:'+T[1];d.append(i);}d.append(b,text);const f=$n('feed');f.append(d);while(f.children.length>4)f.firstChild.remove();setTimeout(()=>d.remove(),7000);}
 function chatOpen(on){$n('chat').style.display=on?'block':'none';$n('mute').textContent=net.muted?'Unmute rival':'Mute rival';for(const k in held)held[k]=false;if(on&&matchMedia('(pointer:fine)').matches)$n('sayin').focus();if(!on){$n('sayin').blur();cv.focus();}}
 function chatReset(){$n('chat').style.display='none';$n('feed').textContent='';$n('sayin').value='';}
 function mayTalk(){const t=nowMs();net.mine=(net.mine||[]).filter(x=>t-x<6000);if(net.mine.length>=5)return false;net.mine.push(t);return true;}
@@ -3121,7 +3185,7 @@ SAY.forEach((t,i)=>{const b=document.createElement('button');if(i<9){const k=doc
 $n('say').onclick=()=>chatOpen($n('chat').style.display!=='block');$n('send').onclick=sayText;$n('chatx').onclick=()=>chatOpen(false);
 $n('sayin').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sayText();}});
 $n('mute').onclick=()=>{net.muted=!net.muted;if(net.muted)for(const d of [...$n('feed').querySelectorAll('.them')])d.remove();chatOpen(false);};
-LSAY.forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>lobSay(t);$n('lobs').append(b);});$n('lobgo').onclick=()=>{if(lobSay($n('lobin').value))$n('lobin').value='';};$n('lobin').addEventListener('keydown',e=>{if(e.key==='Escape')return;e.stopPropagation();if(e.key==='Enter')$n('lobgo').click();});$n('nt').onclick=testNet;$n('nl').onclick=()=>$n('lob').scrollIntoView({behavior:'smooth',block:'end'});$n('nq').onclick=goQuick;$n('nh').onclick=goHost;$n('nj').onclick=goJoin;$n('nb').onclick=()=>{netClose();mode='menu';SFX.back();};$n('nc').onclick=()=>{openOnline();SFX.back();};
+lobTab(false);$n('lta').onclick=()=>lobTab(false);$n('ltt').onclick=()=>lobTab(true);$n('lobgo').onclick=()=>{if((lob.tab?tomoAsk:lobSay)($n('lobin').value))$n('lobin').value='';};$n('lobin').addEventListener('keydown',e=>{if(e.key==='Escape')return;e.stopPropagation();if(e.key==='Enter')$n('lobgo').click();});$n('nt').onclick=testNet;$n('nl').onclick=()=>$n('lob').scrollIntoView({behavior:'smooth',block:'end'});$n('nq').onclick=goQuick;$n('nh').onclick=goHost;$n('nj').onclick=goJoin;$n('nb').onclick=()=>{netClose();mode='menu';SFX.back();};$n('nc').onclick=()=>{openOnline();SFX.back();};
 $n('netin').addEventListener('keydown',e=>{if(e.key==='Enter')goJoin();});$n('leave').onclick=netLeave;
 
 // ---------- loop: fixed 60 steps a second, so speed is the same on every screen ----------
