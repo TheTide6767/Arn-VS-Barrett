@@ -31,7 +31,7 @@ Accounts are optional. Guests save on their own device; players with an account 
 
 ## Friends, messages and trades
 
-Accounts can add each other as friends, and only friends who both agreed can message. Messages are erased after 30 days, links and phone numbers are refused, and anyone can block or report. The owner of the game can read messages. Accounts with 10 finished matches can trade skins. The server makes the swap, and both sides have to agree. The shop shows how many of each skin exist across all accounts.
+Accounts can add each other as friends, and only friends who both agreed can message. Friends can see when each other is online and invite each other to a fight. Messages are erased after 30 days, links and phone numbers are refused, and anyone can block or report. The owner of the game can read messages. Accounts with 10 finished matches can trade skins. The server makes the swap, and both sides have to agree. The shop shows how many of each skin exist across all accounts.
 
 ## The Tower
 

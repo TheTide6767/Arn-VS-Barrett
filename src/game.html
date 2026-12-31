@@ -47,6 +47,7 @@
   #soc .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#soc .offer{padding:8px 10px;border-radius:10px;background:#16243c;flex:none}#soc .sk{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}#soc .sk .one{width:86px;min-height:0;padding:3px;border:2px solid;border-radius:8px;background:#0a1220;text-align:center}#soc .sk img{display:block;width:100%;aspect-ratio:120/132;border-radius:5px;background:#060d18}#soc .sk small{display:block;font:bold 11px/1.15 Arial,sans-serif;overflow-wrap:anywhere}#soc .sk .on{background:#6cc4ff55;box-shadow:0 0 0 3px #6cc4ff}#soc .foot{position:sticky;bottom:0;background:#0c1626;padding-top:6px}#soc .foot .go{flex:1}
   #tow{display:none;position:fixed;inset:0;align-items:center;justify-content:center;background:#07040acc;color:#fff;font:15px/1.35 Arial,sans-serif;z-index:7;touch-action:manipulation}#tow .box{box-sizing:border-box;display:flex;flex-direction:column;gap:6px;width:min(94vw,520px);max-height:calc(var(--vh) - 12px);background:#201208;border:3px solid #ffb020;border-radius:14px;padding:10px 16px}#tow h2{margin:0;font:italic 30px Impact,sans-serif;color:#ffd34d;text-align:center}#tow p{margin:0;color:#e0cdb8;font-size:14px}#towbest{font:italic 21px Impact,sans-serif;color:#8dff7a;text-align:center}#towguest{color:#c8b098}
   #tow .row{display:flex;gap:8px;flex:none}#tow button{flex:1;min-height:42px;border:0;border-radius:8px;background:#4a3018;color:#fff;font:italic 18px Impact,sans-serif;cursor:pointer}#tow button.on{box-shadow:inset 0 0 0 3px #ffb020}#tow button.go{flex:2;background:#ffb020;color:#1a0a02}#towlist{flex:1 1 200px;min-height:60px;overflow:auto;display:flex;flex-direction:column;gap:4px}#tow .tr{display:flex;align-items:center;gap:10px;flex:none;padding:4px 12px;border-radius:8px;background:#33200e}#tow .tr.me{background:#6a4a10}#tow .pl{width:26px;color:#ffb020}#tow .nm{flex:1}#tow .tr canvas{width:32px;height:32px;border-radius:50%}
+  #inv{display:none;position:fixed;left:50%;top:calc(var(--t) + 8px);transform:translateX(-50%);z-index:10;align-items:center;gap:10px;box-sizing:border-box;max-width:96vw;padding:10px 14px;border:3px solid #ffd34d;border-radius:16px;background:#2a1408;color:#fff;box-shadow:0 0 30px #ffb02088;animation:invp 1s infinite alternate}@keyframes invp{to{box-shadow:0 0 46px #ffb020}}#inv b{font:italic 21px Impact,sans-serif}#inv small{display:block;color:#e8cdb0;font:13px Arial,sans-serif}#inv button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#4a2f45;color:#fff;font:italic 20px Impact,sans-serif;cursor:pointer}#inv #invy{background:#ffb020;color:#1a0a12}#soc .row_ b small{display:block;color:#8a9ab0;font:12px Arial,sans-serif}#soc .row_ b small.on{color:#8dff7a}
   #toast{position:fixed;left:50%;top:calc(var(--t) + 8px);z-index:9;transform:translate(-50%,-90px);visibility:hidden;padding:9px 20px;border:2px solid #6cc4ff;border-radius:24px;background:#0c1c30;color:#fff;font:italic 19px Impact,sans-serif;white-space:nowrap;cursor:pointer}#toast.go{animation:toast 5s both}@keyframes toast{0%{visibility:visible;transform:translate(-50%,-90px)}7%,92%{visibility:visible;transform:translate(-50%,0)}100%{visibility:hidden;transform:translate(-50%,-90px)}}
   #shop #ssell{min-height:36px;padding:2px 14px;font-size:16px;background:#ffb020;color:#1a0a12}
   #sworld{margin:0 0 10px;color:#ffd34d;font:italic 20px Impact,sans-serif;text-align:center}#shop .wc{display:block;font:normal 12px Arial,sans-serif;color:#b8a8d0}
@@ -102,11 +103,12 @@
 <button id="me" aria-label="Your profile"><span id="mface"></span><span><span id="mname"></span><br><small id="mlvl"></small></span></button>
 <div id="dock"><button id="sb" aria-label="Shop"><i>🛒</i><span>SHOP</span><span id="sbc" style="color:#ffd34d"></span></button>
 <button id="qb" aria-label="Quests"><i>🎯</i><span>QUESTS</span><span id="qbc" style="color:#8dff7a"></span></button>
-<button id="fb" aria-label="Friends and trades"><i>👥</i><span>FRIENDS</span><span id="fbc" style="display:none"></span></button></div>
+<button id="fb" aria-label="Friends and trades"><i>👥</i><span>FRIENDS</span><span id="fbo" style="color:#8dff7a"></span><span id="fbc" style="display:none"></span></button></div>
 <div id="quests"><div class="box"><h2>Quests</h2><h3>Today <small id="qdt"></small></h3><div id="qday"></div><h3>This week <small id="qwt"></small></h3><div id="qweek"></div><p id="qpay"></p><button id="qx">Close</button></div></div>
 <button id="wb" style="display:none" aria-label="Watch a live match"><i></i><span>WATCH LIVE</span><span id="wbn"></span></button>
 <div id="soc"><div class="box"><div class="row" id="soct"><button id="stf">Friends</button><button id="stt">Trades</button><button id="socx" aria-label="Close">Close</button></div><small id="socm" aria-live="polite"></small><div id="socb"></div></div></div>
 <div id="tow"><div class="box"><h2>The Tower</h2><p>One life. Your health carries over and heals a little each floor. Enemies get tougher, and <b>Arn</b> is the boss of every 10th floor. 25 coins a floor, 250 for beating Arn.</p><div id="towbest"></div><div class="row"><button id="tww">This week</button><button id="twe">All time</button></div><div id="towlist"></div><small id="towguest">Log in to get your name on the board. Guests can still climb and earn coins.</small><div class="row"><button id="towx">Back</button><button id="towgo" class="go">Start climbing</button></div></div></div>
+<div id="inv" role="alert"><div><b id="invt"></b><small id="invs"></small></div><button id="invy">Fight!</button><button id="invn">No</button></div>
 <button id="toast" aria-live="polite"></button><div id="ping" role="status"></div>
 <div id="shop"><div class="in"><div class="top"><h2>Shop</h2><span><span class="coin"></span><span id="scoins"></span></span><button id="sx">Back</button></div><h3>Mystic skins</h3><div id="smyst"></div>
   <div id="sbuy"><button id="sopen">Open a crate: 1,000</button><div id="sodds"></div></div><div id="snote" aria-live="polite"></div>
@@ -3891,7 +3893,7 @@ const acct={on:null,busy:false,look:0,mode:'in',ws:null,wait:4000};
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}},lsSet=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 async function srv(path,body,tok){
   const h={apikey:SRVKEY,'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;const c=new AbortController(),k=setTimeout(()=>c.abort(),15000);
-  try{const r=await fetch(SRV+path,{method:'POST',headers:h,body:JSON.stringify(body||{}),signal:c.signal}),t=await r.text();let j=null;try{j=t?JSON.parse(t):null;}catch(e){}return {ok:r.ok,s:r.status,j};}catch(e){return {ok:false,s:0,j:null};}finally{clearTimeout(k);}
+  try{const r=await fetch(SRV+path,{method:'POST',headers:h,body:JSON.stringify(body||{}),signal:c.signal,keepalive:true}),t=await r.text();let j=null;try{j=t?JSON.parse(t):null;}catch(e){}return {ok:r.ok,s:r.status,j};}catch(e){return {ok:false,s:0,j:null};}finally{clearTimeout(k);}
 }
 function accKeep(j){acct.on={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};lsSet('avb-acc',acct.on);newsJoin();}
 let accFresh_=null;
@@ -3922,7 +3924,7 @@ async function accCrate(){
 }
 async function accLoad(){const r=await rpc('my_player');if(r.ok&&r.j)accApply(r.j);return r;}
 function accOut(){                                    // back to the guest profile that lives on this device
-  newsLeave();acct.on=null;soc.d=null;if(soc.on)socClose();socBadge();clearTimeout(acct.look);acct.look=0;lsSet('avb-acc',null);lsSet('avb-me-acc',null);const o=lsGet('avb-me');me_=o?profClean(o):{...PROF,u:{},own:[],eq:{}};nameNow=me_.n;$n('nname').value=nameNow;$n('pname').value=me_.n;profShow();accShow();if(shop.on)shopDraw();
+  newsLeave();if(acct.on&&acct.on.at)srv('/rest/v1/rpc/here',{p_doing:'off'},acct.on.at);acct.on=null;hereOff();soc.d=null;if(soc.on)socClose();socBadge();clearTimeout(acct.look);acct.look=0;lsSet('avb-acc',null);lsSet('avb-me-acc',null);const o=lsGet('avb-me');me_=o?profClean(o):{...PROF,u:{},own:[],eq:{}};nameNow=me_.n;$n('nname').value=nameNow;$n('pname').value=me_.n;profShow();accShow();if(shop.on)shopDraw();
 }
 function accSay(t,bad){const e=$n('amsg');e.textContent=t;e.style.color=bad?'#ff8a8a':'#8dff7a';}
 function accShow(){
@@ -3980,7 +3982,7 @@ function socDraw(){
     const add=el_('div','row'),i=el_('input');i.placeholder='Friend\'s username';i.maxLength=12;i.autocapitalize='off';i.spellcheck=false;i.autocomplete='off';i.setAttribute('aria-label','Friend\'s username');const go=async()=>{const n=i.value.trim();if(!n)return;if(await socDo(n,'add','Request sent to '+n+'!'))i.value='';};i.onkeydown=e=>{if(e.key==='Enter')go();};add.append(i,btn_('Add',go,'go'));B.push(add);
     if(d.asks.length)B.push(el_('h3','','Wants to be friends'),...d.asks.map(a=>row(a.n,a.f,btn_('Accept',()=>socDo(a.n,'accept','You and '+a.n+' are friends!'),'go'),btn_('No',()=>socDo(a.n,'remove','Request removed.')),btn_('Block',()=>socDo(a.n,'block',a.n+' is blocked.')))));
     B.push(el_('h3','','Friends'));if(!d.friends.length)B.push(el_('p','','No friends yet. Add someone by username. You can message once they accept.'));
-    B.push(...d.friends.map(f=>{const m=btn_(f.new?'Message ('+f.new+')':'Message',()=>dmOpen(f.n),f.new?'go':'');return row(f.n,f.f,m,btn_('Trade',()=>tradeOpen(f.n)));}));
+    B.push(...[...d.friends].sort((a,z)=>!!here.on[z.n]-!!here.on[a.n]).map(f=>{const o=here.on[f.n],m=btn_(f.new?'Message ('+f.new+')':'Message',()=>dmOpen(f.n),f.new?'go':'');const e=row(f.n,f.f,...(o&&o!=='fight'?[btn_('Invite',()=>invSend(f.n),'inv go')]:[]),m,btn_('Trade',()=>tradeOpen(f.n)));e.querySelector('b').append(el_('small',o?'on':'',o?'\u25cf '+DOING[o]:'Offline'));return e;}));
     if(d.sent.length)B.push(el_('h3','','Waiting for a yes'),...d.sent.map(n=>row(n,'',btn_('Cancel',()=>socDo(n,'remove','Canceled.')))));
     if(d.blocked.length)B.push(el_('h3','','Blocked'),...d.blocked.map(n=>row(n,'',btn_('Unblock',()=>socDo(n,'unblock','Unblocked.')))));
   }else if(v==='dm'){
@@ -4012,7 +4014,8 @@ const NEWS={dm:n=>n+' sent you a message',ask:n=>n+' wants to be friends',friend
 function newsJoin(){if(!acct.on||!acct.send)return;let id='';try{id=JSON.parse(atob(acct.on.at.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub;}catch(e){return;}const t='realtime:user:'+id;if(acct.topic===t)return acct.send(t,'access_token',{access_token:acct.on.at});newsLeave();acct.topic=t;acct.send(t,'phx_join',{access_token:acct.on.at,config:{private:true,broadcast:{ack:false,self:false},presence:{key:''},postgres_changes:[]}});}
 function newsLeave(){if(acct.topic&&acct.send)acct.send(acct.topic,'phx_leave',{});acct.topic='';}
 function newsGot(p){
-  if(!p||!Object.hasOwn(NEWS,p.t))return;const n=String(p.n).slice(0,12);if(p.t==='traded')accLoad();socLoad();if(soc.on&&soc.view==='dm'&&soc.who===n&&p.t==='dm')return dmLoad(n);if(/^(fight|intro|ko|finisher|roundover|cut|victory|crate)$/.test(mode))return;
+  if(p&&p.t==='invite')return invGot(p,String(p.n).slice(0,12));if(p&&p.t==='nope'){if(here.to===p.n&&here.tok===net.token&&!net.conn&&mode==='online'){here.to='';openOnline(p.n+' said no this time.');}return;}
+  if(!p||!Object.hasOwn(NEWS,p.t))return;const n=String(p.n).slice(0,12);if(p.t==='friend')setTimeout(hereSay,600);if(p.t==='traded')accLoad();socLoad();if(soc.on&&soc.view==='dm'&&soc.who===n&&p.t==='dm')return dmLoad(n);if(/^(fight|intro|ko|finisher|roundover|cut|victory|crate)$/.test(mode))return;
   const b=$n('toast');b.textContent=NEWS[p.t](n);b.onclick=()=>{b.classList.remove('go');if(mode==='menu'){if(shop.on)shopClose();socOpen(p.t==='trade'||p.t==='traded'?'trades':'friends');if(p.t==='dm')dmOpen(n);}};b.classList.remove('go');void b.offsetWidth;b.classList.add('go');SFX.blip();
 }
 // ============================== the Tower: one life, endless floors, and Arn waiting on every tenth. Your health follows you up
@@ -4042,6 +4045,33 @@ function towerEnd(w){
 function towerNext(){if(mode==='roundover')return towerFloor(tower.floor+1);tower=null;mode='menu';TOW.tab='week';towerOpen();}
 $n('towx').onclick=towerClose;$n('towgo').onclick=towerStart;$n('tww').onclick=()=>{TOW.tab='week';SFX.move();towerDraw();};$n('twe').onclick=()=>{TOW.tab='ever';SFX.move();towerDraw();};
 setInterval(()=>{if(acct.on&&acct.on.exp<Date.now()+6e5)accFresh();},6e4);
+// ----- who is on, and inviting them to a fight. Only friends see each other here
+const DOING={menu:'Online',solo:'Playing solo',fight:'In a match',watch:'Watching a match'},here={at:-9e9,said:'',on:{},told:{},first:true,busy:false};
+const doingNow=()=>document.hidden?'off':net.watch?'watch':net.on?'fight':/^(menu|online|help)$/.test(mode)?'menu':'solo';
+async function hereSay(){
+  if(!acct.on||here.busy)return;here.busy=true;here.at=nowMs();const d=here.said=doingNow(),r=await rpc('here',{p_doing:d});here.busy=false;if(!r.ok||!r.j||!acct.on)return;
+  const was=here.on;here.on=r.j;if(!here.first)for(const n of Object.keys(r.j))if(!was[n]&&nowMs()-(here.told[n]||-9e9)>6e5){here.told[n]=nowMs();if(!net.on&&mode==='menu')toastSay(n+' is online!',()=>socOpen('friends'));}
+  if(here.first)for(const n of Object.keys(r.j))here.told[n]=nowMs();here.first=false;hereShow();if(soc.on&&soc.view==='friends'&&document.activeElement.tagName!=='INPUT'&&JSON.stringify(was)!==JSON.stringify(r.j))socDraw();
+}
+function hereShow(){const n=acct.on?Object.keys(here.on).length:0;$n('fbo').textContent=n?n+' online':'';}
+function hereOff(){here.on={};here.first=true;here.said='';hereShow();invHide();}
+setInterval(()=>{if(acct.on&&(nowMs()-here.at>45000||doingNow()!==here.said&&nowMs()-here.at>2500))hereSay();},1500);
+document.addEventListener('visibilitychange',()=>{if(acct.on){here.busy=false;hereSay();}});
+function toastSay(t,go){const b=$n('toast');b.textContent=t;b.onclick=()=>{b.classList.remove('go');if(mode==='menu'){if(shop.on)shopClose();go();}};b.classList.remove('go');void b.offsetWidth;b.classList.add('go');SFX.blip();}
+async function invSend(n){                            // waits at a one-time address and tells only that friend where it is
+  if(here.inviting)return;here.inviting=true;initAudio();socClose();netClose();const tok=net.token,k=rid(16);net.quick=true;netView('wait','Inviting '+n+'...');here.to='';
+  try{const p=await makePeer(ROOM+k);if(tok!==net.token)return p.destroy();net.peer=p;hostOn(p,tok);const r=await rpc('invite',{p_name:n,p_room:k,p_v:BUILD}),w=socErr(r);if(tok!==net.token||net.conn)return;if(w)return openOnline(w);
+    here.to=n;here.tok=tok;$n('netmsg').textContent='Waiting for '+n+' to accept...';setTimeout(()=>{if(tok===net.token&&!net.conn&&!p.taken)openOnline(n+' did not answer.');},33000);
+  }catch(e){if(tok===net.token)openOnline(netWhy(e));}finally{here.inviting=false;}
+}
+let inv=null;function invHide(){inv=null;$n('inv').style.display='none';}
+function invGot(p,n){
+  if(typeof p.k!=='string'||!/^[a-z0-9]{16}$/.test(p.k)||inv)return;if(net.on&&!net.watch||mode==='crate')return void rpc('invite_no',{p_name:n});
+  if(p.v!==BUILD)return toastSay(n+' invited you, but your games are different versions. Refresh the page!',()=>location.reload());
+  const q=inv={n,k:p.k};$n('invt').textContent=n+' invites you to a fight!';$n('invs').textContent=tower?'You will leave this climb. Cleared floors are saved.':doingNow()==='solo'?'You will leave this match.':'';$n('inv').style.display='flex';SFX.stinger();buzz(80);setTimeout(()=>{if(inv===q)invHide();},30000);
+}
+$n('invy').onclick=()=>{const q=inv;if(!q)return;invHide();if(soc.on)socClose();if(shop.on)shopClose();if(TOW.on)towerClose();for(const i of ['quests','prof','acc'])$n(i).style.display='none';tower=null;parts=[];texts=[];fx=[];fin=null;ultT=0;cut=null;vic=null;mode='menu';goJoin(q.k,q.n);};
+$n('invn').onclick=()=>{const q=inv;if(!q)return;invHide();SFX.back();rpc('invite_no',{p_name:q.n});};
 $n('fb').onclick=()=>socOpen();$n('socx').onclick=socClose;$n('stf').onclick=()=>{soc.view='friends';socSay('');SFX.move();socDraw();socLoad();};$n('stt').onclick=()=>{soc.view='trades';socSay('');SFX.move();socDraw();socLoad();};$n('soc').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')socClose();});
 $n('qb').onclick=questOpen;$n('qx').onclick=questClose;$n('sb').onclick=()=>{initAudio();SFX.pick();shopOpen();};$n('sx').onclick=shopClose;$n('sopen').onclick=()=>openCrate();$n('me').onclick=profOpen;$n('pdone').onclick=()=>{if(acct.on){$n('prof').style.display='none';cv.focus();return;}const v=$n('pname').value.trim(),n=cleanName(v);if(v&&n==='Player'&&v.toLowerCase()!=='player'){$n('pmsg').textContent='Please pick a different username.';return;}me_.n=v?n:'';if(me_.n==='Player')me_.n='';nameNow=me_.n;$n('nname').value=nameNow;$n('prof').style.display='none';profSave();cv.focus();};
 $n('psave').onclick=async()=>{const c=profCode();try{await navigator.clipboard.writeText(c);$n('pmsg').textContent='Copied! Keep it somewhere safe, like your notes.';}catch(e){$n('pcode').style.display='block';$n('pcode').value=c;$n('pcode').select();$n('pmsg').textContent='Copy the code above and keep it somewhere safe.';}};
