@@ -13,9 +13,9 @@ main{max-width:1040px;margin:0 auto}h1{margin:4px 0 2px;text-align:center;font:i
 @media(max-width:560px){.tag{flex-basis:50px;font-size:27px}.tag.long{font-size:12px}.row{min-height:76px}.c{width:64px;height:64px}.c span{font-size:7.5px}}
 </style></head><body><main><h1>TIER LIST</h1><p>Drag the fighters around, or tap one and then tap a row. Tap a letter to rename it.</p>
 <div id="rows"></div><div id="pool"></div><p id="say" aria-live="polite"></p>
-<div class="b"><button class="go" id="save">Save as picture</button><button id="win">Rank by win rate</button><button id="clear">Clear</button><a href="../">Play the game</a></div></main>
+<div class="b"><button class="go" id="save">Save as picture</button><button id="clear">Clear</button><a href="../">Play the game</a></div></main>
 <script>
-const F=[["b","BARRETT","#4fc3ff"],["j","JOHN","#ffa02e"],["c","COOP COOP","#7be86a"],["r","BRIT","#ff6fb5"],["a","ARN","#ff4848"],["l","LUKE","#3fe0cc"],["g","BLUE GIGABART","#6f9bff"],["m","THE LEMMINGS","#6cc4ff"],["t","CARTER","#c6dc6a"],["z","THE GLAZER","#ffcf8a"],["s","JIMMY & DOG","#ffe2a0"],["n","CANNON","#ffe98a"],["o","GOBERT","#ffd84a"],["x","ROSS","#d3bcff"],["h","NOAH","#ffb03a"],["d","TOMO","#6ff0e0"],["k","CALEB","#ffe07a"],["e","ARMLESS CAT","#ffb65a"],["q","BLACK SANTA","#ff8a7a"],["f","FLETCH","#b9c9ff"]],START=[['S','#ff7a7a','gjafr'],['A','#ffb86a','bcnq'],['B','#ffe06a','hzes'],['C','#9be86a','lmtd'],['D','#6ac8ff','oxk']];      // the win rates of the computer playing itself, December 31
+const F=[["b","BARRETT","#4fc3ff"],["j","JOHN","#ffa02e"],["c","COOP COOP","#7be86a"],["r","BRIT","#ff6fb5"],["a","ARN","#ff4848"],["l","LUKE","#3fe0cc"],["g","BLUE GIGABART","#6f9bff"],["m","THE LEMMINGS","#6cc4ff"],["t","CARTER","#c6dc6a"],["z","THE GLAZER","#ffcf8a"],["s","JIMMY & DOG","#ffe2a0"],["n","CANNON","#ffe98a"],["o","GOBERT","#ffd84a"],["x","ROSS","#d3bcff"],["h","NOAH","#ffb03a"],["d","TOMO","#6ff0e0"],["k","CALEB","#ffe07a"],["e","ARMLESS CAT","#ffb65a"],["q","BLACK SANTA","#ff8a7a"],["f","FLETCH","#b9c9ff"]],START=[['S','#ff7a7a'],['A','#ffb86a'],['B','#ffe06a'],['C','#9be86a'],['D','#6ac8ff']];
 const $=i=>document.getElementById(i),KEY='avb-tiers',cards={};let sel=null;
 const say=t=>{$('say').textContent=t;};
 for(const [id,name,tint] of F){const b=document.createElement('button');b.className='c';b.dataset.id=id;b.style.borderColor=tint;b.setAttribute('aria-label',name);const i=new Image();i.src=id+'.webp';i.alt='';i.draggable=false;const s=document.createElement('span');s.textContent=name;b.append(i,s);cards[id]=b;}
@@ -37,7 +37,6 @@ for(const c of Object.values(cards)){
   c.onpointerup=end;c.onpointercancel=end;c.onkeydown=e=>{const B=boxes(),i=B.indexOf(c.parentNode);if(e.key==='ArrowUp'&&i>0)B[i-1].append(c);else if(e.key==='ArrowDown'&&i<B.length-1)B[i+1].append(c);else if(e.key==='ArrowLeft'&&c.previousSibling)c.previousSibling.before(c);else if(e.key==='ArrowRight'&&c.nextSibling)c.nextSibling.after(c);else return;e.preventDefault();c.focus();keep();};
 }
 document.addEventListener('click',e=>{if(!sel||e.target.closest('.c'))return;const r=e.target.closest('.in,#pool');if(r){r.append(sel);keep();}pick(null);});
-$('win').onclick=()=>{pick(null);put(START.map(s=>s[2]),START.map(s=>s[0]));keep();say('Ranked by how often they win when the computer plays both sides.');};
 $('clear').onclick=()=>{pick(null);put([],null);keep();say('All cleared. Rank them yourself!');};
 function picture(){
   const T=112,S=96,G=6,W=940,per=Math.floor((W-T-G)/(S+G)),R=rows().map(r=>({t:r.firstChild.textContent.trim(),c:r.firstChild.style.background,l:[...ids(r.lastChild)]})),hs=R.map(r=>Math.max(1,Math.ceil(r.l.length/per))*(S+G)+G),H=112+hs.reduce((a,b)=>a+b+6,0)+8,o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');
@@ -46,5 +45,5 @@ function picture(){
 }
 $('save').onclick=()=>picture().toBlob(async b=>{const f=new File([b],'arn-vs-barrett-tier-list.png',{type:'image/png'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return;}catch(e){if(e.name==='AbortError')return;}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);say('Saved! Check your downloads.');});
 let old=null;try{old=JSON.parse(localStorage.getItem(KEY));}catch(e){}
-if(old&&Array.isArray(old.l)&&old.l.length===START.length&&old.l.every(x=>typeof x==='string'))put(old.l,Array.isArray(old.n)?old.n.map(x=>String(x).slice(0,16)):null);else put(START.map(s=>s[2]),null);
+if(old&&Array.isArray(old.l)&&old.l.length===START.length&&old.l.every(x=>typeof x==='string'))put(old.l,Array.isArray(old.n)?old.n.map(x=>String(x).slice(0,16)):null);else put([],null);
 </script></body></html>
