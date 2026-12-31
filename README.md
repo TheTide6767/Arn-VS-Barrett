@@ -53,6 +53,8 @@ Usernames are optional. Players can send ready-made messages or type. Messages a
 
 The two devices connect straight to each other, so each one can see the other's internet address. Some school and work networks block this.
 
+Quick matches and challenges can be watched live by anyone in the lobby. The lobby passes on the fighters' button presses, so viewers never connect to the fighters. Private rooms cannot be watched.
+
 ## Change the game
 
 - `src/game.html`: the game code. Edit this one, not `index.html`.
