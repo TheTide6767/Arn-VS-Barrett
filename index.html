@@ -1716,15 +1716,20 @@ function drawQuiz(f){                                 // the board everybody wat
   for(let q=0;q<8;q++){const v=Q.res[q];ctx.fillStyle=v===undefined?'#33385a':v?'#8dff7a':'#ff4a3a';ctx.beginPath();ctx.arc(cx-77+q*22,132,7,0,TAU);ctx.fill();}
   if(t-Q.t0<52)label(mine?'PLAY THE NOTES!':'POP QUIZ!',cx,236,28,frame%14<7?'#ffd34d':'#fff');ctx.restore();
 }
-function fletchFace(g,mood){                         // drawn in code: a shiny head, big glasses, a grey beard and no patience at all
+function fletchFace(g,mood){                         // drawn in code: a shiny head, big glasses, a lot of wrinkles and no patience at all
   const I='#0b0710',hurt=mood==='hurt',yell=mood==='yell';g.lineJoin=g.lineCap='round';g.strokeStyle=I;g.lineWidth=7;
   g.fillStyle=yell?'#d8765e':'#d9987a';for(const x of [40,260]){g.beginPath();g.ellipse(x,180,18,28,0,0,TAU);g.fill();g.stroke();}
   g.fillStyle='#9a9ca6';for(const q of [-1,1]){g.beginPath();g.moveTo(150+q*100,176);g.quadraticCurveTo(150+q*122,140,150+q*102,104);g.quadraticCurveTo(150+q*92,136,150+q*92,176);g.closePath();g.fill();g.stroke();}
-  const k=g.createRadialGradient(120,80,20,150,160,170);k.addColorStop(0,yell?'#ff9d84':'#f6c6aa');k.addColorStop(1,yell?'#d0523e':'#d9987a');g.fillStyle=k;g.beginPath();g.moveTo(50,160);g.bezierCurveTo(44,20,256,20,250,160);g.bezierCurveTo(254,236,222,316,150,320);g.bezierCurveTo(78,316,46,236,50,160);g.closePath();g.fill();g.stroke();
+  const k=g.createRadialGradient(120,80,20,150,160,170);k.addColorStop(0,yell?'#ff9d84':'#f6c6aa');k.addColorStop(1,yell?'#d0523e':'#d9987a');g.fillStyle=k;g.beginPath();g.moveTo(50,160);g.bezierCurveTo(44,20,256,20,250,160);g.bezierCurveTo(258,214,262,262,240,284);g.bezierCurveTo(226,302,204,300,192,310);g.bezierCurveTo(178,338,122,338,108,310);g.bezierCurveTo(96,300,74,302,60,284);g.bezierCurveTo(38,262,42,214,50,160);g.closePath();g.fill();g.stroke();
   g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.ellipse(112,72,26,12,-.5,0,TAU);g.fill();g.strokeStyle='rgba(120,50,36,.65)';g.lineWidth=5;for(const y of [96,112]){g.beginPath();g.moveTo(104,y);g.quadraticCurveTo(150,y-9,196,y);g.stroke();}
   if(yell){g.strokeStyle='#a83226';g.lineWidth=5;g.beginPath();g.moveTo(208,62);g.lineTo(218,78);g.lineTo(210,90);g.lineTo(222,106);g.stroke();}
-  g.strokeStyle=I;g.lineWidth=6;g.fillStyle='#a6a8b2';g.beginPath();g.moveTo(62,222);g.quadraticCurveTo(104,228,150,226);g.quadraticCurveTo(196,228,238,222);g.bezierCurveTo(238,290,204,336,150,338);g.bezierCurveTo(96,336,62,290,62,222);g.closePath();g.fill();g.stroke();g.strokeStyle='#7c7e8a';g.lineWidth=4;for(const x of [92,116,184,208]){g.beginPath();g.moveTo(x,286);g.lineTo(x+(150-x)*.16,312);g.stroke();}
-  g.strokeStyle=I;g.lineWidth=6;if(yell){g.fillStyle='#4a0d14';g.beginPath();g.ellipse(150,268,46,40,0,0,TAU);g.fill();g.stroke();g.fillStyle='#fff';g.beginPath();g.rect(118,234,64,12);g.fill();g.stroke();g.fillStyle='#e0606a';g.beginPath();g.ellipse(150,292,25,11,0,0,TAU);g.fill();}else{g.fillStyle='#d9987a';g.beginPath();g.ellipse(150,260,42,16,0,0,TAU);g.fill();g.beginPath();if(hurt)for(let i=0;i<6;i++)g.lineTo(122+i*11,260+(i%2?6:-6));else{g.moveTo(118,266);g.quadraticCurveTo(150,250,182,266);}g.stroke();}
+  // the folds: forehead, crow's feet, cheeks, jowls and chin
+  const L=(w,c,p)=>{g.strokeStyle=c;g.lineWidth=w;for(const [x1,y1,qx,qy,x2,y2] of p)for(const m of [1,-1]){const X=x=>m>0?x:300-x;g.beginPath();g.moveTo(X(x1),y1);g.quadraticCurveTo(X(qx),qy,X(x2),y2);g.stroke();}},dk=yell?'rgba(120,22,16,.85)':'rgba(128,62,44,.8)',lt=yell?'rgba(255,180,150,.55)':'rgba(255,226,206,.6)';
+  g.fillStyle=yell?'rgba(140,24,18,.28)':'rgba(150,80,58,.26)';for(const q of [-1,1]){g.beginPath();g.ellipse(150+q*66,270,19,19,q*.4,0,TAU);g.fill();}
+  L(5.5,dk,[[110,206,82,228,92,262],[92,262,90,282,104,296],[70,206,58,232,66,262],[126,300,150,290,150,290]]);L(3,lt,[[116,210,89,230,98,260],[76,210,65,233,72,258]]);
+  L(4,dk,[[84,204,102,214,122,204],[88,213,104,222,119,212],[52,150,60,154,66,162],[51,166,59,168,66,172],[54,184,60,181,67,180],[84,240,78,252,82,266],[118,318,134,326,150,327]]);
+  L(5,dk,[[96,78,124,68,150,72]]);L(4,dk,[[138,142,142,150,140,160],[132,136,134,144,131,152]]);
+  g.strokeStyle=I;g.lineWidth=6;if(yell){g.fillStyle='#4a0d14';g.beginPath();g.ellipse(150,268,46,40,0,0,TAU);g.fill();g.stroke();g.fillStyle='#fff';g.beginPath();g.rect(118,234,64,12);g.fill();g.stroke();g.fillStyle='#e0606a';g.beginPath();g.ellipse(150,292,25,11,0,0,TAU);g.fill();}else{g.strokeStyle=I;g.beginPath();if(hurt)for(let i=0;i<6;i++)g.lineTo(122+i*11,260+(i%2?6:-6));else{g.moveTo(118,266);g.quadraticCurveTo(150,250,182,266);}g.stroke();}
   g.fillStyle=yell?'#d0523e':'#dfa084';g.beginPath();g.moveTo(138,176);g.quadraticCurveTo(122,216,136,222);g.quadraticCurveTo(150,230,164,222);g.quadraticCurveTo(178,216,162,176);g.fill();g.beginPath();g.moveTo(134,220);g.quadraticCurveTo(150,231,166,220);g.stroke();
   for(const q of [-1,1]){const x=150+q*47,y=168;g.fillStyle='rgba(236,244,255,.93)';g.strokeStyle='#17181f';g.lineWidth=11;g.beginPath();g.roundRect(x-36,y-27,72,54,17);g.fill();g.stroke();g.strokeStyle=I;if(hurt){g.lineWidth=7;g.beginPath();g.moveTo(x-12,y-12);g.lineTo(x+12,y+12);g.moveTo(x+12,y-12);g.lineTo(x-12,y+12);g.stroke();}else{g.fillStyle='#fff';g.lineWidth=3;g.beginPath();g.ellipse(x,y+2,20,yell?19:13,0,0,TAU);g.fill();g.stroke();g.fillStyle='#26405e';g.beginPath();g.arc(x+3,y+3,yell?6:8,0,TAU);g.fill();g.fillStyle='#000';g.beginPath();g.arc(x+3,y+3,3.6,0,TAU);g.fill();}
     g.strokeStyle='#17181f';g.lineWidth=19;g.beginPath();g.moveTo(x-q*32,y-(hurt?40:20));g.lineTo(x+q*34,y-(hurt?28:yell?56:46));g.stroke();g.strokeStyle='#8a8c98';g.lineWidth=11;g.stroke();}
@@ -3256,7 +3261,7 @@ function drawScene(){
 // ---------- online play ----------
 // Both players run the same match and only exchange button presses (lockstep), plus usernames and chat lines.
 // PeerJS introduces the two devices to each other; after that they talk directly.
-const BUILD='679b7d3a', ROOM='arnvsbarrett-room-', QUICK='arnvsbarrett-quick-'+BUILD+'-', SLOTS=6;
+const BUILD='4d9fbd15', ROOM='arnvsbarrett-room-', QUICK='arnvsbarrett-quick-'+BUILD+'-', SLOTS=6;
 const BIT={left:1,right:2,down:4,up:8,punch:16,kick:32,special:64,sig:128,start:256,sin:512};
 const net={on:false,live:false,me:0,peer:null,conn:null,token:0,pend:0,rtt:80,delay:3,game:0,heard:0,stall:0,again:[false,false],leaveAt:-9e9};
 const $n=id=>document.getElementById(id), nowMs=()=>performance.now(), local=()=>net.on&&!net.watch?net.me:0;
