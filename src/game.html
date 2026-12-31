@@ -30,6 +30,9 @@
   @media (max-height:480px){#net .box{width:min(94vw,560px);padding:8px 16px 10px}#net h2{font-size:22px}#net p{margin:2px 0 6px}#netmenu:not([style*=none]){display:grid!important;grid-template-columns:1fr 1fr;gap:0 8px}#nname,#netmenu small{grid-column:1/3}#net button,#net input{min-height:42px;margin:3px 0}#net small{margin:3px 0 0;font-size:11px;line-height:1.25;text-align:left}#net .row button{flex-basis:80px}}
   #me{display:none;position:fixed;left:calc(var(--l) + 8px);top:calc(var(--t) + 8px);z-index:3;align-items:center;gap:8px;padding:4px 14px 4px 5px;border:2px solid #ffb020;border-radius:26px;background:#1c0e1dee;color:#fff;font:italic 17px Impact,sans-serif;cursor:pointer;touch-action:manipulation}body.menus #me{display:flex}@media (max-width:760px) and (orientation:landscape){#me{padding:3px 10px 3px 4px;font-size:14px;gap:6px}#me canvas{width:30px!important;height:30px!important}}@media (orientation:portrait){#me{top:auto;bottom:calc(var(--b) + 18px);left:50%;transform:translateX(-50%)}}#me canvas,#pface canvas{width:38px;height:38px;border-radius:50%;background:#3a1c40}#me small{color:#ffd34d;font-size:13px}
   #prof{display:none;position:fixed;inset:0;align-items:center;justify-content:center;background:#07040acc;color:#fff;font:15px/1.4 Arial,sans-serif;z-index:7;touch-action:manipulation}#prof .box{box-sizing:border-box;width:min(94vw,560px);max-height:calc(var(--vh) - 12px);overflow:auto;background:#1c0e1d;border:3px solid #ffb020;border-radius:14px;padding:12px 18px}#prof h2{margin:0 0 6px;font:italic 28px Impact,sans-serif;color:#ffd34d;text-align:center}
+  #acc{display:none;position:fixed;inset:0;align-items:center;justify-content:center;background:#07040aee;color:#fff;font:15px/1.4 Arial,sans-serif;z-index:9;touch-action:manipulation}#acc .box{box-sizing:border-box;width:min(94vw,440px);max-height:calc(var(--vh) - 12px);overflow:auto;background:#1c0e1d;border:3px solid #ffb020;border-radius:14px;padding:12px 18px;text-align:center}#acc h2{margin:0 0 8px;font:italic 28px Impact,sans-serif;color:#ffd34d}
+  #acc input{box-sizing:border-box;width:100%;min-height:42px;margin-bottom:8px;border:2px solid #6b4a63;border-radius:8px;background:#0f0711;color:#fff;font:bold 17px Arial,sans-serif;text-align:center;-webkit-user-select:text;user-select:text}#acc button{min-height:42px;width:100%;margin-top:8px;border:0;border-radius:8px;background:#4a2f45;color:#fff;font:italic 18px Impact,sans-serif;cursor:pointer}#acc button:disabled{opacity:.5}#acc .go{background:#ffb020;color:#1a0a12}#acc .row{display:flex;gap:8px}#acc small{display:block;color:#cbb8c0}#amsg{min-height:20px;margin-top:8px;font-size:14px}
+  #acodet{margin:10px 0 4px;padding:10px;border:2px dashed #ffd34d;border-radius:8px;font:bold 21px monospace;letter-spacing:1px;color:#ffd34d;-webkit-user-select:all;user-select:all}#awho{font:italic 32px Impact,sans-serif}#prof #pacc{width:100%;margin-top:8px;position:static;box-shadow:none}
   #ptitle{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}#prof #ptitle button{min-height:34px;padding:2px 12px;font-size:15px;border:2px solid transparent;background:#2c1432}#prof #ptitle button.on{border-color:#ffd34d}#prof #ptitle button:disabled{opacity:.45;color:#cbb8c0!important;cursor:default}#prof #ptitle small{margin:0;font:11px Arial,sans-serif}
   #sb{display:none;position:fixed;left:calc(var(--l) + 8px);top:calc(var(--t) + 62px);z-index:3;align-items:center;gap:8px;padding:6px 14px;border:2px solid #ff4a7a;border-radius:26px;background:#2a0c24ee;color:#fff;font:italic 19px Impact,sans-serif;cursor:pointer;touch-action:manipulation}body.menus #sb{display:flex}.coin{display:inline-block;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc93a 45%,#b8700a);border:2px solid #7a4a06;box-sizing:border-box;vertical-align:-3px;margin-right:5px}
   @media (max-width:760px) and (orientation:landscape){#sb{top:calc(var(--t) + 48px);padding:3px 11px;font-size:15px}}@media (orientation:portrait){#sb{top:auto;left:50%;transform:translateX(-50%);bottom:calc(var(--b) + 78px)}}
@@ -87,7 +90,14 @@
   <h3 style="color:#ffd34d">Skin database</h3><div id="sbar"><div id="srar"></div><select id="swho" aria-label="Fighter"></select><span id="scount"></span></div><div id="sgrid"></div></div></div>
 <div id="prof"><div class="box"><h2>Your profile</h2><input id="pname" maxlength="12" placeholder="Pick a username" autocomplete="off" spellcheck="false" aria-label="Username"><div id="pface"></div><div id="ptitle"></div><div id="plv"></div><div id="pbar"><i></i></div>
   <div class="row"><input id="psecret" maxlength="40" placeholder="Enter a code" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Secret code"><button id="puse" style="flex:0 0 96px">Redeem</button></div>
-  <div class="row"><button id="psave">Copy backup code</button><button id="pload">Use a backup code</button></div><input id="pcode" style="display:none;font-size:13px" placeholder="Paste your backup code here" autocomplete="off" spellcheck="false" aria-label="Backup code"><small id="pmsg">Only online matches earn points. Saved on this device only: to move it to another phone or computer, copy the backup code and paste it there.</small><button id="pdone" class="go">Done</button></div></div>
+  <button id="pacc" class="go">Log in or sign up</button>
+  <div class="row" id="prow"><button id="psave">Copy backup code</button><button id="pload">Use a backup code</button></div><input id="pcode" style="display:none;font-size:13px" placeholder="Paste your backup code here" autocomplete="off" spellcheck="false" aria-label="Backup code"><small id="pmsg">Only online matches earn points. Saved on this device only: to move it to another phone or computer, copy the backup code and paste it there.</small><button id="pdone" class="go">Done</button></div></div>
+<div id="acc"><div class="box"><h2 id="ah">Log in</h2>
+  <div id="ain"><input id="auser" maxlength="12" placeholder="Username" autocomplete="username" autocapitalize="off" spellcheck="false" aria-label="Username"><input id="arec" maxlength="24" placeholder="Recovery code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Recovery code"><input id="apass" type="password" maxlength="72" placeholder="Password" autocomplete="current-password" aria-label="Password">
+    <small id="anote">Do not use your real name, or a password you use anywhere else. We never ask for your email.</small><button id="ago" class="go">Log in</button><div class="row"><button id="asw">I need an account</button><button id="afo">Forgot password</button></div></div>
+  <div id="acode"><small>Your recovery code. It is the ONLY way back in if you forget your password, and it is shown once.</small><div id="acodet"></div><div class="row"><button id="acopy">Copy</button><button id="aok" class="go">I saved it</button></div></div>
+  <div id="aon"><div id="awho"></div><small>Your coins and skins are saved to your account, so you can log in on any device.</small><div class="row"><button id="aout">Log out</button><button id="adel">Delete account</button></div></div>
+  <small id="amsg" aria-live="polite"></small><button id="ax">Close</button></div></div>
 <div id="net"><div class="box"><h2>Online</h2><div id="lobn">Finding other players...</div><p id="netmsg" aria-live="polite"></p><div id="duel" role="alert"></div>
   <div id="netmenu"><input id="nname" style="width:100%;text-transform:none" maxlength="12" placeholder="Your username" autocomplete="off" spellcheck="false" aria-label="Your username"><button id="nq">Quick match</button><button id="nh">Make a room</button>
     <div class="row"><input id="netin" placeholder="Room code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Room code"><button id="nj">Join</button></div>
@@ -255,7 +265,7 @@ function press(code){
     if(mode==='paused')mode=prevMode; else if(mode==='fight'||mode==='intro'){prevMode=mode;mode='paused';}
   }
 }
-addEventListener('keydown',e=>{ if($n('prof').style.display==='flex')return;if(mode==='crate'){if(/^(Enter|Space|Escape)$/.test(e.code)&&!e.repeat){e.preventDefault();crateTap();}return;}if(shop.on){if(e.code==='Escape')shopClose();return;}if(e.target.tagName==='INPUT'&&mode!=='online'){if(e.code==='Escape')chatOpen(false);return;} if(mode==='online'){if(e.code==='Escape')$n($n('netmenu').style.display==='none'?'nc':'nb').click();return;} if(/^Arrow|Space/.test(e.code)||net.on&&e.code==='KeyT')e.preventDefault(); if(!e.repeat)press(e.code); });
+addEventListener('keydown',e=>{ if($n('prof').style.display==='flex'||$n('acc').style.display==='flex')return;if(mode==='crate'){if(/^(Enter|Space|Escape)$/.test(e.code)&&!e.repeat){e.preventDefault();crateTap();}return;}if(shop.on){if(e.code==='Escape')shopClose();return;}if(e.target.tagName==='INPUT'&&mode!=='online'){if(e.code==='Escape')chatOpen(false);return;} if(mode==='online'){if(e.code==='Escape')$n($n('netmenu').style.display==='none'?'nc':'nb').click();return;} if(/^Arrow|Space/.test(e.code)||net.on&&e.code==='KeyT')e.preventDefault(); if(!e.repeat)press(e.code); });
 addEventListener('keyup',e=>{held[e.code]=false;});
 addEventListener('blur',()=>{for(const k in held)held[k]=false;});
 cv.addEventListener('pointerdown',e=>{
@@ -303,7 +313,7 @@ function touchUi(){                                   // keeps the buttons in st
 }
 // phones: no zooming, no long-press menu, pause when you leave, and wake the sound up again afterwards
 for(const t of ['gesturestart','contextmenu','dblclick'])document.addEventListener(t,e=>{if(e.target.tagName!=='INPUT')e.preventDefault();});
-document.addEventListener('touchmove',e=>{if(!e.target.closest||!e.target.closest('#net,#chat,#prof,#shop'))e.preventDefault();},{passive:false});
+document.addEventListener('touchmove',e=>{if(!e.target.closest||!e.target.closest('#net,#chat,#prof,#shop,#acc'))e.preventDefault();},{passive:false});
 const wakeSound=()=>{if(AC&&AC.state!=='running')AC.resume().catch(()=>{});};addEventListener('pointerup',wakeSound);addEventListener('touchend',wakeSound,{passive:true});
 document.addEventListener('visibilitychange',()=>{for(const k in held)held[k]=false;if(touchOn.reset)touchOn.reset();if(document.hidden){if(!net.on&&(mode==='fight'||mode==='intro')){prevMode=mode;mode='paused';}if(AC&&!net.on)AC.suspend().catch(()=>{});}else wakeSound();});
 let sizeT=0;const layout=()=>{const b=cv.getBoundingClientRect();el('tpause').style.top=(innerHeight>innerWidth?b.bottom+8:b.top+b.height*.118)+'px';},resized=()=>{clearTimeout(sizeT);sizeT=setTimeout(()=>{scrollTo(0,0);setRes();layout();},120);};addEventListener('resize',resized);addEventListener('orientationchange',resized);
@@ -2637,7 +2647,7 @@ function netQuit(stayed){                              // someone left mid-match
   if(!net.on||!net.live||mode==='matchover')return'';const me=F[net.me];profResult(vic?vic.f===me:stayed,me.ch);net.live=false;return ' '+net.gain;
 }
 function matchDone(w){                                 // one place that knows who won, for the profile
-  net.gain='';if(!net.on){if(vsAI&&w===F[0]){const n=[30,37,44][diff]+(freeRandom()*7|0);coins(n);net.gain='+'+n+' COINS';}return;}      // points only come from online matches, coins from both
+  net.gain='';if(!net.on){if(vsAI&&w===F[0]&&acct.on)accWon(true,false,diff);else if(vsAI&&w===F[0]){const n=[30,37,44][diff]+(freeRandom()*7|0);coins(n);net.gain='+'+n+' COINS';}return;}      // points only come from online matches, coins from both
   const mine=F[local()];profResult(w===mine,mine.ch);
 }
 function endVictory(){
@@ -3393,15 +3403,19 @@ function aiSkin(c){if(freeRandom()>.45)return '';const r=freeRandom();return c+(
 // --- the crate opening
 let crate=null;
 function openCrate(force){
+  if(acct.on&&!force)return accCrate();
   if(me_.c<CRATE&&!force)return shopNote('You need '+(CRATE-me_.c).toLocaleString('en-US')+' more coins. Win some fights!');
   const id=force||rollSkin(),k=skRar(id),dup=owned(id),back=dup?REFUND[k]:0;if(!force)me_.c-=CRATE;if(!dup)me_.own.push(id);coins(back);      // saved first, so closing the page can't lose it
-  crate={id,k,dup,back,t:0,rev:k==='m'?250:k==='e'?150:128,f:new Fighter(skChar(id))};crate.f.reset(480,1);crate.f.skin=id;parts=[];fx=[];texts=[];$n('shop').style.display='none';mode='crate';initAudio();SFX.bigSwing();
+  showCrate(id,dup,back);
+}
+function showCrate(id,dup,back,told){
+  const k=skRar(id);crate={id,k,dup,back,told,t:0,rev:k==='m'?250:k==='e'?150:128,f:new Fighter(skChar(id))};crate.f.reset(480,1);crate.f.skin=id;parts=[];fx=[];texts=[];$n('shop').style.display='none';mode='crate';initAudio();SFX.bigSwing();
 }
 function stepCrate(){
   const c=crate,t=++c.t,R=c.rev,T=t-R,o='curem'.indexOf(c.k);if(t===16){SFX.thud();SFX.heavy();shake=16;}
   if(t>30&&T<0){if([46,66,86,106].includes(t)){SFX.rattle();SFX.thud();shake=6+t*.06;}for(let i=1;i<=Math.min(o,3);i++)if(t===46+i*20){SFX.ready();SFX.charge(.3);}if(t===R-22&&c.k!=='m')SFX.charge(.36);}
   if(c.k==='m'){if(t===130){SFX.shadow();tone(40,1.8,'sine',.5,.8);}if(t===150||t===176||t===198||t===214||t===226){tone(58,.16,'sine',.55,.6);tone(50,.2,'sine',.45,.6,now(.17));shake=7;}if(t===232)SFX.charge(.35);}
-  if(T===0){shake=c.k==='m'?40:14+o*5;SFX.boom();SFX.crack();if(o>1)SFX.stinger();if(o>2)SFX.cheer(2.4,.4);if(c.k==='m'){SFX.choir(2.6);SFX.holy();}flash=1;if(o>1)announce('rar_'+c.k);pullPing(c.id,c.dup);const C=RAR[c.k][1];for(let i=0;i<40+o*30;i++)parts.push({x:480,y:FLOOR-70,vx:rnd(-15,15),vy:rnd(-20,-3),life:80,max:80,color:[C,'#fff','#ffd34d'][i%3],grav:.4,size:rnd(4,11),round:i%2>0});}
+  if(T===0){shake=c.k==='m'?40:14+o*5;SFX.boom();SFX.crack();if(o>1)SFX.stinger();if(o>2)SFX.cheer(2.4,.4);if(c.k==='m'){SFX.choir(2.6);SFX.holy();}flash=1;if(o>1)announce('rar_'+c.k);if(c.told){if(!c.dup)lobPull({id:c.id,n:me_.n},true);}else pullPing(c.id,c.dup);const C=RAR[c.k][1];for(let i=0;i<40+o*30;i++)parts.push({x:480,y:FLOOR-70,vx:rnd(-15,15),vy:rnd(-20,-3),life:80,max:80,color:[C,'#fff','#ffd34d'][i%3],grav:.4,size:rnd(4,11),round:i%2>0});}
   if(T>0&&o>2&&t%5===0)parts.push({x:rnd(60,900),y:-20,vx:rnd(-1,1),vy:rnd(2,5),life:120,max:120,color:c.k==='m'?['#ff4a7a','#ffd34d','#6affea','#c06aff'][t%4]:[RAR.e[1],'#fff','#ffd34d'][t%3],grav:.02,size:rnd(5,10)});
   c.f.anim++;c.f.cutMood=T>0&&T%120<70?'yell':'idle';c.f.cutPose=c.f.ch==='m'?{r:.3}:T<70?{ln:-.12,fhx:70,fhy:-178,bhx:-62,bhy:-174,r:.4}:null;c.f.facing=1;c.f.animate();if(T>0&&c.k!=='c'){const s=skinOf(c.id);if(s.fx)skinFx(s,c.f);}stepFx();
 }
@@ -3671,7 +3685,7 @@ const PROF={n:'',f:'b',w:0,l:0,s:0,b:0,x:0,u:{},v:2,t:'rookie',c:0,own:[],eq:{}}
 const lvlNeed=l=>60+l*40,lvlOf=x=>{let l=1;while(x>=lvlNeed(l)&&l<99){x-=lvlNeed(l);l++;}return [l,x,lvlNeed(l)];};
 function profClean(o){const n=(v,m=1e6)=>Math.min(m,Math.max(0,Math.floor(+v)||0)),p={n:o.n?cleanName(o.n):'',f:ROSTER.includes(o.f)?o.f:'b',w:n(o.w),l:n(o.l),s:n(o.s),b:n(o.b),x:n(o.x),u:{},v:2,t:Object.hasOwn(TITLES,o.t)?o.t:'rookie',c:n(o.c,1e7),own:Array.isArray(o.own)?[...new Set(o.own.filter(isSkin))]:[],eq:{}};if(o.eq&&typeof o.eq==='object')for(const c of ROSTER)if(p.own.includes(o.eq[c])&&o.eq[c][0]===c)p.eq[c]=o.eq[c];if(o.v!==2){const w=n(o.ow);return {...p,n:p.n==='Player'?'':p.n,w,l:0,s:0,b:0,x:w*50};}      // older profiles mixed in computer matches: only the online wins carry over
   if(p.n==='Player')p.n='';if(o.u&&typeof o.u==='object')for(const c of ROSTER)if(o.u[c])p.u[c]=n(o.u[c]);return p;}
-function profSave(){try{localStorage.setItem('avb-me',JSON.stringify(me_));}catch(e){}profShow();}
+function profSave(){lsSet(acct.on?'avb-me-acc':'avb-me',me_);if(acct.on)accLook();profShow();}
 const sum_=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36);};
 const profCode=()=>{const t=btoa(JSON.stringify(me_));return 'AVB-'+t+'-'+sum_(t);};
 function profRead(c){const m=/^AVB-([A-Za-z0-9+/=]+)-([a-z0-9]+)$/.exec(String(c).replace(/\s+/g,''));if(!m||sum_(m[1])!==m[2])return null;try{return profClean(JSON.parse(atob(m[1])));}catch(e){return null;}}
@@ -3684,15 +3698,89 @@ function profShow(){
   if(!$n('pface').children.length)for(const c of ROSTER){const b=document.createElement('button');b.append(faceChip(c));b.dataset.c=c;b.setAttribute('aria-label',CH[c].name);b.onclick=()=>{me_.f=c;SFX.move();profSave();};$n('pface').append(b);}
   for(const b of $n('pface').children)b.classList.toggle('on',b.dataset.c===me_.f);if(fav)$n('plv').textContent+='   Favorite: '+CH[fav].name;
 }
-function profOpen(){initAudio();$n('prof').style.display='flex';$n('pname').value=me_.n;$n('pcode').style.display='none';$n('psecret').value='';$n('psecret').placeholder='Enter a code';$n('pmsg').textContent='Only online matches earn points. Saved on this device only: to move it to another phone or computer, copy the backup code and paste it there.';profShow();}
+function profOpen(){initAudio();$n('prof').style.display='flex';$n('pname').value=me_.n;$n('pcode').style.display='none';$n('psecret').value='';$n('psecret').placeholder='Enter a code';$n('pmsg').textContent=acct.on?'Only online matches earn points. Everything is saved to your account.':'Only online matches earn points. Saved on this device only: to move it to another phone or computer, copy the backup code and paste it there.';profShow();}
 function profResult(won,mineCh){                      // called once when a match ends
-  me_.u[mineCh]=(me_.u[mineCh]||0)+1;const was=lvlOf(me_.x)[0];if(won){me_.w++;me_.s++;me_.b=Math.max(me_.b,me_.s);}else{me_.l++;me_.s=0;}const pts=won?50+Math.min(20,me_.s*2):15,cash=won?100+(freeRandom()*26|0):0;me_.x+=pts;me_.c=Math.min(1e7,me_.c+cash);profSave();const now_=lvlOf(me_.x)[0];net.gain=(cash?'+'+cash+' COINS   ':'')+'+'+pts+' POINTS'+(now_>was?'   LEVEL UP! You are level '+now_:'');
+  me_.u[mineCh]=(me_.u[mineCh]||0)+1;if(acct.on){accWon(won,true,0);return;}const was=lvlOf(me_.x)[0];if(won){me_.w++;me_.s++;me_.b=Math.max(me_.b,me_.s);}else{me_.l++;me_.s=0;}const pts=won?50+Math.min(20,me_.s*2):15,cash=won?100+(freeRandom()*26|0):0;me_.x+=pts;me_.c=Math.min(1e7,me_.c+cash);profSave();const now_=lvlOf(me_.x)[0];net.gain=(cash?'+'+cash+' COINS   ':'')+'+'+pts+' POINTS'+(now_>was?'   LEVEL UP! You are level '+now_:'');
 }
 let nameNow='';const myName=()=>nameNow||'Player',rivalName=()=>net.muted?'Rival':net.rival||'Rival';
 try{nameNow=cleanName(localStorage.getItem('avb-name')||'');}catch(e){}
 if(nameNow==='Player')nameNow='';$n('nname').value=nameNow;
 try{const o=JSON.parse(localStorage.getItem('avb-me')||'null');if(o)me_=profClean(o);}catch(e){}if(!me_.n&&nameNow)me_.n=nameNow;if(me_.n){nameNow=me_.n;$n('nname').value=nameNow;}
-$n('sb').onclick=()=>{initAudio();SFX.pick();shopOpen();};$n('sx').onclick=shopClose;$n('sopen').onclick=()=>openCrate();$n('me').onclick=profOpen;$n('pdone').onclick=()=>{const v=$n('pname').value.trim(),n=cleanName(v);if(v&&n==='Player'&&v.toLowerCase()!=='player'){$n('pmsg').textContent='Please pick a different username.';return;}me_.n=v?n:'';if(me_.n==='Player')me_.n='';nameNow=me_.n;$n('nname').value=nameNow;$n('prof').style.display='none';profSave();cv.focus();};
+// ============================== accounts. The server keeps the username, coins and skins, counts the wins and rolls the crates. Guests still save on their own device
+// This address and key are public on purpose: they only allow what the server's own rules allow
+const SRV='https://cxotypscjoqbdqjrshzv.supabase.co',SRVKEY='sb_publishable_za9T9t4T4wkf34PJlVRIgA_PjyA8TDZ';
+const acct={on:null,busy:false,look:0,mode:'in',ws:null,wait:4000};
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}},lsSet=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+async function srv(path,body,tok){
+  const h={apikey:SRVKEY,'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;const c=new AbortController(),k=setTimeout(()=>c.abort(),15000);
+  try{const r=await fetch(SRV+path,{method:'POST',headers:h,body:JSON.stringify(body||{}),signal:c.signal}),t=await r.text();let j=null;try{j=t?JSON.parse(t):null;}catch(e){}return {ok:r.ok,s:r.status,j};}catch(e){return {ok:false,s:0,j:null};}finally{clearTimeout(k);}
+}
+function accKeep(j){acct.on={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};lsSet('avb-acc',acct.on);}
+let accFresh_=null;
+function accFresh(){                                  // swap the short-lived pass for a new one. Only one swap at a time
+  return accFresh_||(accFresh_=(async()=>{const mine=acct.on,saved=lsGet('avb-acc');if(!mine)return false;if(saved&&saved.rt&&saved.rt!==mine.rt&&saved.exp>Date.now()+60000){acct.on=saved;return true;}
+    const r=await srv('/auth/v1/token?grant_type=refresh_token',{refresh_token:mine.rt});if(acct.on!==mine)return false;if(r.ok&&r.j&&r.j.access_token){accKeep(r.j);return true;}if(r.s===400||r.s===401||r.s===403){accOut();accSay('You were logged out. Please log in again.');}return false;})().finally(()=>{accFresh_=null;}));
+}
+async function rpc(fn,args){
+  if(!acct.on)return {ok:false,s:401};if(acct.on.exp<Date.now()+60000&&!await accFresh())return {ok:false,s:0};let r=await srv('/rest/v1/rpc/'+fn,args,acct.on&&acct.on.at);
+  if(r.s===401&&await accFresh())r=await srv('/rest/v1/rpc/'+fn,args,acct.on.at);return r;
+}
+function accApply(p){                                 // what the server says always wins, except clothes that are still on their way to it
+  if(!p||!p.n||!acct.on)return;const q=profClean({...p,v:2,u:me_.u});q.n=String(p.n).slice(0,12);if(acct.look){q.f=me_.f;q.t=me_.t;for(const c in me_.eq)if(q.own.includes(me_.eq[c]))q.eq[c]=me_.eq[c];for(const c in q.eq)if(!me_.eq[c])delete q.eq[c];}
+  me_=q;nameNow=me_.n;$n('nname').value=nameNow;lsSet('avb-me-acc',me_);acct.sent=lookOf();profShow();if(shop.on)shopDraw();
+}
+const lookOf=()=>JSON.stringify([me_.f,me_.t,me_.eq]);
+function accLook(){                                   // send clothes, title and picture a moment after the last change
+  if(lookOf()===acct.sent)return;clearTimeout(acct.look);const on=acct.on;acct.look=setTimeout(async()=>{const now_=lookOf(),r=await rpc('save_look',{p_fav:me_.f,p_title:me_.t,p_eq:me_.eq});if(acct.on===null||(!on))return;if(lookOf()===now_)acct.look=0;if(r.ok)accApply(r.j);},900);
+}
+async function accWon(won,online,d){                  // the server decides how much a match pays
+  const g=net.gain='Saving...';let r;for(let i=0;i<3;i++){r=await rpc('claim_result',{p_won:won,p_online:online,p_diff:d});if(r.ok||(r.s&&r.s<500))break;await new Promise(k=>setTimeout(k,1500));}
+  if(!r.ok){if(net.gain===g)net.gain='Could not reach the server, so this one did not count.';return;}const was=lvlOf(me_.x)[0];accApply(r.j.me);const now_=lvlOf(me_.x)[0],o=[];if(r.j.pay)o.push('+'+r.j.pay+' COINS');if(r.j.pts)o.push('+'+r.j.pts+' POINTS');if(now_>was)o.push('LEVEL UP! You are level '+now_);if(net.gain===g)net.gain=o.join('   ');
+}
+async function accCrate(){
+  if(acct.busy)return;if(me_.c<CRATE)return shopNote('You need '+(CRATE-me_.c).toLocaleString('en-US')+' more coins. Win some fights!');acct.busy=true;$n('sopen').disabled=true;$n('snote').textContent='Getting your crate...';const r=await rpc('open_crate');acct.busy=false;
+  if(!r.ok||!r.j||!isSkin(r.j.id)){shopDraw();return shopNote(r.s===400?'You do not have enough coins.':'Could not reach the server. Check your coins, then try again.')||accLoad();}
+  accApply(r.j.me);if(!shop.on||mode==='fight'){return;}showCrate(r.j.id,r.j.dup,r.j.back,true);
+}
+async function accLoad(){const r=await rpc('my_player');if(r.ok&&r.j)accApply(r.j);return r;}
+function accOut(){                                    // back to the guest profile that lives on this device
+  acct.on=null;clearTimeout(acct.look);acct.look=0;lsSet('avb-acc',null);lsSet('avb-me-acc',null);const o=lsGet('avb-me');me_=o?profClean(o):{...PROF,u:{},own:[],eq:{}};nameNow=me_.n;$n('nname').value=nameNow;$n('pname').value=me_.n;profShow();accShow();if(shop.on)shopDraw();
+}
+function accSay(t,bad){const e=$n('amsg');e.textContent=t;e.style.color=bad?'#ff8a8a':'#8dff7a';}
+function accShow(){
+  const on=!!acct.on;$n('ax').style.display=acct.code?'none':'';if($n('prof').style.display==='flex'){$n('pname').value=me_.n;$n('pmsg').textContent=on?'Only online matches earn points. Everything is saved to your account.':'You are playing as a guest, so everything is saved on this device only.';}$n('nname').disabled=$n('pname').disabled=on;$n('prow').style.display=on?'none':'';$n('pacc').textContent=on?'Account':'Log in or sign up';$n('pacc').classList.toggle('go',!on);
+  $n('ain').style.display=on||acct.code?'none':'';$n('aon').style.display=on&&!acct.code?'':'none';$n('acode').style.display=acct.code?'':'none';if(acct.code)$n('acodet').textContent=acct.code.match(/.{1,4}/g).join('-');if(on)$n('awho').textContent=me_.n;
+  const m=acct.mode;$n('arec').style.display=m==='rec'?'':'none';$n('ah').textContent=on?'Your account':m==='in'?'Log in':m==='up'?'Create an account':'Forgot your password?';$n('ago').textContent=m==='in'?'Log in':m==='up'?'Create account':'Set new password';$n('apass').placeholder=m==='in'?'Password':'New password (8 or more)';$n('apass').autocomplete=m==='in'?'current-password':'new-password';$n('asw').textContent=m==='in'?'I need an account':'I have an account';$n('afo').style.display=m==='rec'?'none':'';
+  $n('anote').style.display=m==='up'&&!on?'':'none';
+}
+function accOpen(m){initAudio();acct.mode=m||'in';acct.del=false;$n('adel').textContent='Delete account';$n('apass').value=$n('arec').value='';if(!$n('auser').value)$n('auser').value=me_.n;accSay('');$n('acc').style.display='flex';accShow();}
+async function accGo(){
+  const n=$n('auser').value.trim(),p=$n('apass').value,m=acct.mode;if(acct.busy)return;if(!/^[A-Za-z0-9][A-Za-z0-9_-]{2,11}$/.test(n))return accSay('Usernames are 3 to 12 letters, numbers, - or _.',1);if(p.length<8)return accSay('Passwords have at least 8 characters.',1);
+  acct.busy=true;$n('ago').disabled=true;accSay('One moment...');const done=(t,bad)=>{acct.busy=false;$n('ago').disabled=false;accSay(t,bad);if(bad)SFX.block();};
+  const guest=me_;let code='';if(m!=='in'){const r=await srv('/functions/v1/account',{action:m==='up'?'signup':'recover',username:n,password:p,code:$n('arec').value});if(r.j&&r.j.code)code=r.j.code;if(!r.ok){if(code){acct.code=code;accShow();}return done(r.j&&r.j.error||'Could not reach the server. Try again.',1);}acct.code=code;accShow();}
+  const r=await srv('/auth/v1/token?grant_type=password',{email:n.toLowerCase()+'@players.invalid',password:p});$n('apass').value='';
+  if(!r.ok||!r.j||!r.j.access_token){acct.mode='in';accShow();return done(code?'That worked! Save this code, then log in.':r.s===400?'Wrong username or password.':r.s===429?'Too many tries. Wait a few minutes.':'Could not reach the server. Try again.',!code);}
+  accKeep(r.j);acct.look=0;const q=await rpc('my_player');if(!q.ok||!q.j){accOut();return done('Could not load that account. Try again.',1);}me_={...PROF,u:{},own:[],eq:{}};accApply(q.j);let t=m==='rec'?'Password changed. You are logged in!':'Welcome'+(m==='up'?'':' back')+', '+me_.n+'!';
+  if(!q.j.imported){const i=await rpc('import_save',{p_save:{c:guest.c,x:guest.x,w:guest.w,b:guest.b,own:guest.own}});if(i.ok){accApply(i.j);if(guest.c||guest.own.length)t+=' Your coins and skins came with you'+(me_.c<guest.c||me_.own.length<guest.own.length?', up to the limit.':'.');}}
+  accShow();done(t);SFX.ready();
+}
+$n('pacc').onclick=()=>accOpen('up');$n('ax').onclick=()=>{if(acct.code)return accSay('Save the code first, then press "I saved it".',1);$n('acc').style.display='none';$n('apass').value='';if($n('prof').style.display!=='flex')cv.focus();};
+$n('ago').onclick=accGo;$n('asw').onclick=()=>{acct.mode=acct.mode==='in'?'up':'in';accSay('');accShow();};$n('afo').onclick=()=>{acct.mode='rec';accSay('Type your username, your recovery code and a new password.');accShow();};for(const i of ['auser','arec','apass'])$n(i).addEventListener('keydown',e=>{if(e.key==='Enter')accGo();});
+$n('acopy').onclick=async()=>{try{await navigator.clipboard.writeText(acct.code);accSay('Copied! Paste it somewhere safe.');}catch(e){accSay('Write it down or take a screenshot.');}};$n('aok').onclick=()=>{acct.code='';accSay(acct.on?'You are all set, '+me_.n+'!':'Now log in with your new password.');accShow();};
+$n('acc').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')$n('ax').click();});
+$n('aout').onclick=()=>{const t=acct.on&&acct.on.at;if(t)srv('/auth/v1/logout?scope=local',{},t);accOut();acct.mode='in';accShow();accSay('Logged out. You are playing as a guest.');};
+$n('adel').onclick=async()=>{if(!acct.del){acct.del=true;$n('adel').textContent='Yes, delete it forever';return accSay('This erases your username, coins and skins for good.',1);}const r=await rpc('delete_my_account');if(!r.ok)return accSay('Could not delete it. Try again.',1);accOut();acct.mode='in';accShow();accSay('Your account is gone. You are playing as a guest.');};
+function pullsOpen(){                                 // the server announces big pulls to every open game, whatever lobby it is in
+  let w,beat,ref=1;const again=()=>{clearInterval(beat);if(acct.ws!==w)return;acct.ws=null;setTimeout(pullsOpen,acct.wait*(.7+Math.random()*.6));acct.wait=Math.min(120000,acct.wait*2);};
+  try{w=acct.ws=new WebSocket(SRV.replace('https','wss')+'/realtime/v1/websocket?apikey='+SRVKEY+'&vsn=1.0.0');}catch(e){return;}
+  const send=(topic,event,payload)=>{if(w.readyState===1)w.send(JSON.stringify({topic,event,payload,ref:String(ref++)}));};
+  w.onopen=()=>{send('realtime:pulls','phx_join',{config:{private:true,broadcast:{ack:false,self:false},presence:{key:''},postgres_changes:[]}});beat=setInterval(()=>send('phoenix','heartbeat',{}),25000);};
+  w.onmessage=e=>{let m;try{m=JSON.parse(e.data);}catch(x){return;}if(m.topic!=='realtime:pulls')return;if(m.event==='phx_reply'&&m.payload){acct.heard=m.payload.status;if(m.payload.status==='ok')acct.wait=4000;}
+    if(m.event==='broadcast'&&m.payload&&m.payload.event==='pull'){const p=m.payload.payload;if(p&&!(acct.on&&p.n===me_.n))lobPull({id:p.id,n:p.n});}else if(m.event==='phx_close'||m.event==='phx_error')w.close();};
+  w.onclose=again;
+}
+acct.on=lsGet('avb-acc');if(acct.on&&acct.on.rt){const o=lsGet('avb-me-acc');if(o){me_=profClean(o);me_.n=String(o.n||'');nameNow=me_.n;$n('nname').value=nameNow;}acct.sent=lookOf();accLoad();}else acct.on=null;accShow();pullsOpen();
+$n('sb').onclick=()=>{initAudio();SFX.pick();shopOpen();};$n('sx').onclick=shopClose;$n('sopen').onclick=()=>openCrate();$n('me').onclick=profOpen;$n('pdone').onclick=()=>{if(acct.on){$n('prof').style.display='none';cv.focus();return;}const v=$n('pname').value.trim(),n=cleanName(v);if(v&&n==='Player'&&v.toLowerCase()!=='player'){$n('pmsg').textContent='Please pick a different username.';return;}me_.n=v?n:'';if(me_.n==='Player')me_.n='';nameNow=me_.n;$n('nname').value=nameNow;$n('prof').style.display='none';profSave();cv.focus();};
 $n('psave').onclick=async()=>{const c=profCode();try{await navigator.clipboard.writeText(c);$n('pmsg').textContent='Copied! Keep it somewhere safe, like your notes.';}catch(e){$n('pcode').style.display='block';$n('pcode').value=c;$n('pcode').select();$n('pmsg').textContent='Copy the code above and keep it somewhere safe.';}};
 $n('pload').onclick=()=>{const b=$n('pcode');if(b.style.display==='none'){b.style.display='block';b.value='';b.focus();$n('pmsg').textContent='Paste your code, then press "Use a backup code" again. It replaces the profile on this device.';return;}const p=profRead(b.value);if(!p){$n('pmsg').textContent='That code does not work. Make sure you copied all of it.';return;}me_=p;nameNow=me_.n;$n('nname').value=$n('pname').value=me_.n;b.style.display='none';profSave();$n('pmsg').textContent='Welcome back'+(me_.n?', '+me_.n:'')+'!';};
 $n('puse').onclick=async()=>{

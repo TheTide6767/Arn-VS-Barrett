@@ -25,6 +25,10 @@ P pauses and M changes the sound. The controls and combo list are under How to p
 
 Winning earns coins: 30 to 50 against the computer, 100 to 125 online. A crate costs 1,000 coins and holds one of 79 skins (common 55.9%, uncommon 25%, rare 10%, epic 9%, mystic 0.1%). Duplicates give coins back. Skins only change how a fighter looks, and nothing can be bought with real money. Epic pulls show on the chat board, and mystic pulls show to every connected player.
 
+## Accounts
+
+Accounts are optional. Guests save on their own device; players with an account can log in anywhere. An account is a username and a password, with no email or real name, and it can be deleted from the profile window. Supabase stores the passwords and player data. The server counts coins and rolls the crates for accounts, and `supabase/` holds a copy of the server code. The address and key inside the game are the public ones.
+
 ## Play online
 
 Pick **Online** on the main menu. **Quick match** finds anyone who is waiting. **Make a room** gives you a code to share with a friend, who types it in and presses **Join**. Online needs the game to be on a website, and both players need the same version, so refresh the page if it says they differ.
