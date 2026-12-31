@@ -23,7 +23,7 @@ P pauses and M changes the sound. The controls and combo list are under How to p
 
 ## Skins
 
-Winning earns coins: 30 to 50 against the computer, 100 to 125 online. A crate costs 1,000 coins and holds one of 78 skins (common 55.9%, uncommon 25%, rare 10%, epic 9%, mystic 0.1%). Duplicates give coins back. Skins only change how a fighter looks, and nothing can be bought with real money. Epic pulls show on the chat board, and mystic pulls show to every connected player.
+Winning earns coins: 30 to 50 against the computer, 100 to 125 online. A crate costs 1,000 coins and holds one of 79 skins (common 55.9%, uncommon 25%, rare 10%, epic 9%, mystic 0.1%). Duplicates give coins back. Skins only change how a fighter looks, and nothing can be bought with real money. Epic pulls show on the chat board, and mystic pulls show to every connected player.
 
 ## Play online
 
