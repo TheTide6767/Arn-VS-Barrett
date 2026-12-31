@@ -37,6 +37,10 @@ Accounts can add each other as friends, and only friends who both agreed can mes
 
 A climb for one player with one life. Health carries over between floors, enemies get tougher, and Arn is the boss of every 10th floor. Accounts get a place on the weekly and all-time boards.
 
+## Daily boss
+
+One giant a day with a health bar shared by every player. Accounts get three tries of a minute each. When it falls, everyone who hit it gets coins.
+
 ## Play online
 
 Pick **Online** on the main menu. **Quick match** finds anyone who is waiting. **Make a room** gives you a code to share with a friend, who types it in and presses **Join**. Online needs the game to be on a website, and both players need the same version, so refresh the page if it says they differ.
